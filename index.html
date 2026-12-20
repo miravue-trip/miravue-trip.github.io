@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Miravue Pick · 미라뷰 여행 픽 허브</title>
-<meta name="description" content="미라뷰 여행 픽 허브 — 다낭픽(DanangPick)을 시작으로 도시별 로컬 스팟 가이드와 미라뷰의 디지털 도구·공식 채널을 한곳에 모았습니다.">
+<meta name="description" content="미라뷰 여행 픽 허브 — 다낭픽(DanangPick)을 시작으로 도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지, 미라뷰 공식 채널을 한곳에 모았습니다.">
 <meta name="theme-color" content="#FAF4EA">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Miravue Pick · 미라뷰 여행 픽 허브">
-<meta property="og:description" content="도시별 로컬 스팟 가이드와 여행 준비에 바로 쓰는 디지털 도구를 한곳에.">
+<meta property="og:description" content="도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지를 한곳에.">
 <meta property="og:url" content="https://miravue-trip.github.io/">
 <meta property="og:image" content="https://miravue-trip.github.io/assets/photo_cau_rong.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -160,27 +160,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
   padding:6px 10px; border-radius:10px; letter-spacing:-.01em;
 }
 
-/* ---------- store ---------- */
-.store-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch}
-.store-card{
-  display:flex; flex-direction:column; gap:9px; padding:18px; background:#fff; border:1px solid var(--line);
+/* ---------- packages ---------- */
+.pkg-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; align-items:stretch}
+.pkg-card{
+  display:flex; flex-direction:column; gap:10px; padding:18px; background:#fff; border:1px solid var(--line);
   border-radius:var(--radius); box-shadow:var(--shadow-sm); text-decoration:none; color:inherit;
   transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-.store-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#F1BFA8}
-.store-icon{
-  width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-  font-size:22px; background:var(--coral-soft); flex:none;
-}
-.store-icon.planner{background:var(--green-soft)}
-.store-icon.ledger{background:#F7ECCF}
-.store-tag{align-self:flex-start; font-size:10.5px; font-weight:800; color:var(--coral-deep); background:var(--coral-soft); padding:4px 9px; border-radius:999px; letter-spacing:.01em}
-.store-card h3{margin:0; font-size:16px; line-height:1.4; font-weight:800; letter-spacing:-.025em; color:var(--ink)}
-.store-card p{margin:0; font-size:12.5px; line-height:1.6; color:var(--ink2); flex:1}
-.store-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px; padding-top:12px; border-top:1px dashed var(--line)}
-.price{font-family:'Outfit',sans-serif; font-size:22px; font-weight:900; color:var(--green); line-height:1}
-.store-cta{font-size:12px; font-weight:800; color:var(--coral-deep); white-space:nowrap}
-.store-note{margin:12px 0 0; font-size:11px; color:var(--muted)}
+.pkg-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#F1BFA8}
+.pkg-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.pkg-agency{font-size:11px; font-weight:800; color:var(--green); background:var(--green-soft); padding:4px 9px; border-radius:999px}
+.pkg-badge{font-size:10.5px; font-weight:800; color:var(--coral-deep); background:var(--coral-soft); padding:4px 9px; border-radius:999px}
+.pkg-card h3{margin:0; font-size:17px; line-height:1.4; font-weight:800; letter-spacing:-.025em; color:var(--ink)}
+.pkg-card p{margin:0; font-size:12.5px; line-height:1.6; color:var(--ink2); flex:1}
+.pkg-tags{display:flex; flex-wrap:wrap; gap:6px}
+.pkg-tags li{font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; background:var(--cream); color:var(--ink2); letter-spacing:-.01em}
+.pkg-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px; padding-top:12px; border-top:1px dashed var(--line)}
+.pkg-price{font-family:'Outfit','Noto Sans KR',sans-serif; font-size:21px; font-weight:900; color:var(--green); line-height:1}
+.pkg-price small{font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:800; margin:0 1px}
+.pkg-cta{font-size:12px; font-weight:800; color:var(--coral-deep); white-space:nowrap}
+.pkg-more{margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.6}
+.pkg-more a{color:var(--green2); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+.pkg-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); font-size:11.5px; font-weight:700; color:var(--green); line-height:1.55}
 
 /* ---------- channels ---------- */
 .channel-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
@@ -213,7 +214,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 @media (max-width:900px){
   :root{--pad:20px}
   .city-grid{grid-template-columns:repeat(2,1fr)}
-  .store-grid{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid{grid-template-columns:repeat(2,1fr)}
   .channel-grid{grid-template-columns:repeat(2,1fr)}
   .hero{grid-template-columns:1fr; gap:20px; padding-top:26px}
   .hero-visual{height:240px; order:-1}
@@ -221,7 +222,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 }
 @media (max-width:600px){
   :root{--pad:16px}
-  .city-grid,.store-grid,.channel-grid{grid-template-columns:1fr}
+  .city-grid,.pkg-grid,.channel-grid{grid-template-columns:1fr}
   .city-media{height:180px}
   .hero{padding-top:20px}
   .hero h1{font-size:31px}
@@ -262,15 +263,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       <div class="hero-copy">
         <div class="eyebrow">MIRAVUE PICK · TRAVEL HUB</div>
         <h1 id="hero-title">여행지는,<br><em>미라뷰</em>가 먼저<br>걸러낸 곳만.</h1>
-        <p class="sub">도시별 로컬 스팟 가이드와 여행 준비에 바로 쓰는 디지털 도구를 한곳에 모았습니다. 직접 다녀와 확인한 것만 담습니다.</p>
+        <p class="sub">도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지를 한곳에 모았습니다. 직접 다녀와 확인한 것만 담습니다.</p>
         <div class="hero-actions">
           <a class="btn-hero primary" href="https://miravue-trip.github.io/danangpick/" target="_blank" rel="noopener noreferrer">🌴 다낭픽 바로 보기</a>
-          <a class="btn-hero ghost" href="#store">🛒 디지털 도구 둘러보기</a>
+          <a class="btn-hero ghost" href="#packages">✈️ 다낭 패키지 보기</a>
         </div>
         <ul class="hero-stats" aria-label="허브 현황">
           <li><b>1</b><span>LIVE 도시 픽</span></li>
           <li><b>2</b><span>준비 중 도시 픽</span></li>
-          <li><b>3</b><span>디지털 도구</span></li>
+          <li><b>4</b><span>다낭 패키지</span></li>
         </ul>
       </div>
       <figure class="hero-visual">
@@ -358,53 +359,85 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       </div>
     </section>
 
-    <!-- ================= STORE ================= -->
-    <section class="section" id="store" aria-labelledby="store-title">
+    <!-- ================= PACKAGES ================= -->
+    <section class="section" id="packages" aria-labelledby="packages-title">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">DIGITAL TOOLS &amp; STORE</div>
-          <h2 id="store-title">Miravue 디지털 도구 · 스토어</h2>
+          <div class="eyebrow">NAVER TRAVEL CONNECT</div>
+          <h2 id="packages-title">✈️ 다낭 · 호이안 인기 패키지 &amp; 여행 준비</h2>
         </div>
-        <span class="sec-note">Gumroad에서 안전하게 결제</span>
+        <span class="sec-note">네이버 여행 커넥트 · 아고다 · 쿠팡 파트너스</span>
       </div>
 
-      <div class="store-grid">
+      <div class="pkg-grid">
 
-        <a class="store-card" href="https://parkuscribe.gumroad.com/l/sea-travel-prep-kit-2027" target="_blank" rel="noopener noreferrer" aria-label="동남아 여행 준비 PDF+엑셀 체크리스트 키트, $4부터 — Gumroad에서 새 창으로 열기">
-          <span class="store-icon travel" aria-hidden="true">🧳</span>
-          <span class="store-tag">여행 준비</span>
-          <h3>동남아 여행 준비 PDF+엑셀 체크리스트 키트</h3>
-          <p>출국 전 꼭 챙길 것과 일정을 PDF·엑셀로 한 번에 정리한 동남아 여행 준비 키트.</p>
-          <span class="store-foot">
-            <span class="price">$4+</span>
-            <span class="store-cta">Gumroad에서 보기 →</span>
+        <a class="pkg-card" href="https://naver.me/GuCqd9Aj" target="_blank" rel="noopener noreferrer sponsored" aria-label="모두투어 · 다낭/바나힐/호이안 3박5일, 387,030원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
+          <span class="pkg-top">
+            <span class="pkg-agency">모두투어</span>
+            <span class="pkg-badge">출발확정 핫딜</span>
+          </span>
+          <h3>모두투어 · 다낭/바나힐/호이안 3박5일</h3>
+          <p>4성 → 5성 호텔 무료 UP · 출발확정 핫딜. 바나힐·호이안 일정을 함께 담은 3박5일 패키지. 2027-03-30 출발 기준.</p>
+          <ul class="pkg-tags" aria-label="상품 특징">
+            <li>3박5일</li><li>5성 UP</li><li>출발확정</li><li>바나힐</li>
+          </ul>
+          <span class="pkg-foot">
+            <span class="pkg-price">387,030<small>원~</small></span>
+            <span class="pkg-cta">패키지 보기 →</span>
           </span>
         </a>
 
-        <a class="store-card" href="https://parkuscribe.gumroad.com/l/mochi-2027-planner-sticker-kit" target="_blank" rel="noopener noreferrer" aria-label="2027 미니멀 디지털 플래너와 스티커 40종, $5부터 — Gumroad에서 새 창으로 열기">
-          <span class="store-icon planner" aria-hidden="true">🗓️</span>
-          <span class="store-tag">플래너</span>
-          <h3>2027 미니멀 디지털 플래너 &amp; 스티커 40종</h3>
-          <p>2027년 한 해를 미니멀하게 기록하는 디지털 플래너와 스티커 40종 세트.</p>
-          <span class="store-foot">
-            <span class="price">$5+</span>
-            <span class="store-cta">Gumroad에서 보기 →</span>
+        <a class="pkg-card" href="https://naver.me/xQJ08mw3" target="_blank" rel="noopener noreferrer sponsored" aria-label="노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일, 640,103원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
+          <span class="pkg-top">
+            <span class="pkg-agency">노랑풍선</span>
+            <span class="pkg-badge">NO옵션·NO팁</span>
+          </span>
+          <h3>노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일</h3>
+          <p>티웨이항공(TW011) · 차밍쇼·야경투어·씨푸드 포함. 2027-03-02 출발 기준.</p>
+          <ul class="pkg-tags" aria-label="상품 특징">
+            <li>3박5일</li><li>5성</li><li>NO옵션·NO팁</li><li>티웨이</li>
+          </ul>
+          <span class="pkg-foot">
+            <span class="pkg-price">640,103<small>원~</small></span>
+            <span class="pkg-cta">패키지 보기 →</span>
           </span>
         </a>
 
-        <a class="store-card" href="https://parkuscribe.gumroad.com/l/offline-solo-ledger-tracker" target="_blank" rel="noopener noreferrer" aria-label="구독료 없는 오프라인 정산 장부, $7부터 — Gumroad에서 새 창으로 열기">
-          <span class="store-icon ledger" aria-hidden="true">🧾</span>
-          <span class="store-tag">정산 장부</span>
-          <h3>구독료 없는 오프라인 정산 장부</h3>
-          <p>구독료 없이 오프라인에서 기록하는 1인 정산 장부.</p>
-          <span class="store-foot">
-            <span class="price">$7+</span>
-            <span class="store-cta">Gumroad에서 보기 →</span>
+        <a class="pkg-card" href="https://naver.me/FbVDzG4g" target="_blank" rel="noopener noreferrer sponsored" aria-label="참좋은여행 · 5성 전신마사지·식사UP 5일, 629,530원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
+          <span class="pkg-top">
+            <span class="pkg-agency">참좋은여행</span>
+            <span class="pkg-badge">노옵션</span>
+          </span>
+          <h3>참좋은여행 · 5성 전신마사지·식사UP 5일</h3>
+          <p>노옵션 · 5성 호텔 31만원 상당 혜택 포함 · 호이안 야경·전신마사지·식사 UP. 2027-03-02 출발 기준.</p>
+          <ul class="pkg-tags" aria-label="상품 특징">
+            <li>3박5일</li><li>5성</li><li>노옵션</li><li>전신마사지</li>
+          </ul>
+          <span class="pkg-foot">
+            <span class="pkg-price">629,530<small>원~</small></span>
+            <span class="pkg-cta">패키지 보기 →</span>
+          </span>
+        </a>
+
+        <a class="pkg-card" href="https://naver.me/IMZ8nlpA" target="_blank" rel="noopener noreferrer sponsored" aria-label="노랑풍선 · 대한항공 KE459 5성 패키지, 826,405원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
+          <span class="pkg-top">
+            <span class="pkg-agency">노랑풍선</span>
+            <span class="pkg-badge">대한항공</span>
+          </span>
+          <h3>노랑풍선 · 대한항공 KE459 5성 패키지</h3>
+          <p>대한항공(KE459) · NO옵션·NO팁 · 차밍쇼·야경투어·씨푸드 포함. 2027-03-06 출발 기준.</p>
+          <ul class="pkg-tags" aria-label="상품 특징">
+            <li>3박5일</li><li>5성</li><li>NO옵션·NO팁</li><li>대한항공</li>
+          </ul>
+          <span class="pkg-foot">
+            <span class="pkg-price">826,405<small>원~</small></span>
+            <span class="pkg-cta">패키지 보기 →</span>
           </span>
         </a>
 
       </div>
-      <p class="store-note">* 결제와 파일 다운로드는 Gumroad에서 진행됩니다. 가격은 각 판매 페이지 기준입니다.</p>
+      <p class="pkg-more"><a href="https://miravue-trip.github.io/danangpick/" target="_blank" rel="noopener noreferrer">🌴 다낭픽 '준비물/숙소' 탭</a>에서 아고다 동네별 숙소 최저가와 쿠팡 파트너스 우기·여행 필수템을 함께 볼 수 있어요.</p>
+      <p class="pkg-note">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <!-- ================= CHANNELS ================= -->
@@ -462,8 +495,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       </span>
       Miravue Pick · 미라뷰 여행 픽 허브
     </span>
-    <p>도시별 여행 픽과 여행 준비에 바로 쓰는 디지털 도구를 한곳에.</p>
-    <p class="copy">© 2026 Miravue · 외부 링크는 새 창에서 열리며, 결제는 Gumroad에서 진행됩니다.</p>
+    <p>도시별 여행 픽과 다낭·호이안 인기 패키지를 한곳에.</p>
+    <p class="copy">© 2026 Miravue · 외부 링크는 새 창에서 열리며, 패키지 예약은 네이버 여행 커넥트에서 진행됩니다.</p>
   </footer>
 
 </div>
