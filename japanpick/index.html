@@ -1,0 +1,2764 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JapanPick · 일본픽 — 일본에서, 한 번에</title>
+<meta name="description" content="일본 로컬 스팟 & 비 오는 날 체크. 도쿄(시부야·신주쿠·아사쿠사·긴자·도쿄역)·오사카·교토·후쿠오카 스팟 25곳의 영업시간·브레이크타임·가능 언어를 한눈에 보고, 🗓️ 1분 일정표와 일본어·전화 한 줄 문의까지.">
+<meta name="theme-color" content="#FAF4EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4D3A'/%3E%3Cpath d='M32 52s15-12.3 15-24a15 15 0 1 0-30 0c0 11.7 15 24 15 24z' fill='none' stroke='%23FAF4EA' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23E9744A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   JapanPick · 일본픽 — 모바일 퍼스트 프로토타입 (단일 파일)
+   색: 웜아이보리 / 코랄 / 딥그린
+   ============================================================ */
+:root{
+  --ivory:#FAF4EA; --cream:#F3EBDD; --paper:#FFFDF9; --card:#FFFFFF;
+  --ink:#1E2B24; --ink2:#3E4C44; --muted:#7C877F;
+  --green:#1F4D3A; --green2:#2E6B52; --green-soft:#E3EFE8;
+  --coral:#E9744A; --coral-deep:#D75F36; --coral-soft:#FCE7DC;
+  --gold:#C4923F; --line:#EADFCB; --line2:#F2E9DA;
+  --shadow:0 8px 24px rgba(48,36,18,.08);
+  --shadow-sm:0 4px 14px rgba(48,36,18,.06);
+  --radius:22px;
+  --app-w:480px;
+  --tabbar-h:66px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:#E9DFCE; color:var(--ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+img{display:block}
+[hidden]{display:none !important}
+.en{font-family:'Outfit','Noto Sans KR',sans-serif}
+
+#app{
+  position:relative; max-width:var(--app-w); margin:0 auto; min-height:100dvh;
+  background:var(--ivory); box-shadow:0 0 80px rgba(40,30,15,.14); overflow-x:clip;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px 10px; background:rgba(250,244,234,.93); backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);
+}
+.brand{display:flex; align-items:center; gap:10px}
+.brand-mark{
+  width:38px; height:38px; border-radius:13px; background:var(--green); color:var(--ivory);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(31,77,58,.28); flex:none;
+}
+.brand-name{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800; font-size:20px; line-height:1.05; letter-spacing:-.01em; color:var(--green)}
+.brand-name .dot{color:var(--coral)}
+.brand-sub{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:-.01em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:196px}
+.top-pill{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 11px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--green);
+  box-shadow:var(--shadow-sm); white-space:nowrap;
+}
+.top-pill .flag{font-size:12px}
+
+/* ---------- views ---------- */
+.view{display:none; padding-bottom:calc(var(--tabbar-h) + 34px); animation:fadeUp .28s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+/* ---------- home ---------- */
+.hero{padding:18px 16px 4px}
+.eyebrow{font-family:'Outfit',sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--coral-deep); text-transform:uppercase}
+.hero h1{font-size:33px; line-height:1.16; font-weight:900; letter-spacing:-.035em; margin:8px 0 8px; color:var(--ink)}
+.hero h1 em{font-style:normal; color:var(--coral)}
+.hero p.sub{margin:0; font-size:13.5px; color:var(--ink2); font-weight:500}
+.hero-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.btn-hero{
+  display:inline-flex; align-items:center; gap:6px; padding:11px 14px; border-radius:14px; border:none;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+}
+.btn-hero.primary{background:var(--green); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.24)}
+.btn-hero.ghost{background:#fff; color:var(--green); border:1px solid var(--line)}
+.hero-visual{margin:16px 16px 0; border-radius:24px; overflow:hidden; position:relative; height:196px; box-shadow:var(--shadow)}
+.hero-visual img{width:100%; height:100%; object-fit:cover}
+.hero-visual .veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,25,20,0) 35%, rgba(20,25,20,.62) 100%)}
+.hero-visual .cap{position:absolute; left:14px; right:14px; bottom:12px; color:#fff; display:flex; align-items:flex-end; justify-content:space-between; gap:8px}
+.hero-visual .cap b{font-size:14px; font-weight:800; letter-spacing:-.02em; display:block}
+.hero-visual .cap small{font-size:10.5px; opacity:.85}
+.hero-visual .float-chip{position:absolute; top:12px; left:12px; background:rgba(255,253,249,.94); color:var(--green); font-size:11px; font-weight:800; padding:6px 10px; border-radius:999px; box-shadow:var(--shadow-sm)}
+
+.section{padding:22px 16px 0}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:10px}
+.sec-head h2{font-size:18px; font-weight:900; letter-spacing:-.03em; margin:0}
+.sec-head p{margin:3px 0 0; font-size:12px; color:var(--muted); font-weight:500}
+.sec-more{font-size:11.5px; font-weight:800; color:var(--coral-deep); background:none; border:none; padding:4px 0; white-space:nowrap}
+
+.pick-scroll{display:flex; gap:12px; overflow-x:auto; margin:0 -16px; padding:2px 16px 10px; scroll-snap-type:x mandatory; scrollbar-width:none}
+.pick-scroll::-webkit-scrollbar{display:none}
+.pick-card{
+  flex:0 0 214px; scroll-snap-align:start; background:#fff; border:1px solid var(--line2);
+  border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); cursor:pointer; position:relative;
+}
+.pick-thumb{height:120px; position:relative; overflow:hidden}
+.pick-thumb img{width:100%; height:100%; object-fit:cover}
+.pick-body{padding:10px 12px 12px}
+.pick-meta{font-size:10.5px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.pick-title{font-size:14px; font-weight:800; letter-spacing:-.02em; margin:0 0 4px; line-height:1.25}
+.pick-desc{font-size:11.5px; color:var(--ink2); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+.region-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.region-tile{
+  position:relative; border-radius:18px; padding:14px 14px 12px; border:1px solid var(--line2); background:#fff;
+  text-align:left; overflow:hidden; box-shadow:var(--shadow-sm);
+}
+.region-tile .emoji{font-size:22px; display:block; margin-bottom:8px}
+.region-tile b{font-size:14.5px; font-weight:800; letter-spacing:-.02em; display:block}
+.region-tile small{font-size:11px; color:var(--muted); font-weight:600}
+.region-tile .count{position:absolute; top:12px; right:12px; font-size:10.5px; font-weight:800; color:var(--green); background:var(--green-soft); padding:3px 8px; border-radius:999px}
+.region-tile.wide{grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:12px 14px}
+.region-tile.wide .emoji{margin:0}
+.region-tile .rt-txt{min-width:0}
+.region-tile.wide b{font-size:15px}
+.region-tile.t1{background:linear-gradient(135deg,#FFF7EE,#FBE7D6)}
+.region-tile.t2{background:linear-gradient(135deg,#FFF9EC,#F7E6C6)}
+.region-tile.t3{background:linear-gradient(135deg,#F1F8F2,#DDEDE2)}
+.region-tile.t4{background:linear-gradient(135deg,#EEF6F1,#D3E8DB)}
+.region-tile.t5{background:linear-gradient(135deg,#FDF1EA,#F6D9C4)}
+.region-tile.t6{background:linear-gradient(135deg,#F7EEF3,#EBCFDB)}
+
+.sit-grid{display:grid; grid-template-columns:1fr; gap:8px}
+.sit-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px; border-radius:16px;
+  background:#fff; border:1px solid var(--line2); text-align:left; box-shadow:var(--shadow-sm);
+}
+.sit-btn .lead{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.sit-btn .lead .ico{width:34px; height:34px; border-radius:11px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-size:17px}
+.sit-btn small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:1px}
+.sit-btn .arrow{color:var(--muted); font-size:16px}
+
+.agoda-banner{
+  margin:0 16px; padding:16px; border-radius:20px; color:#fff; position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#234C3D 0%,#1F4D3A 55%,#2E6B52 100%); box-shadow:0 10px 24px rgba(31,77,58,.26);
+}
+.agoda-banner::after{content:""; position:absolute; right:-30px; top:-36px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.08)}
+.agoda-banner .tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; background:rgba(255,255,255,.16); padding:4px 8px; border-radius:999px; margin-bottom:8px}
+.agoda-banner b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.agoda-banner p{margin:4px 0 12px; font-size:11.5px; opacity:.82}
+.agoda-banner .row{display:flex; gap:8px; flex-wrap:wrap}
+.agoda-banner button,.agoda-banner a.go{border:none; border-radius:12px; padding:10px 13px; font-size:12px; font-weight:800; text-decoration:none; display:inline-block; cursor:pointer}
+.agoda-banner .go{background:var(--coral); color:#fff}
+.agoda-banner .alt{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25)}
+
+.mood-strip{display:grid; grid-template-columns:1.15fr .85fr; gap:10px}
+.mood-strip figure{margin:0; border-radius:16px; overflow:hidden; position:relative; height:150px; box-shadow:var(--shadow-sm)}
+.mood-strip figure img{width:100%; height:100%; object-fit:cover}
+.mood-strip figcaption{position:absolute; left:10px; bottom:8px; color:#fff; font-size:10.5px; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mood-strip .tall{grid-row:span 1}
+
+.disclosure-line{font-size:10.5px; color:var(--muted); line-height:1.55; letter-spacing:-.01em}
+.disclosure-line.travel{margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11px; font-weight:700}
+.disclosure-box{margin:18px 16px 0; padding:12px 14px; border-radius:14px; background:#F4EDE0; border:1px dashed var(--line); font-size:11px; color:#6C756D; line-height:1.6}
+/* ---------- 경제적 이해관계 고지 (상단·제휴 버튼 위) ---------- */
+.top-disclosure{margin:10px 16px 0; padding:8px 12px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:10.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em}
+.top-disclosure p{margin:0}
+.top-disclosure b{font-weight:800}
+.disclosure-above{margin:0 0 8px; padding:6px 9px; border-radius:9px; background:var(--green-soft); color:var(--green); font-size:10.5px; font-weight:700; line-height:1.45; letter-spacing:-.01em}
+.market-top-note,.plan-top-note{margin:10px 16px 0}
+.agoda-banner .aff-above{margin:0 0 10px; font-size:10.5px; font-weight:600; color:rgba(255,255,255,.9); opacity:1}
+.site-foot{padding:20px 16px 26px; text-align:center; color:var(--muted); font-size:10.5px; line-height:1.7}
+.site-foot b{color:var(--green); font-family:'Outfit',sans-serif; font-weight:800}
+
+/* ---------- filter chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:8px; padding:4px 16px 8px}
+.chip{
+  flex:none; padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:#fff;
+  font-size:12.5px; font-weight:700; color:var(--ink2); white-space:nowrap; letter-spacing:-.01em;
+  transition:all .15s ease;
+}
+.chip.active{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px rgba(31,77,58,.22)}
+.chip.cat-chip{font-size:11.5px; padding:6px 11px; background:#FFFDF9}
+.chip.cat-chip.active{background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none}
+.chip.sit-chip{font-size:11.5px; padding:7px 11px}
+.chip.sit-chip.active{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 4px 12px rgba(233,116,74,.28)}
+
+/* 필터 패널은 스크롤에 따라 위로 올라가도록 static (모바일에서 카드를 가리지 않음) + 접기/펼치기 */
+.filter-panel{position:static; background:var(--ivory); padding-top:2px; border-bottom:1px solid var(--line2)}
+.filter-label{font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--muted); padding:6px 16px 2px; text-transform:uppercase}
+.filter-body{padding-bottom:2px}
+.result-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 16px 6px}
+.result-count{display:flex; align-items:baseline; gap:5px; min-width:0; font-size:12px; color:var(--ink2); font-weight:700}
+.result-count .rc-filters{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.result-count b{color:var(--coral-deep); flex:none; white-space:nowrap}
+.result-tools{display:flex; align-items:center; gap:10px; flex:none}
+.reset-btn{border:none; background:none; font-size:11.5px; font-weight:800; color:var(--green); text-decoration:underline; text-underline-offset:2px; padding:2px 0; white-space:nowrap}
+.filter-toggle{border:1px solid var(--line); background:#fff; color:var(--green); font-size:11.5px; font-weight:800; letter-spacing:-.01em; padding:5px 10px; border-radius:999px; line-height:1.2; white-space:nowrap}
+.filter-toggle:active{transform:scale(.97)}
+.filter-panel.collapsed .result-bar{padding:8px 16px 8px}
+.filter-panel.collapsed .filter-body{display:none}
+.filter-panel.collapsed .reset-btn{display:none}
+
+/* ---------- spot cards ---------- */
+.spot-list{display:grid; gap:14px; padding:10px 16px 8px}
+.spot-card{
+  background:#fff; border:1px solid var(--line2); border-radius:20px; overflow:hidden;
+  box-shadow:var(--shadow-sm); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
+}
+.spot-card:active{transform:scale(.985)}
+.spot-thumb{position:relative; aspect-ratio:16/9.6; overflow:hidden; background:var(--cream)}
+.spot-thumb img{width:100%; height:100%; object-fit:cover}
+.cover-art{width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden}
+.cover-art::before{content:""; position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.28); right:-40px; top:-50px}
+.cover-art::after{content:""; position:absolute; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.18); left:-30px; bottom:-40px}
+.cover-emoji{font-size:58px; filter:drop-shadow(0 6px 10px rgba(60,40,20,.18)); position:relative; z-index:1}
+.cat-rest{background:linear-gradient(135deg,#F8DCCB,#F0B596)}
+.cat-cafe{background:linear-gradient(135deg,#EFE0C9,#DDBF95)}
+.cat-stay{background:linear-gradient(135deg,#D9EADF,#A8CCB5)}
+.cat-well{background:linear-gradient(135deg,#D9ECE9,#A6CFC8)}
+.cat-shop{background:linear-gradient(135deg,#F2DFDA,#E1B8AA)}
+.cat-attr{background:linear-gradient(135deg,#DCE8F2,#ADC6DF)}
+.thumb-top{position:absolute; top:10px; left:10px; right:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; z-index:2}
+.badge{display:inline-flex; align-items:center; gap:4px; padding:5px 9px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.01em; box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.badge-verified{background:rgba(255,253,249,.95); color:var(--green)}
+.badge-new{background:var(--coral); color:#fff}
+.like-btn{
+  display:inline-flex; align-items:center; gap:4px; padding:5px 10px 5px 8px; border-radius:999px; border:none;
+  background:rgba(255,253,249,.95); color:var(--ink2); font-size:11.5px; font-weight:800; box-shadow:0 2px 8px rgba(0,0,0,.14);
+}
+.like-btn svg{width:14px; height:14px; transition:transform .15s ease}
+.like-btn.liked{color:var(--coral-deep); background:#fff}
+.like-btn.liked svg{fill:var(--coral); stroke:var(--coral); transform:scale(1.12)}
+.thumb-rain{position:absolute; left:10px; bottom:10px; z-index:2; background:rgba(31,77,58,.88); color:#fff; font-size:10.5px; font-weight:800; padding:5px 9px; border-radius:999px}
+.thumb-partial{position:absolute; left:10px; bottom:10px; z-index:2; background:rgba(60,70,64,.78); color:#fff; font-size:10.5px; font-weight:800; padding:5px 9px; border-radius:999px}
+.spot-body{padding:13px 15px 14px}
+.spot-meta{font-size:11.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:5px; margin-bottom:4px}
+.spot-meta .cat-tag{color:var(--green)}
+.spot-meta .dot{opacity:.6}
+.spot-title{margin:0 0 5px; font-size:16.5px; font-weight:800; letter-spacing:-.025em; line-height:1.28}
+.spot-title .kr{font-size:11.5px; color:var(--muted); font-weight:700; margin-left:5px}
+.spot-desc{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.tag-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.mini-tag{font-size:10.5px; font-weight:700; color:var(--green); background:var(--green-soft); padding:4px 8px; border-radius:8px}
+.mini-tag.muted{color:#6C756D; background:#EFE9DC}
+.mini-tag.coral{color:var(--coral-deep); background:var(--coral-soft)}
+.empty-state{padding:40px 20px; text-align:center; color:var(--muted); font-size:13px}
+.empty-state b{display:block; font-size:15px; color:var(--ink); margin-bottom:6px}
+.empty-state button{margin-top:12px; border:none; background:var(--green); color:#fff; font-weight:800; padding:10px 16px; border-radius:12px; font-size:12.5px}
+.empty-state.when-empty{padding:28px 16px 10px}
+.near-head{padding:2px 2px 0}
+.near-head b{display:block; font-size:14px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+.near-head small{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5}
+.mini-tag.match{color:#8A6420; background:#F6ECD8}
+
+/* ---------- map view ---------- */
+.map-toolbar{position:sticky; top:calc(61px + var(--hub-nav-h)); z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); padding-top:6px; border-bottom:1px solid var(--line2)}
+#map{position:relative; height:calc(100dvh - 170px - var(--tabbar-h) - var(--hub-nav-h)); min-height:320px; width:100%; background:#E8E2D4; z-index:1}
+.leaflet-container{font-family:inherit; background:#E8E2D4}
+.leaflet-control-attribution{font-size:9px !important; background:rgba(255,253,249,.8) !important}
+.dp-pin{background:none; border:none}
+.dp-pin .pin{
+  width:34px; height:34px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 10px rgba(30,40,30,.32); border:2px solid #FFFDF9;
+}
+.dp-pin .pin span{transform:rotate(45deg); font-size:15px; line-height:1}
+.dp-pin.active .pin{transform:rotate(-45deg) scale(1.2); box-shadow:0 0 0 5px rgba(233,116,74,.32), 0 6px 14px rgba(30,40,30,.4); z-index:5}
+.pin-shibuya{background:var(--coral)}
+.pin-tokyo{background:#C4923F}
+.pin-osaka{background:var(--green)}
+.pin-kyoto{background:#3A7CA5}
+.pin-fukuoka{background:#7B5A8C}
+.map-card{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom, 0px));
+  width:calc(100% - 24px); max-width:calc(var(--app-w) - 24px); z-index:80; background:#fff;
+  border-radius:20px; border:1px solid var(--line2); box-shadow:0 12px 30px rgba(30,30,20,.24); overflow:hidden;
+  display:flex; gap:0; animation:cardIn .22s ease;
+}
+@keyframes cardIn{from{opacity:0; transform:translate(-50%, 10px)}to{opacity:1; transform:translate(-50%, 0)}}
+.map-card .mc-thumb{width:104px; flex:none; position:relative; overflow:hidden; background:var(--cream)}
+.map-card .mc-thumb img{width:100%; height:100%; object-fit:cover}
+.map-card .mc-body{flex:1; padding:10px 10px 10px 12px; min-width:0}
+.map-card .mc-meta{font-size:10.5px; font-weight:800; color:var(--green); margin-bottom:2px}
+.map-card .mc-title{font-size:14px; font-weight:800; letter-spacing:-.02em; margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.map-card .mc-desc{font-size:11px; color:var(--muted); margin:0 0 7px; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+.map-card .mc-actions{display:flex; gap:6px}
+.map-card .mc-actions button{border:none; border-radius:10px; padding:7px 10px; font-size:11px; font-weight:800}
+.map-card .mc-actions .detail{background:var(--green); color:#fff}
+.map-card .mc-actions .close{background:#F1EADC; color:var(--ink2); padding:7px 9px}
+.map-legend{position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(255,253,249,.92); border:1px solid var(--line2); border-radius:999px; padding:5px 11px; font-size:10px; font-weight:700; color:var(--ink2); white-space:nowrap; box-shadow:var(--shadow-sm)}
+.fbmap{position:absolute; inset:0; background:#CFE2E8; overflow:hidden}
+.fbmap svg.fb-bg{position:absolute; inset:0; width:100%; height:100%}
+.fbmap .fb-label{position:absolute; font-size:10px; font-weight:800; color:#55655C; letter-spacing:.02em; opacity:.85; white-space:nowrap; transform:translate(-50%,-50%); pointer-events:none}
+.fb-pin{position:absolute; transform:translate(-50%,-100%); border:none; background:none; padding:0; z-index:3}
+.fb-pin .pin{width:32px; height:32px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid #FFFDF9; box-shadow:0 4px 10px rgba(30,40,30,.3)}
+.fb-pin .pin span{transform:rotate(45deg); font-size:14px}
+.fb-pin.active .pin{box-shadow:0 0 0 5px rgba(233,116,74,.35), 0 6px 12px rgba(30,40,30,.4)}
+.fb-pin.active{z-index:6}
+.fbmap .map-legend{position:absolute; top:8px; left:10px; z-index:30; background:rgba(255,253,249,.92); border:1px solid var(--line2); border-radius:999px; padding:5px 10px; font-size:9.5px; font-weight:700; color:var(--ink2); white-space:nowrap; box-shadow:var(--shadow-sm)}
+
+/* ---------- market view ---------- */
+.market-head{padding:18px 16px 4px}
+.market-head h1{font-size:26px; font-weight:900; letter-spacing:-.03em; margin:6px 0 6px; line-height:1.2}
+.market-head p{margin:0; font-size:12.5px; color:var(--ink2)}
+.aff-block{margin:18px 16px 0; background:#fff; border:1px solid var(--line2); border-radius:22px; padding:16px 14px 14px; box-shadow:var(--shadow-sm)}
+.aff-head{margin-bottom:12px}
+.aff-head h2{font-size:16px; font-weight:900; letter-spacing:-.025em; margin:6px 0 0; line-height:1.3}
+.aff-head p{margin:3px 0 0; font-size:11px; color:var(--muted); font-weight:600}
+.aff-src{display:inline-flex; align-items:center; font-size:10px; font-weight:800; padding:5px 9px; border-radius:999px; white-space:nowrap}
+.aff-slot-note{display:inline-block; margin-left:5px; font-size:10px; font-weight:700; color:var(--muted)}
+.src-coupang{background:#FDE8E1; color:#C24A22}
+.src-naver{background:#E3F1E8; color:#1B6B45}
+.src-agoda{background:#E7EAF6; color:#3C4E9A}
+.src-both{background:#F3EAD9; color:#8A6420}
+.src-shopback{background:#FFEBDD; color:#B8531C}
+.sb-block{border-color:#F4CFB4; background:linear-gradient(180deg,#FFF8F2 0%,#FFFFFF 62%)}
+.sb-desc{margin:0 0 12px; font-size:12px; line-height:1.6; color:var(--ink2); letter-spacing:-.01em}
+.sb-code-row{display:flex; flex-direction:column; gap:8px}
+.sb-code-box{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:14px; border:1.5px dashed #F0A574; background:#FFF3E8}
+.sb-code-box .lbl{font-size:10.5px; font-weight:800; color:#B35A27; white-space:nowrap}
+.sb-code-box b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:18px; font-weight:900; letter-spacing:.06em; color:#8E3D10}
+.sb-btns{display:flex; gap:8px}
+.sb-copy,.sb-go{flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:44px; border-radius:12px; padding:11px 10px; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; text-decoration:none; cursor:pointer; transition:background .18s, border-color .18s, transform .12s}
+.sb-copy{background:#fff; border:1.5px solid #F0A574; color:#B8460F}
+.sb-copy:hover{background:#FFF3E8}
+.sb-copy:active,.sb-go:active{transform:scale(.97)}
+.sb-go{flex:1.35 1 0; background:#E8611C; border:1.5px solid #E8611C; color:#fff; box-shadow:0 4px 12px rgba(232,97,28,.24)}
+.sb-go:hover{background:#D25313; border-color:#D25313}
+.sb-go .arr{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800}
+.sb-cond{margin:10px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); font-weight:600}
+.goods-list{display:grid; gap:9px}
+.good{display:flex; gap:11px; align-items:center; padding:10px; border-radius:16px; background:#FBF7EF; border:1px solid var(--line2)}
+.good .ico{width:46px; height:46px; flex:none; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; background:#fff; border:1px solid var(--line2)}
+.good .txt{flex:1; min-width:0}
+.good .txt b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.good .txt small{display:block; font-size:11px; color:var(--muted); line-height:1.4; margin-top:2px}
+.good .txt .tour-price{display:inline-block; margin:3px 0 1px; font-size:11.5px; font-weight:900; color:var(--coral-deep); background:var(--coral-soft); padding:1px 7px; border-radius:7px; letter-spacing:-.01em; line-height:1.5}
+.good .btns{display:flex; flex-direction:column; gap:5px; flex:none}
+.aff-btn{border:none; border-radius:10px; padding:7px 9px; font-size:10.5px; font-weight:800; white-space:nowrap; display:inline-block; text-decoration:none; text-align:center; cursor:pointer}
+.aff-btn.coupang{background:var(--coral); color:#fff}
+.aff-btn.naver{background:var(--green); color:#fff}
+.aff-btn.agoda{background:#3C4E9A; color:#fff}
+.aff-btn.slot{background:#EFE9DC; color:#7C877F}
+.aff-btn:active{transform:scale(.97)}
+.region-aff-list{display:grid; gap:8px}
+.region-aff{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px; background:#FBF7EF; border:1px solid var(--line2)}
+.region-aff .l{display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; letter-spacing:-.02em}
+.region-aff .l .e{font-size:19px}
+.region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
+.aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
+
+/* ---------- bottom nav ---------- */
+.tabbar{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:var(--app-w); z-index:70;
+  height:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px);
+  display:grid; grid-template-columns:repeat(5, 1fr); align-items:center;
+  background:rgba(255,253,249,.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(60,45,20,.06);
+}
+.tab{border:none; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A948C; font-size:10px; font-weight:700; letter-spacing:-.03em; padding:6px 0; white-space:nowrap}
+.tab svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.tab.active{color:var(--green)}
+.tab.active svg{stroke:var(--green)}
+.tab.active .tab-label{font-weight:900}
+.tab .tab-dot{width:4px; height:4px; border-radius:50%; background:var(--coral); opacity:0; margin-top:-1px}
+.tab.active .tab-dot{opacity:1}
+
+/* ---------- overlays / sheets ---------- */
+.overlay{
+  position:fixed; inset:0; z-index:90; background:rgba(20,28,22,.5); display:flex; align-items:flex-end; justify-content:center;
+  opacity:0; transition:opacity .2s ease;
+}
+.overlay.open{opacity:1}
+.sheet{
+  width:100%; max-width:var(--app-w); max-height:93dvh; overflow-y:auto; background:var(--paper);
+  border-radius:26px 26px 0 0; transform:translateY(26px); transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  position:relative; box-shadow:0 -12px 40px rgba(20,20,10,.25); overscroll-behavior:contain;
+}
+.overlay.open .sheet{transform:translateY(0)}
+.overlay.ask-overlay{z-index:120; background:rgba(20,28,22,.4)}
+.ask-sheet{border-radius:26px 26px 0 0; padding:18px 16px calc(20px + env(safe-area-inset-bottom, 0px))}
+
+.detail-hero{position:relative; height:204px; background:var(--cream); overflow:hidden}
+.detail-hero img{width:100%; height:100%; object-fit:cover}
+.detail-hero .cover-art{height:100%}
+.detail-hero .cover-emoji{font-size:82px}
+.detail-hero .hero-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,20,15,.28) 0%, rgba(15,20,15,0) 30%, rgba(15,20,15,0) 70%, rgba(15,20,15,.35) 100%); pointer-events:none}
+.icon-btn.close{
+  position:absolute; top:12px; left:12px; z-index:3; width:36px; height:36px; border-radius:50%; border:none;
+  background:rgba(255,253,249,.94); color:var(--ink); font-size:16px; font-weight:800; box-shadow:0 3px 10px rgba(0,0,0,.18);
+  display:flex; align-items:center; justify-content:center;
+}
+.detail-hero .hero-top{position:absolute; top:12px; right:12px; z-index:3; display:flex; gap:6px; align-items:center}
+.detail-hero .badge{box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.photo-credit{position:absolute; right:10px; bottom:10px; z-index:3; font-size:9.5px; font-weight:700; color:#fff; background:rgba(20,25,20,.5); padding:4px 8px; border-radius:999px; backdrop-filter:blur(4px)}
+.detail-body{padding:15px 16px 22px}
+.detail-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.dc{font-size:11px; font-weight:800; padding:5px 9px; border-radius:999px; background:#F1EADC; color:var(--ink2)}
+.dc.cat{background:var(--green); color:#fff}
+.dc.reg{background:var(--coral-soft); color:var(--coral-deep)}
+.detail-title{margin:0 0 2px; font-size:23px; font-weight:900; letter-spacing:-.03em; line-height:1.22}
+.detail-vn{font-size:12px; color:var(--muted); font-weight:600; margin:0 0 10px}
+.detail-desc{font-size:13px; color:var(--ink2); line-height:1.58; margin:0 0 11px}
+.info-grid{display:grid; gap:0; border:1px solid var(--line2); border-radius:18px; overflow:hidden; background:#fff; margin-bottom:13px}
+.info-row{display:flex; gap:10px; padding:9px 12px; border-bottom:1px solid var(--line2); align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-row .k{flex:none; width:98px; font-size:11.5px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:5px; padding-top:1px}
+.info-row .v{flex:1; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5}
+.info-row .v small{display:block; font-weight:500; color:var(--muted); font-size:11px; margin-top:2px}
+.pill{display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:800}
+.pill-ok{background:var(--green-soft); color:var(--green)}
+.pill-partial{background:#F1E9D8; color:#7A6425}
+.pill-no{background:#EFEAE2; color:#6C756D}
+.lang-chips{display:flex; flex-wrap:wrap; gap:5px}
+.lang-chips span{font-size:11px; font-weight:700; background:#F4EEE1; padding:3px 8px; border-radius:8px; color:var(--ink2)}
+
+.detail-actions{display:grid; gap:8px; margin-bottom:14px}
+.btn-primary{
+  width:100%; border:none; border-radius:16px; padding:15px 16px; background:var(--green); color:#fff;
+  font-size:14px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px rgba(31,77,58,.26);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-primary:active{transform:scale(.985)}
+.btn-outline{
+  width:100%; border:1px solid var(--line); border-radius:16px; padding:13px 16px; background:#fff; color:var(--ink);
+  font-size:13.5px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-agoda{
+  width:100%; border:none; border-radius:16px; padding:14px 16px; background:#3C4E9A; color:#fff; font-size:13.5px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 8px 18px rgba(60,78,154,.22); text-decoration:none; box-sizing:border-box;
+}
+.aff-slot{border-top:1px dashed var(--line); padding-top:14px; margin-top:4px}
+.aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
+.aff-slot .disclosure-line{margin-top:9px}
+.verified-note{font-size:10.5px; color:var(--muted); margin-top:10px; text-align:center}
+
+/* ask sheet */
+.ask-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:12px}
+.ask-flag{width:42px; height:42px; flex:none; border-radius:14px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:15px; font-weight:800; color:var(--coral-deep); letter-spacing:.02em}
+.ask-head b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.ask-head small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.ask-spot-name{font-size:11.5px; font-weight:800; color:var(--green); background:var(--green-soft); display:inline-block; padding:4px 9px; border-radius:999px; margin-bottom:10px}
+.ask-phrase{
+  display:flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--green); border-radius:18px;
+  padding:14px 14px; margin-bottom:10px; box-shadow:0 6px 16px rgba(31,77,58,.08);
+}
+.ask-phrase .vn-text{flex:1; font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.35}
+.ask-phrase .vn-text small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:4px; letter-spacing:0}
+.copy-btn{border:none; background:var(--coral); color:#fff; border-radius:12px; padding:10px 13px; font-size:12.5px; font-weight:800; white-space:nowrap; box-shadow:0 4px 10px rgba(233,116,74,.28)}
+.ask-sub{font-size:11px; color:var(--muted); margin:0 0 10px}
+.ask-links{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px}
+.ask-link{
+  display:flex; align-items:center; justify-content:center; gap:6px; border-radius:14px; padding:12px 10px; font-size:12.5px; font-weight:800;
+  text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+}
+.ask-link.zalo{background:#E8F2FD; border-color:#BBD8F6; color:#0B67C2}
+.ask-link.mess{background:#F1EDFD; border-color:#CDBFF5; color:#5B3DC2}
+.ask-link.kakao{background:#FDF6C8; border-color:#EFDD74; color:#5B4A00}
+.ask-link.tel{background:var(--green-soft); border-color:#BEDCCB; color:var(--green)}
+.ask-link.map{background:#fff; color:var(--ink)}
+.ask-link.slot{background:#F2ECE0; color:#8A948C; border-style:dashed}
+.ask-link:active{transform:scale(.98)}
+.kakao-id{display:flex; align-items:center; justify-content:space-between; gap:8px; background:#FDF6C8; border:1px solid #EFDD74; border-radius:14px; padding:10px 12px; font-size:12.5px; font-weight:800; color:#5B4A00; margin-bottom:8px}
+.kakao-id button{border:none; background:#5B4A00; color:#fff; border-radius:9px; padding:6px 9px; font-size:11px; font-weight:800}
+
+#toast{
+  position:fixed; left:50%; bottom:calc(var(--tabbar-h) + 24px); transform:translate(-50%, 12px); z-index:200;
+  background:rgba(27,38,31,.94); color:#fff; font-size:12.5px; font-weight:700; padding:11px 16px; border-radius:14px;
+  opacity:0; pointer-events:none; transition:all .22s ease; max-width:calc(var(--app-w) - 40px); text-align:center; line-height:1.45;
+}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 1분 일정표 ---------- */
+.plan-head{padding:18px 16px 4px}
+.plan-head h1{font-size:27px; font-weight:900; letter-spacing:-.03em; margin:6px 0 6px; line-height:1.2}
+.plan-head p{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.6}
+.plan-head p b{color:var(--green); font-weight:800}
+.plan-list{display:grid; gap:16px; padding:14px 16px 0}
+.plan-card{background:#fff; border:1px solid var(--line2); border-radius:22px; box-shadow:var(--shadow-sm); overflow:hidden}
+.plan-top{padding:15px 15px 12px; background:linear-gradient(135deg,#FFF7EE,#FBE7D6); border-bottom:1px solid var(--line2)}
+.plan-card.p-rainy .plan-top{background:linear-gradient(135deg,#EAF3F8,#D5E6F1)}
+.plan-card.p-anthuong .plan-top{background:linear-gradient(135deg,#F1F8F2,#DDEDE2)}
+.plan-title{margin:0; font-size:17.5px; font-weight:900; letter-spacing:-.03em; line-height:1.3; display:flex; align-items:center; gap:7px}
+.plan-emoji{font-size:21px; line-height:1}
+.plan-sub{margin:4px 0 9px; font-size:11.5px; color:var(--ink2); font-weight:600; line-height:1.5}
+.plan-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.plan-chip{font-size:10.5px; font-weight:800; color:var(--green); background:#fff; border:1px solid var(--line2); padding:4px 8px; border-radius:999px; white-space:nowrap}
+.plan-mapall{margin-left:auto; border:none; background:var(--green); color:#fff; font-size:10.5px; font-weight:800; padding:6px 10px; border-radius:999px; white-space:nowrap}
+.plan-steps{list-style:none; margin:0; padding:8px 12px 14px}
+.plan-day{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:900; color:var(--coral-deep); letter-spacing:.03em; padding:10px 4px 6px}
+.plan-day::after{content:""; flex:1; height:1px; background:var(--line2)}
+.plan-step{display:flex; gap:9px; align-items:stretch; padding:4px 0}
+.plan-time{flex:none; width:42px; text-align:right; font-size:12px; font-weight:800; color:var(--green); padding-top:16px; letter-spacing:0}
+.plan-rail{flex:none; width:14px; position:relative}
+.plan-rail::before{content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--line)}
+.plan-step.first .plan-rail::before{top:25px}
+.plan-step.last .plan-rail::before{bottom:calc(100% - 25px)}
+.plan-dot{position:absolute; left:1px; top:19px; width:12px; height:12px; border-radius:50%; background:var(--coral); border:2px solid #fff; box-shadow:0 0 0 2px var(--coral-soft); z-index:1}
+.plan-step-card{flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:7px 8px 7px 7px; border:1px solid var(--line2); background:#FBF7EF; border-radius:15px; cursor:pointer; text-align:left; transition:transform .12s ease}
+.plan-step-card:active{transform:scale(.985)}
+.plan-thumb{width:56px; height:56px; flex:none; border-radius:11px; overflow:hidden; background:var(--cream); display:block}
+.plan-thumb img{width:100%; height:100%; object-fit:cover}
+.plan-step-txt{flex:1; min-width:0; display:block}
+.plan-step-txt b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.32; word-break:keep-all}
+.plan-step-txt small{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11px; color:var(--muted); font-weight:600; line-height:1.4; margin-top:2px; word-break:keep-all}
+.plan-mapbtn{flex:none; width:34px; height:34px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:15px; display:flex; align-items:center; justify-content:center; padding:0}
+.plan-teaser{display:grid; grid-template-columns:minmax(0,1fr); gap:9px}
+.plan-tease{display:flex; align-items:center; gap:11px; padding:12px 13px; border-radius:16px; border:1px solid var(--line2); background:#fff; text-align:left; box-shadow:var(--shadow-sm); width:100%; min-width:0}
+.plan-tease .tl-emoji{width:40px; height:40px; flex:none; border-radius:13px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-size:19px}
+.plan-tease .tl-txt{flex:1; min-width:0}
+.plan-tease b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.plan-tease small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.plan-tease .arrow{color:var(--muted); font-size:16px}
+
+.local-pending{color:var(--muted); font-weight:600}
+
+@media (max-width: 359px){
+  .brand-sub{max-width:118px}
+  .top-pill{padding:6px 8px; font-size:11px}
+  .tab{font-size:9.5px}
+  .plan-time{width:38px; font-size:11.5px}
+  .plan-step-txt b{font-size:12.5px}
+}
+@media (min-width: 481px){
+  .overlay{align-items:center}
+  .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
+}
+
+/* ---------- Miravue Pick 허브 내비 (도시 전환) ---------- */
+:root{--hub-nav-h:46px}
+.hub-sticky{position:sticky; top:0; z-index:60}
+.hub-sticky .topbar{position:static}
+.hub-nav{
+  position:relative; display:flex; align-items:center; gap:5px; height:var(--hub-nav-h);
+  padding:0 12px; background:var(--green); color:var(--ivory);
+  overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch; box-shadow:0 2px 10px rgba(20,40,30,.18);
+}
+.hub-nav::-webkit-scrollbar{display:none}
+.hub-nav a{
+  flex:none; display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:6px 11px;
+  border-radius:999px; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.1;
+  color:var(--ivory); text-decoration:none; opacity:.84; transition:background .18s, opacity .18s, color .18s;
+}
+.hub-nav a .flag{font-size:12.5px; line-height:1}
+.hub-nav a:hover{background:rgba(250,244,234,.16); opacity:1}
+.hub-nav a[aria-current="page"]{background:var(--ivory); color:var(--green); opacity:1; box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#sec-stay, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
+@media (max-width:359px){
+  .hub-nav{padding:0 8px; gap:4px}
+  .hub-nav a{padding:6px 9px; font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hub-nav a{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HUB NAV (도시 전환) ================= -->
+  <div class="hub-sticky">
+  <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
+    <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
+    <a href="https://miravue-trip.github.io/danangpick/"><span class="flag" aria-hidden="true">🇻🇳</span>다낭</a>
+    <a href="https://miravue-trip.github.io/hochiminhpick/"><span class="flag" aria-hidden="true">🇻🇳</span>호치민</a>
+    <a href="https://miravue-trip.github.io/bangkokpick/"><span class="flag" aria-hidden="true">🇹🇭</span>방콕</a>
+    <a href="https://miravue-trip.github.io/taipeipick/"><span class="flag" aria-hidden="true">🇹🇼</span>타이베이</a>
+    <a href="https://miravue-trip.github.io/japanpick/" aria-current="page"><span class="flag" aria-hidden="true">🇯🇵</span>일본</a>
+  </nav>
+  <script>(function(){var n=document.querySelector('.hub-nav');if(!n)return;var a=n.querySelector('[aria-current="page"]');if(a)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2);})();</script>
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">JapanPick<span class="dot">.</span></div>
+        <div class="brand-sub">일본에서, 한 번에 · 비 오는 날 체크</div>
+      </div>
+    </div>
+    <button class="top-pill" onclick="switchTab('map')" aria-label="지도 열기"><span class="flag">📍</span> 일본 5개 권역</button>
+  </header>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home" aria-label="홈">
+    <!-- ================= 상단 경제적 이해관계 고지 ================= -->
+    <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
+      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">JAPAN LOCAL SPOTS · 2026</div>
+      <h1>일본에서,<br><em>한 번에</em>.</h1>
+      <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 영업시간·브레이크타임·가능 언어를 한눈에 보고, 일본어 문장·전화로 한 줄 문의까지.</p>
+      <div class="hero-actions">
+        <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
+        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="assets/photo_kiyomizu.jpg" alt="해질녘 기요미즈데라 (교토 대표 이미지)" style="object-position:50% 45%">
+      <div class="veil"></div>
+      <span class="float-chip">📷 일본 랜드마크</span>
+      <div class="cap">
+        <div><b>비 와도 문 여는 곳부터</b><small>해질녘 기요미즈데라 · 교토</small></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="sec-head">
+        <div><h2>오늘의 픽</h2><p>편집장이 고른 일본 5개 권역 로컬 스팟</p></div>
+        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
+      </div>
+      <div class="pick-scroll" id="pickScroll"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>권역으로 찾기</h2><p>도쿄·오사카·교토·후쿠오카, 권역별 로컬 스팟</p></div></div>
+      <div class="region-grid" id="regionGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>상황으로 찾기</h2><p>여행 중 바로 겪는 문제부터</p></div></div>
+      <div class="sit-grid">
+        <button class="sit-btn" onclick="goSpots({situation:'rainy'})">
+          <span class="lead"><span class="ico">🌧️</span><span>비 오는 날 OK<small>지붕·실내에서 먹고 쉬는 곳</small></span></span><span class="arrow">›</span>
+        </button>
+        <button class="sit-btn" onclick="goSpots({situation:'nobreak'})">
+          <span class="lead"><span class="ico">⏰</span><span>브레이크타임 없음<small>오후 2~5시에 문 닫는 가게 거르기</small></span></span><span class="arrow">›</span>
+        </button>
+        <button class="sit-btn" onclick="goSpots({situation:'chat'})">
+          <span class="lead"><span class="ico">💬</span><span>일본어·전화 문의<small>오늘 여는지 한 줄로 물어볼 수 있는 곳</small></span></span><span class="arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="sec-plan">
+      <div class="sec-head">
+        <div><h2>🗓️ 1분 일정표</h2><p>고민 없이 따라가는 코스 3가지 · 시간표를 누르면 상세 카드가 열려요</p></div>
+        <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
+      </div>
+      <div class="plan-teaser" id="planTeaser"></div>
+    </section>
+
+    <section class="section">
+      <div class="agoda-banner">
+        <span class="tag">AGODA · 제휴</span>
+        <b>이 동네 숙소 최저가 보기</b>
+        <p>시부야·신주쿠·아사쿠사·긴자·도쿄역·오사카·교토·후쿠오카 — 아고다 일본 숙소 가격을 비교해 보세요.</p>
+        <p class="aff-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+        <div class="row">
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
+          <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>일본 로컬 풍경</h2><p>일본 대표 스팟 (Google Maps)</p></div></div>
+      <div class="mood-strip">
+        <figure><img src="assets/photo_dotonbori.jpg" alt="도톤보리 네온 거리 (오사카)" loading="lazy"><figcaption>도톤보리 네온 거리</figcaption></figure>
+        <figure class="tall"><img src="assets/photo_arashiyama.jpg" alt="아라시야마 대나무숲 (교토)" loading="lazy"><figcaption>아라시야마 대나무숲</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="disclosure-box">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
+      스팟 영업시간·휴무는 2026-12-21 기준 공개 정보(Google Maps)로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
+    </div>
+    <footer class="site-foot">
+      <b>JapanPick · 일본픽</b><br>일본에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 JapanPick
+    </footer>
+  </section>
+
+  <!-- ================= SPOTS ================= -->
+  <section class="view" id="view-spots" aria-label="스팟">
+    <div class="filter-panel" id="filterPanel">
+      <div class="result-bar">
+        <span class="result-count" id="resultCount"></span>
+        <span class="result-tools">
+          <button class="reset-btn" id="resetBtn" onclick="resetFilters()">필터 초기화</button>
+          <button class="filter-toggle" id="filterToggle" type="button" onclick="toggleFilterPanel()" aria-expanded="true" aria-controls="filterBody">필터 접기 ▴</button>
+        </span>
+      </div>
+      <div class="filter-body" id="filterBody">
+        <div class="filter-label">지역</div>
+        <div class="chips" id="regionChips"></div>
+        <div class="filter-label">카테고리</div>
+        <div class="chips" id="catChips"></div>
+        <div class="filter-label">상황</div>
+        <div class="chips" id="sitChips"></div>
+      </div>
+    </div>
+    <div class="spot-list" id="spotList"></div>
+  </section>
+
+  <!-- ================= MAP ================= -->
+  <section class="view" id="view-map" aria-label="지도">
+    <div class="map-toolbar">
+      <div class="chips" id="mapRegionChips"></div>
+    </div>
+    <div id="map"></div>
+    <div class="map-card" id="mapCard" hidden></div>
+  </section>
+
+  <!-- ================= 1-MINUTE ITINERARY ================= -->
+  <section class="view" id="view-plan" aria-label="1분 일정표">
+    <div class="plan-head">
+      <div class="eyebrow">1-MINUTE ITINERARY</div>
+      <h1>🗓️ 1분 일정표</h1>
+      <p>시간표의 스팟을 누르면 <b>상세 카드</b>가 바로 열리고, <b>📍</b> 버튼을 누르면 <b>지도</b>에서 위치를 찾아줘요. 영업시간은 2026-12-21 기준이니 방문 전 한 번 더 확인하세요.</p>
+    </div>
+    <p class="disclosure-above plan-top-note">※ 안내: 본 페이지에는 제휴 링크가 포함되어 있으며, 구매·예약 시 일정액의 수수료를 제공받습니다.</p>
+    <div class="plan-list" id="planList"></div>
+    <div class="disclosure-box">
+      일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
+    </div>
+    <footer class="site-foot">
+      <b>JapanPick · 일본픽</b><br>일본에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 JapanPick
+    </footer>
+  </section>
+
+  <!-- ================= MARKET ================= -->
+  <section class="view" id="view-market" aria-label="준비물·숙소">
+    <div class="market-head">
+      <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
+      <h1>일본 준비물 &amp; 숙소</h1>
+      <p>우천·장마 대비 꿀템부터 동네별 숙소 최저가까지 한 번에.</p>
+    </div>
+    <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+
+    <section class="aff-block" id="sec-goods">
+      <div class="aff-head">
+        <span class="aff-src src-both">쿠팡 파트너스 · 네이버 쇼핑 커넥트</span>
+        <h2>🧳 일본 여행 필수템 모음</h2><p>우비 · 방수팩 · 샤워기 필터 · 멀티어댑터 · 상비약</p>
+      </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="goods-list" id="goodsList"></div>
+      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line" style="margin-top:4px">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="aff-block" id="sec-stay">
+      <div class="aff-head">
+        <span class="aff-src src-agoda">아고다</span>
+        <h2>🏨 일본 숙소 최저가 보기</h2><p>권역을 고르면 아고다 도쿄·오사카·교토·후쿠오카 최저가로 이동</p>
+      </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="region-aff-list" id="stayList"></div>
+      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
+
+    <!-- 추가 캐시백 팁 · 샵백(ShopBack) 초대코드 (아고다 제휴 링크와 별개) -->
+    <section class="aff-block sb-block" id="sec-shopback" aria-label="샵백 추가 캐시백 팁">
+      <div class="aff-head">
+        <span class="aff-src src-shopback">💡 추가 캐시백 팁 · 샵백 ShopBack</span>
+        <h2>💡 첫 샵백(ShopBack) 가입 시 5,000원 보너스</h2>
+      </div>
+      <p class="sb-desc">아고다·트립닷컴·익스피디아 등을 직접 예약할 때 샵백을 경유하면 추가 캐시백을 받을 수 있어요. (※ 위 아고다 최저가 버튼과 중복 적립은 되지 않으니, 다른 예약처 이용 시 참고하세요!)</p>
+      <div class="sb-code-row">
+        <div class="sb-code-box"><span class="lbl">초대 코드</span><b id="shopbackCode">0mJjQq</b></div>
+        <div class="sb-btns">
+          <button class="sb-copy" type="button" onclick="copyShopbackCode()">코드 복사</button>
+          <a class="sb-go" href="https://www.shopback.co.kr/referred-signup-bonus?raf=0mJjQq" target="_blank" rel="noopener noreferrer" aria-label="샵백 가입 페이지 새 창으로 열기 (초대코드 0mJjQq 자동 적용)">샵백 바로가기 <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="sb-cond">샵백 바로가기 링크로 가입하면 초대코드 0mJjQq가 자동 적용돼요 · 가입 후 180일 이내 적립 캐시백 ₩5,000 승인 완료 시 지급</p>
+    </section>
+
+    <div class="disclosure-box">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
+      샵백(ShopBack) 초대코드 안내는 샵백 친구 초대 프로그램에 따른 것으로, 가입·적립 조건은 샵백 앱 안내를 확인하세요.<br>
+      상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
+    </div>
+    <footer class="site-foot">
+      <b>JapanPick · 일본픽</b><br>일본에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 JapanPick
+    </footer>
+  </section>
+
+  <!-- ================= BOTTOM TABS ================= -->
+  <nav class="tabbar" role="tablist" aria-label="하단 탭">
+    <button class="tab active" data-tab="home" onclick="switchTab('home')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.7 20v-5.4h4.6V20"/></svg>
+      <span class="tab-label">홈</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="spots" onclick="switchTab('spots')" role="tab">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg>
+      <span class="tab-label">스팟</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="plan" onclick="switchTab('plan')" role="tab">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8.2 13.5h2.2"/><path d="M13.6 13.5h2.2"/><path d="M8.2 17h2.2"/><path d="M13.6 17h2.2"/></svg>
+      <span class="tab-label">일정표</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="map" onclick="switchTab('map')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M12 21.5s7-5.6 7-11.2a7 7 0 1 0-14 0c0 5.6 7 11.2 7 11.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
+      <span class="tab-label">지도</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="market" onclick="switchTab('market')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1.1 11.5h-15.2z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>
+      <span class="tab-label">준비물/숙소</span><span class="tab-dot"></span>
+    </button>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ================= SPOT DETAIL SHEET ================= -->
+<div id="spotSheet" class="overlay" hidden onclick="if(event.target===this) closeSpot()">
+  <div class="sheet" id="spotSheetPanel" role="dialog" aria-modal="true" aria-label="스팟 상세"></div>
+</div>
+
+<!-- ================= ASK SHEET ================= -->
+<div id="askSheet" class="overlay ask-overlay" hidden onclick="if(event.target===this) closeAsk()">
+  <div class="sheet ask-sheet" id="askSheetPanel" role="dialog" aria-modal="true" aria-label="LINE·전화 문의"></div>
+</div>
+
+<!-- ================= LEAFLET ================= -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script>
+/* =====================================================================
+   [1] AFFILIATE_LINKS — 제휴 링크 설정 블록
+   ---------------------------------------------------------------------
+   ★ 여기 값만 바꾸면 사이트 전체(홈·상세·준비물/숙소 탭)에 바로 반영됩니다.
+   ★ 빈 문자열("")은 '링크 슬롯(준비 중)'으로 표시되고, 링크를 넣으면
+     버튼을 눌렀을 때 새 창으로 열립니다. (rel="sponsored noopener")
+   ★ 대가성 문구는 페이지 하단·각 제휴 영역에 이미 들어가 있습니다.
+   ===================================================================== */
+const AFFILIATE_LINKS = {
+  "agoda": {
+    "shibuya": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085",
+    "tokyo": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085",
+    "osaka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9590",
+    "kyoto": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1784",
+    "fukuoka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16527"
+  },
+  "coupang": {
+    "raincoat": "https://link.coupang.com/a/jDyWPN6p64",
+    "drybag": "https://link.coupang.com/a/jDyYPD8UCW",
+    "showerFilter": "https://link.coupang.com/a/jDyZ4YrUmi",
+    "adapter": "https://link.coupang.com/a/jDy12iTpUi",
+    "medicine": "https://link.coupang.com/a/jDy3vAxt8K"
+  },
+  "naverShopping": {
+    "raincoat": "https://naver.me/xiLlwAEs",
+    "drybag": "https://naver.me/GwfvImmu",
+    "showerFilter": "https://naver.me/FBMtJ6Up",
+    "adapter": "https://naver.me/GYDQci5z",
+    "medicine": "https://naver.me/Gy3BNjLt"
+  },
+  "naverTravel": {}
+};
+
+/* =====================================================================
+   [2] 데이터 — 지역 / 카테고리 / 스팟 25곳
+   좌표·주소·영업시간은 2026-12-21 Google Maps(maps) 기준으로 확인. 정밀 조정은 lat/lng만 바꾸면 됩니다.
+   localTip은 현지 확인 내용을 얹는 자리(비어 있으면 '현지 체크 대기'로 표시), checkedBy는 현지 확인 담당.
+   zalo 값은 'LINE 문의 링크 슬롯'입니다(비어 있으면 슬롯 표시). 아고다 city 코드: 도쿄 5085 · 오사카 9590 · 교토 1784 · 후쿠오카 16527 (2026-12-21 agoda.com 응답 검증).
+   ===================================================================== */
+const REGIONS = [
+  {
+    "id": "all",
+    "name": "전체",
+    "short": "전체",
+    "en": "All",
+    "emoji": "✨",
+    "cls": ""
+  },
+  {
+    "id": "shibuya",
+    "name": "시부야·신주쿠",
+    "short": "시부야",
+    "en": "Shibuya · Shinjuku",
+    "emoji": "🏙️",
+    "cls": "t1"
+  },
+  {
+    "id": "tokyo",
+    "name": "아사쿠사·긴자·도쿄역",
+    "short": "아사쿠사",
+    "en": "Asakusa · Ginza · Tokyo Sta.",
+    "emoji": "🗼",
+    "cls": "t2"
+  },
+  {
+    "id": "osaka",
+    "name": "오사카·난바·우메다",
+    "short": "오사카",
+    "en": "Osaka · Namba · Umeda",
+    "emoji": "🐙",
+    "cls": "t3"
+  },
+  {
+    "id": "kyoto",
+    "name": "교토·기온·아라시야마",
+    "short": "교토",
+    "en": "Kyoto · Gion · Arashiyama",
+    "emoji": "⛩️",
+    "cls": "t4"
+  },
+  {
+    "id": "fukuoka",
+    "name": "후쿠오카·하카타·텐진",
+    "short": "후쿠오카",
+    "en": "Fukuoka · Hakata · Tenjin",
+    "emoji": "🍜",
+    "cls": "t5"
+  }
+];
+const REGION_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+
+const CATS = {
+  Restaurant:{emoji:'🍜', cls:'cat-rest'},
+  Cafe:      {emoji:'☕', cls:'cat-cafe'},
+  Stay:      {emoji:'🏨', cls:'cat-stay'},
+  Wellness:  {emoji:'💆', cls:'cat-well'},
+  Shopping:  {emoji:'🛍️', cls:'cat-shop'},
+  Attraction:{emoji:'📸', cls:'cat-attr'}
+};
+const CAT_ORDER = ['Restaurant','Cafe','Stay','Wellness','Shopping','Attraction'];
+
+const SPOTS = [
+  {
+    "badge": "Verified",
+    "likes": 46,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "45·46층 실내 전망대 · 우천 시 루프탑 통제",
+    "langs": [
+      "일본어",
+      "영어 안내",
+      "일부 한국어 안내"
+    ],
+    "price": "성인 3,000엔대 (온라인·현장 상이)",
+    "phone": "+81 3-4221-0229",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "shibuya-sky",
+    "name": "SHIBUYA SKY",
+    "kr": "시부야 스카이",
+    "region": "shibuya",
+    "category": "Attraction",
+    "lat": 35.6586719,
+    "lng": 139.7019848,
+    "address": "Shibuya Scramble Square 14F·45F·46F·Rooftop, 2-24-12 Shibuya, Shibuya City, Tokyo 150-6145",
+    "desc": "시부야 스크램블 교차로를 바로 아래 내려다보는 옥상 전망대. 45·46층 실내 전망대와 루프탑 'SKY STAGE'에서 도쿄 스카이트리와 맑은 날엔 후지산까지 볼 수 있다. 일몰 시간대 입장권은 빨리 매진되니 온라인 예약이 안전하다.",
+    "hours": "매일 10:00–22:30 (마지막 입장 21:20)",
+    "photo": "assets/photo_shibuya_sky.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 41,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "숲길·본전 야외 · 비 오면 우산 준비",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료 (정원·보물전 유료)",
+    "phone": "+81 3-3379-5511",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "meiji-jingu",
+    "name": "Meiji Jingu",
+    "kr": "메이지 신궁",
+    "region": "shibuya",
+    "category": "Attraction",
+    "lat": 35.6763976,
+    "lng": 139.6993259,
+    "address": "1-1 Yoyogikamizonocho, Shibuya, Tokyo 151-8557",
+    "desc": "하라주쿠 인파에서 몇 걸음만 들어가면 울창한 숲이 나오는 신궁. 도쿄 도심에 있지만 약 10만 그루의 숲에 둘러싸여 있어 다른 세상 같은 고요함을 준다. 본전 앞에서 참배하고, 정원(메이지 신궁 어원)까지 산책하기 좋다.",
+    "hours": "매일 06:10–16:10 (일출·일몰에 따라 변동)",
+    "photo": "assets/photo_meiji_jingu.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 33,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "골목 상점가 야외 · 비 오면 짧게",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "무료 (쇼핑 별도)",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "takeshita",
+    "name": "Takeshita-dori",
+    "kr": "다케시타 거리",
+    "region": "shibuya",
+    "category": "Shopping",
+    "lat": 35.6712628,
+    "lng": 139.7046759,
+    "address": "1-chome-16-6 Jingumae, Shibuya, Tokyo 150-0001",
+    "desc": "하라주쿠의 젊음이 모인 350m 골목. 크레페·달고나·패션 잡화·캐릭터 숍이 빼곡하게 늘어서 있어 구경만 해도 재미있다. 평일 낮에도 사람이 많아 사진은 골목 초입보다 안쪽에서 찍는 게 좋다.",
+    "hours": "24시간 개방 (상점은 대개 10:00–20:00)",
+    "photo": "assets/photo_takeshita.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 37,
+    "noBreak": true,
+    "closed": "북쪽 월 휴무 · 남쪽 화 휴무",
+    "rainy": "ok",
+    "rainyNote": "45층 실내 전망대 · 무료",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "+81 3-5320-7890",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "tokyo-met-observatory",
+    "name": "Tokyo Metropolitan Government Building Observatory",
+    "kr": "도쿄도청 전망대",
+    "region": "shibuya",
+    "category": "Attraction",
+    "lat": 35.689733,
+    "lng": 139.6916563,
+    "address": "2-8-1 Nishi-Shinjuku, Shinjuku City, Tokyo 163-8001 (Tochomae Sta. 45F)",
+    "desc": "도쿄도청 45층에 있는 무료 전망대. 신주쿠 고층 빌딩과 도쿄 스카이트리, 맑은 날엔 후지산까지 볼 수 있다. 북쪽 전망대는 17:30에 닫고 남쪽 전망대는 21:30까지 열어 야경을 보려면 남쪽으로 가면 된다(화요일 휴무).",
+    "hours": "북쪽 전망대 09:30–17:30 (월 휴무) · 남쪽 전망대 09:30–21:30 (화 휴무)",
+    "photo": "assets/photo_tokyo_met.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 35,
+    "noBreak": true,
+    "closed": "연중무휴 (점포별 상이)",
+    "rainy": "partial",
+    "rainyNote": "골목 식당가 · 비 오면 짧은 동선으로",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "1인 1,000~3,000엔대",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "omoide-yokocho",
+    "name": "Omoide Yokocho",
+    "kr": "오모이데 요코초",
+    "region": "shibuya",
+    "category": "Restaurant",
+    "lat": 35.6927037,
+    "lng": 139.6995778,
+    "address": "1-chome-2-2 Nishishinjuku, Shinjuku City, Tokyo 160-0023",
+    "desc": "신주쿠 서쪽 출구 바로 옆, 골목에 야키토리·라멘 노점이 옹기종기 붙어 있는 '추억의 골목'. 저녁이 되면 연기와 등불이 어우러져 옛 도쿄 같은 분위기가 난다. 자리는 좁으니 2~3명 단위가 좋다.",
+    "hours": "24시간 개방 (식당은 대개 17:00–24:00)",
+    "photo": "assets/photo_omoide_yokocho.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 48,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "본당·오층탑 실내 관람 · 경내는 야외",
+    "langs": [
+      "일본어",
+      "영어 안내",
+      "중국어 안내"
+    ],
+    "price": "무료",
+    "phone": "+81 3-3842-0181",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "sensoji",
+    "name": "Sensoji Temple",
+    "kr": "센소지",
+    "region": "tokyo",
+    "category": "Attraction",
+    "lat": 35.7147651,
+    "lng": 139.7966553,
+    "address": "2-chome-3-1 Asakusa, Taito City, Tokyo 111-0032",
+    "desc": "도쿄에서 가장 오래된 사원으로, 커다란 붉은 가미나리몬(천둥문)과 '뇌문(雷門)' 등불이 아사쿠사의 상징이다. 나카미세 상점가를 지나 본당까지 이어지는 동선이 볼거리. 아침 일찍 가면 인파가 적어 사진 찍기 좋다.",
+    "hours": "본당 06:00–17:00 (계절별 상이) · 경내 상시 개방",
+    "photo": "assets/photo_sensoji.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 44,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 전망대·쇼핑몰(솔라마치) · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어",
+      "일부 한국어 안내"
+    ],
+    "price": "전망대 유료 (현장·온라인 상이)",
+    "phone": "+81 570-550-634",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "tokyo-skytree",
+    "name": "Tokyo Skytree",
+    "kr": "도쿄 스카이트리",
+    "region": "tokyo",
+    "category": "Attraction",
+    "lat": 35.7100627,
+    "lng": 139.8107004,
+    "address": "1-chome-1-2 Oshiage, Sumida City, Tokyo 131-0045",
+    "desc": "높이 634m, 일본에서 가장 높은 방송탑. 350m 전망 데크와 450m 유리 바닥 '거울 스카이'에서 도쿄 시내가 한눈에 들어온다. 아래 도쿄 솔라마치 쇼핑몰과 수족관(스미다 수족관)이 있어 비 오는 날 코스로 좋다.",
+    "hours": "매일 10:00–22:00 (토·일 09:00–22:00)",
+    "photo": "assets/photo_skytree.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 32,
+    "noBreak": true,
+    "closed": "연중무휴 (연말연시 제외)",
+    "rainy": "ok",
+    "rainyNote": "백화점 전 층 실내 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "입장 무료 (쇼핑 별도)",
+    "phone": "+81 3-3562-1111",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "ginza-mitsukoshi",
+    "name": "Mitsukoshi Ginza",
+    "kr": "긴자 미쓰코시",
+    "region": "tokyo",
+    "category": "Shopping",
+    "lat": 35.6712864,
+    "lng": 139.7657382,
+    "address": "4-chome-6-16 Ginza, Chuo City, Tokyo 104-8212",
+    "desc": "1673년 창업한 일본 최고 노포 백화점의 긴자 본점. 지하 식품관 '은좌'의 디저트·반찬, 7층의 이세탄 일러스트 갤러리까지 볼거리가 많다. 정면의 사자 동상 앞이 약속 장소로 유명하다.",
+    "hours": "매일 10:00–20:00",
+    "photo": "assets/photo_ginza_mitsukoshi.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 30,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "지하상가(캐릭터 스트리트·라멘 스트리트) · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "입장 무료 (구매 별도)",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "tokyo-station-first-avenue",
+    "name": "Tokyo Station First Avenue",
+    "kr": "도쿄역 일번가",
+    "region": "tokyo",
+    "category": "Shopping",
+    "lat": 35.6822889,
+    "lng": 139.7684903,
+    "address": "1-chome-9-1 Marunouchi, Chiyoda City, Tokyo 100-0005",
+    "desc": "도쿄역 지하에 이어진 대형 상점가. '도쿄 캐릭터 스트리트'에는 포켓몬·지브리·산리오 등 캐릭터 숍이, '도쿄 라멘 스트리트'에는 유명 라멘집이 모여 있다. 비 오는 날에도 젖지 않고 도쿄역 구내를 구경할 수 있다.",
+    "hours": "매일 10:00–20:30 (점포별 상이)",
+    "photo": "assets/photo_first_avenue.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 29,
+    "noBreak": true,
+    "closed": "월요일 휴무",
+    "rainy": "ok",
+    "rainyNote": "실내 박물관 · 무료",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "+81 50-5541-8600",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "intermediatheque",
+    "name": "Intermediatheque",
+    "kr": "인터미디어테크",
+    "region": "tokyo",
+    "category": "Attraction",
+    "lat": 35.6799582,
+    "lng": 139.7648461,
+    "address": "KITTE 2F·3F, 2-chome-7-2 Marunouchi, Chiyoda City, Tokyo 100-7003",
+    "desc": "도쿄역 마루노우치 쪽 KITTE 빌딩 2·3층에 있는 도쿄대학 소장 학술 표본 박물관. 고고·자연사·과학 표본이 고풍스러운 진열장에 전시되어 있다. 입장 무료이고 월요일 휴무다.",
+    "hours": "화–일 11:00–18:00 · 금·토 11:00–20:00 (월 휴무)",
+    "photo": "assets/photo_intermediatheque.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 47,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "운하·네온 거리 야외 · 비 오면 아케이드로 대피",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "dotonbori-ebisubashi",
+    "name": "Dotonbori · Ebisu Bridge",
+    "kr": "도톤보리 (에비스바시)",
+    "region": "osaka",
+    "category": "Attraction",
+    "lat": 34.6690533,
+    "lng": 135.5012996,
+    "address": "1-chome-6 Dotonbori, Chuo Ward, Osaka 542-0071",
+    "desc": "오사카의 상징인 운하 네온 거리. 에비스바시 다리 위에서 글리코 러닝맨 간판과 도톤보리 운하를 한 장에 담을 수 있다. 저녁에 건물 간판 불빛이 켜지면 가장 화려하고, 주변 골목에 타코야키·오코노미야키 노점이 줄지어 있다.",
+    "hours": "24시간 개방 (식당은 대개 11:00–23:00)",
+    "photo": "assets/photo_dotonbori.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 43,
+    "noBreak": true,
+    "closed": "연중무휴 (연말 제외)",
+    "rainy": "partial",
+    "rainyNote": "천수각 내부는 박물관 · 공원은 야외",
+    "langs": [
+      "일본어",
+      "영어 안내",
+      "중국어 안내"
+    ],
+    "price": "천수각 유료 (공원 무료)",
+    "phone": "+81 6-6941-3044",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "osaka-castle",
+    "name": "Osaka Castle",
+    "kr": "오사카성",
+    "region": "osaka",
+    "category": "Attraction",
+    "lat": 34.6872571,
+    "lng": 135.5258546,
+    "address": "1-1 Osakajo, Chuo Ward, Osaka 540-0002",
+    "desc": "도요토미 히데요시가 세운 오사카의 상징. 해자와 석벽에 둘러싸인 천수각은 내부가 역사 박물관으로 꾸며져 있고, 8층 전망대에서 오사카 시내가 내려다보인다. 공원이 넓어 입구에서 천수각까지 15~20분 걸어야 한다.",
+    "hours": "매일 09:00–18:00 (마지막 입장 17:30)",
+    "photo": "assets/photo_osaka_castle.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 38,
+    "noBreak": true,
+    "closed": "점포별 상이",
+    "rainy": "ok",
+    "rainyNote": "아케이드 지붕 있는 시장 골목 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부",
+      "중국어 일부"
+    ],
+    "price": "1인 1,000~3,000엔대",
+    "phone": "+81 6-6631-0007",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "kuromon-market",
+    "name": "Kuromon Ichiba Market",
+    "kr": "구로몬 시장",
+    "region": "osaka",
+    "category": "Restaurant",
+    "lat": 34.6653511,
+    "lng": 135.5062417,
+    "address": "2-chome-4-1 Nipponbashi, Chuo Ward, Osaka 542-0073",
+    "desc": "'오사카의 부엌'이라 불리는 580m 시장 골목. 참치·성게알·가리비를 즉석에서 구워 주는 노점과 와규 스테이크, 과일 디저트가 즐비하다. 아침 일찍 열어 오전에 가면 사람이 적고, 대부분 현금 결제를 선호한다.",
+    "hours": "매일 09:00–17:00 (점포별 상이)",
+    "photo": "assets/photo_kuromon.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 40,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "전망대 실내 · 루프탑은 우천 시 통제",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "유료 (성인 1,500엔대)",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "umeda-sky-building",
+    "name": "Umeda Sky Building",
+    "kr": "우메다 스카이 빌딩",
+    "region": "osaka",
+    "category": "Attraction",
+    "lat": 34.7052872,
+    "lng": 135.4896527,
+    "address": "1-chome-1-88 Oyodonaka, Kita Ward, Osaka 531-6023",
+    "desc": "두 동의 고층 빌딩을 위에서 이어 붙인 고리 모양의 우메다 스카이 빌딩. 최상층 '공중정원 전망대'는 유리벽 없이 도시를 360도로 볼 수 있는 루프탑으로, 해질녘 바람이 시원하다. 지하의 우메다 다키미코지(옛 골목 식당가)도 들러 볼 만하다.",
+    "hours": "매일 09:30–22:00 (마지막 입장 21:30)",
+    "photo": "assets/photo_umeda_sky.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 27,
+    "noBreak": true,
+    "closed": "연중무휴 (점포별 상이)",
+    "rainy": "ok",
+    "rainyNote": "대형 쇼핑몰 전 층 실내 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "입장 무료 (쇼핑 별도)",
+    "phone": "+81 6-6372-6300",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "grand-front-osaka",
+    "name": "Grand Front Osaka",
+    "kr": "그랜드 프론트 오사카",
+    "region": "osaka",
+    "category": "Shopping",
+    "lat": 34.7038319,
+    "lng": 135.4949259,
+    "address": "4-20 Ofukacho, Kita Ward, Osaka 530-0011",
+    "desc": "오사카역 북쪽에 붙어 있는 대형 복합 쇼핑몰. 패션·잡화·레스토랑·'우메키타' 구내식당까지 한 건물에 있어 비 오는 날 하루를 보내기 좋다. 남관과 북관을 잇는 2층 광장·수로 산책로가 열려 있다.",
+    "hours": "매일 11:00–21:00 (점포별 상이)",
+    "photo": "assets/photo_grand_front.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 31,
+    "noBreak": true,
+    "closed": "연중무휴 (정기 점검일 별도)",
+    "rainy": "ok",
+    "rainyNote": "실내 온천 테마파크 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "유료 (성인 1,500엔대)",
+    "phone": "+81 6-6631-0001",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "spa-world",
+    "name": "Spa World",
+    "kr": "스파 월드",
+    "region": "osaka",
+    "category": "Wellness",
+    "lat": 34.6498479,
+    "lng": 135.5055826,
+    "address": "3-chome-4-24 Ebisuhigashi, Naniwa Ward, Osaka 556-0002",
+    "desc": "신세카이 쓰텐카쿠 바로 옆의 대형 온천 테마파크. 유럽풍·아시아풍 대욕장을 비롯해 수영장·짚 수욕·바위욕 등 100종 이상의 탕이 실내에 있어 비 오는 날에도 온천을 즐길 수 있다. 문신·수영복 착용 등 이용 규칙이 있으니 입장 전 확인.",
+    "hours": "24시간 영업 (정기 점검일 휴장)",
+    "photo": "assets/photo_spa_world.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 45,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "도리이 산길 야외 · 비 오면 미끄럼 주의",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "+81 75-641-7331",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "fushimi-inari",
+    "name": "Fushimi Inari Taisha",
+    "kr": "후시미 이나리 신사",
+    "region": "kyoto",
+    "category": "Attraction",
+    "lat": 34.9676945,
+    "lng": 135.7791876,
+    "address": "68 Fukakusa Yabunouchicho, Fushimi Ward, Kyoto 612-0882",
+    "desc": "천수천개의 붉은 도리이(새빨간 기둥 문)가 산길을 따라 이어지는 신사. 인바리 산 정상까지 오르면 약 2시간이 걸리지만, 입구부터 이어지는 도리이 터널만으로도 충분히 인상적이다. 아침 7~8시 전에 가면 사람이 적다.",
+    "hours": "24시간 개방 (사무소 09:00–16:30)",
+    "photo": "assets/photo_fushimi_inari.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 42,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "대나무숲 산책로 야외 · 비 오면 우산 준비",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "arashiyama-bamboo",
+    "name": "Arashiyama Bamboo Grove",
+    "kr": "아라시야마 대나무숲",
+    "region": "kyoto",
+    "category": "Attraction",
+    "lat": 35.0168187,
+    "lng": 135.6713013,
+    "address": "Sagaogurayama Tabuchiyamacho, Ukyo Ward, Kyoto 616-8394",
+    "desc": "하늘을 덮는 수십 미터 높이의 대나무가 길을 이루는 산책로. 바람이 불면 대나무 잎이 서걱거리는 소리가 장관이다. 사진 명소인 만큼 낮에는 사람이 많아 이른 아침에 가는 것이 좋다.",
+    "hours": "24시간 개방",
+    "photo": "assets/photo_arashiyama.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 44,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "본당 지붕 아래 관람 · 참배길은 야외",
+    "langs": [
+      "일본어",
+      "영어 안내",
+      "중국어 안내"
+    ],
+    "price": "유료 (성인 500엔)",
+    "phone": "+81 75-551-1234",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "kiyomizu-dera",
+    "name": "Kiyomizu-dera",
+    "kr": "기요미즈데라",
+    "region": "kyoto",
+    "category": "Attraction",
+    "lat": 34.9946662,
+    "lng": 135.784661,
+    "address": "1-chome-294 Kiyomizu, Higashiyama Ward, Kyoto 605-0862",
+    "desc": "절벽 위에 못 하나 박지 않고 세운 '기요미즈의 무대'로 유명한 절. 무대 아래로 내려가면 높이 실감이 난다. 오쿠노인에서 바라보는 교토 시내 풍경도 좋고, 산길 양쪽에 기념품·과자 가게가 이어진다.",
+    "hours": "매일 06:00–18:00",
+    "photo": "assets/photo_kiyomizu.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 36,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "운하·전통 거리 야외 · 비 오면 짧게",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "gion-shirakawa",
+    "name": "Gion Shirakawa",
+    "kr": "기온 시라카와",
+    "region": "kyoto",
+    "category": "Attraction",
+    "lat": 35.0054737,
+    "lng": 135.7736491,
+    "address": "Shirakawa-suji, Motoyoshicho, Higashiyama Ward, Kyoto 605-0087",
+    "desc": "기온의 전통 거리와 작은 운하(시라카와)가 나란히 이어지는 산책로. 버드나무 아래로 전통 목조 가옥이 비치고, 봄에는 벚꽃, 겨울에는 설경이 아름답다. 해질녘에 가로등이 켜지면 가장 분위기가 좋다.",
+    "hours": "24시간 개방",
+    "photo": "assets/photo_gion_shirakawa.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 28,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "강변 창가 좌석 · 비 오면 실내 자리",
+    "langs": [
+      "일본어",
+      "영어 메뉴"
+    ],
+    "price": "커피 500~700엔대",
+    "phone": "+81 75-748-0057",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "arabica-arashiyama",
+    "name": "% Arabica Kyoto Arashiyama",
+    "kr": "% 아라비카 교토 아라시야마",
+    "region": "kyoto",
+    "category": "Cafe",
+    "lat": 35.0135422,
+    "lng": 135.6764367,
+    "address": "3-47 Sagatenryuji Susukinobabacho, Ukyo Ward, Kyoto 616-8385",
+    "desc": "아라시야마 강변에 자리한 스페셜티 커피 스탠드. 창밖으로 도게쓰교(다리)와 강이 펼쳐져 커피 한 잔과 함께 사진을 남기기 좋다. 대나무숲에서 도보 몇 분 거리라 산책 사이에 들르기 좋다.",
+    "hours": "매일 09:00–18:00",
+    "photo": "assets/photo_arabica.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 34,
+    "noBreak": true,
+    "closed": "연중무휴 (점포별 상이)",
+    "rainy": "ok",
+    "rainyNote": "대형 복합 쇼핑몰 전 층 실내 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어 일부",
+      "일부 한국어 안내"
+    ],
+    "price": "입장 무료 (쇼핑 별도)",
+    "phone": "+81 92-282-2525",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "canal-city-hakata",
+    "name": "Canal City Hakata",
+    "kr": "캐널시티 하카타",
+    "region": "fukuoka",
+    "category": "Shopping",
+    "lat": 33.5896305,
+    "lng": 130.4109478,
+    "address": "1-chome-2-2 Sumiyoshi, Hakata Ward, Fukuoka 812-0018",
+    "desc": "하카타역과 나카스 사이에 있는 거대한 복합 쇼핑몰. 가운데 운하를 따라 음악·분수 쇼가 열리고, 패션·잡화·라멘 스타디움·극장까지 한 건물에 모여 있다. 비 오는 날에도 하루 종일 머물 수 있는 곳이다.",
+    "hours": "매일 10:00–21:00 (점포별 상이)",
+    "photo": "assets/photo_canal_city.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 39,
+    "noBreak": true,
+    "closed": "점포별 상이 (일요일 휴무 많음)",
+    "rainy": "partial",
+    "rainyNote": "강변 포장마차 야외 · 비 오면 가게 안쪽 자리",
+    "langs": [
+      "일본어",
+      "영어 일부"
+    ],
+    "price": "1인 2,000~4,000엔대",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "nakasu-yatai",
+    "name": "Nakasu Yatai Street",
+    "kr": "나카스 포장마차 거리",
+    "region": "fukuoka",
+    "category": "Restaurant",
+    "lat": 33.5903982,
+    "lng": 130.4082999,
+    "address": "1-chome-8 Nakasu, Hakata Ward, Fukuoka 810-0801 (Nakagawa-dori)",
+    "desc": "나카 강변을 따라 20여 개의 노점 포장마차가 늘어선 후쿠오카의 명물. 라멘·오뎅·야키토리를 안주 삼아 현지인과 나란히 앉아 한잔할 수 있다. 저녁 6시 무렵부터 문을 열고 비 오는 날은 문을 닫는 노점도 있으니 확인 후 방문.",
+    "hours": "매일 18:00–24:00 (점포별 상이)",
+    "photo": "assets/photo_nakasu_yatai.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 26,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "호수·정원 산책로 야외 · 비 오면 우산 준비",
+    "langs": [
+      "일본어",
+      "영어 안내"
+    ],
+    "price": "무료",
+    "phone": "+81 92-741-2004",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "ohori-park",
+    "name": "Ohori Park",
+    "kr": "오호리 공원",
+    "region": "fukuoka",
+    "category": "Attraction",
+    "lat": 33.5862065,
+    "lng": 130.3764646,
+    "address": "1 Ohorikoen, Chuo Ward, Fukuoka 810-0051",
+    "desc": "큰 호수를 중심으로 산책로·일본 정원·카페가 둘러진 도심 공원. 호수 둘레 산책로는 한 바퀴 약 2km로 걷기 좋고, 호수 건너편으로 후쿠오카 타워가 보인다. 현지인들이 저녁 산책을 즐기는 곳이다.",
+    "hours": "24시간 개방",
+    "photo": "assets/photo_ohori_park.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 25,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 호텔·캐널시티 연결 · 비 오는 날 OK",
+    "langs": [
+      "일본어",
+      "영어",
+      "일부 한국어 안내"
+    ],
+    "price": "객실 요금은 아고다에서 확인",
+    "phone": "+81 92-282-1234",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-21",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "grand-hyatt-fukuoka",
+    "name": "Grand Hyatt Fukuoka",
+    "kr": "그랜드 하얏트 후쿠오카",
+    "region": "fukuoka",
+    "category": "Stay",
+    "lat": 33.589743,
+    "lng": 130.4105681,
+    "address": "1-chome-2-82 Sumiyoshi, Hakata Ward, Fukuoka 812-0018",
+    "desc": "캐널시티 하카타 안에 자리한 후쿠오카의 대표 5성 호텔. 하카타역·나카스·텐진이 모두 가까워 후쿠오카 여행의 거점으로 좋다. 객실 요금은 아래 아고다 링크에서 비교.",
+    "hours": "24시간 프런트",
+    "photo": "assets/photo_grand_hyatt.jpg"
+  }
+];
+
+/* =====================================================================
+   [2-B] 1분 일정표 — 코스 3가지
+   각 step의 spot 값은 위 SPOTS의 id와 1:1로 연결됩니다.
+   ===================================================================== */
+const ITINERARIES = [
+  {
+    "id": "rainy",
+    "emoji": "☔",
+    "title": "비 오는 날 실내 코스",
+    "sub": "도쿄도청 전망대→도쿄역 지하상가→박물관→백화점→스카이트리→시부야 스카이까지 젖지 않는 동선",
+    "tag": "하루 · 6곳",
+    "region": "all",
+    "steps": [
+      {
+        "time": "10:00",
+        "spot": "tokyo-met-observatory",
+        "note": "무료 45층 전망대 (북쪽 월 휴무)"
+      },
+      {
+        "time": "11:30",
+        "spot": "tokyo-station-first-avenue",
+        "note": "지하상가에서 점심·구경"
+      },
+      {
+        "time": "13:00",
+        "spot": "intermediatheque",
+        "note": "KITTE 무료 박물관 (월 휴무)"
+      },
+      {
+        "time": "14:30",
+        "spot": "ginza-mitsukoshi",
+        "note": "백화점 구경·디저트"
+      },
+      {
+        "time": "16:30",
+        "spot": "tokyo-skytree",
+        "note": "실내 전망대·솔라마치"
+      },
+      {
+        "time": "19:00",
+        "spot": "shibuya-sky",
+        "note": "야경 전망으로 마무리"
+      }
+    ]
+  },
+  {
+    "id": "first",
+    "emoji": "🗼",
+    "title": "첫 도쿄 3박4일 핵심 코스",
+    "sub": "도착일부터 귀국일까지 — 처음 도쿄라면 이 순서로 (도쿄 10곳 활용)",
+    "tag": "3박 4일 · 10곳",
+    "region": "all",
+    "steps": [
+      {
+        "day": "DAY 1 · 도착일",
+        "time": "15:00",
+        "spot": "tokyo-met-observatory",
+        "note": "숙소 체크인 후 무료 전망대"
+      },
+      {
+        "time": "17:30",
+        "spot": "omoide-yokocho",
+        "note": "야키토리 골목에서 첫 저녁"
+      },
+      {
+        "day": "DAY 2 · 하라주쿠·시부야",
+        "time": "09:30",
+        "spot": "meiji-jingu",
+        "note": "메이지 신궁 아침 산책"
+      },
+      {
+        "time": "11:00",
+        "spot": "takeshita",
+        "note": "다케시타 거리 구경·점심"
+      },
+      {
+        "time": "16:00",
+        "spot": "shibuya-sky",
+        "note": "실내 전망대·루프탑에서 일몰"
+      },
+      {
+        "day": "DAY 3 · 아사쿠사·긴자",
+        "time": "09:00",
+        "spot": "sensoji",
+        "note": "아침 참배·나카미세"
+      },
+      {
+        "time": "11:00",
+        "spot": "tokyo-skytree",
+        "note": "전망대·솔라마치"
+      },
+      {
+        "time": "14:30",
+        "spot": "ginza-mitsukoshi",
+        "note": "백화점·쇼핑"
+      },
+      {
+        "day": "DAY 4 · 도쿄역",
+        "time": "10:00",
+        "spot": "intermediatheque",
+        "note": "KITTE 무료 박물관"
+      },
+      {
+        "time": "11:30",
+        "spot": "tokyo-station-first-avenue",
+        "note": "캐릭터 스트리트·점심 후 귀국"
+      }
+    ]
+  },
+  {
+    "id": "osaka-kyoto",
+    "emoji": "🏯",
+    "title": "오사카·교토 3박4일 핵심 코스",
+    "sub": "오사카 6곳·교토 5곳을 DAY 1~4에 이 순서로 (오사카·교토 11곳 활용)",
+    "tag": "3박 4일 · 11곳",
+    "region": "all",
+    "steps": [
+      {
+        "day": "DAY 1 · 오사카 도착",
+        "time": "14:00",
+        "spot": "osaka-castle",
+        "note": "천수각과 공원 산책"
+      },
+      {
+        "time": "18:00",
+        "spot": "dotonbori-ebisubashi",
+        "note": "에비스바시 야경·저녁"
+      },
+      {
+        "day": "DAY 2 · 오사카",
+        "time": "09:00",
+        "spot": "kuromon-market",
+        "note": "시장 아침 먹거리"
+      },
+      {
+        "time": "15:00",
+        "spot": "umeda-sky-building",
+        "note": "공중정원 전망대"
+      },
+      {
+        "time": "17:00",
+        "spot": "grand-front-osaka",
+        "note": "쇼핑·저녁"
+      },
+      {
+        "time": "19:30",
+        "spot": "spa-world",
+        "note": "신세카이 온천에서 마무리"
+      },
+      {
+        "day": "DAY 3 · 교토",
+        "time": "08:00",
+        "spot": "fushimi-inari",
+        "note": "이른 아침 도리이 산책"
+      },
+      {
+        "time": "10:30",
+        "spot": "arashiyama-bamboo",
+        "note": "대나무숲 산책"
+      },
+      {
+        "time": "12:30",
+        "spot": "arabica-arashiyama",
+        "note": "강변 카페에서 커피 한 잔"
+      },
+      {
+        "time": "14:30",
+        "spot": "gion-shirakawa",
+        "note": "기온 운하 산책"
+      },
+      {
+        "day": "DAY 4 · 교토",
+        "time": "09:00",
+        "spot": "kiyomizu-dera",
+        "note": "무대 전망·참배 후 귀국"
+      }
+    ]
+  }
+];
+
+/* 준비물·꿀템 (쿠팡 파트너스 / 네이버 쇼핑 커넥트) — 일본 공용 5종 */
+const GOODS = [
+  {
+    "key": "raincoat",
+    "icon": "🧥",
+    "title": "우비·판초 (장마·태풍 대비)",
+    "desc": "일본 장마·태풍 시즌 대비, 가방 커버 포함"
+  },
+  {
+    "key": "drybag",
+    "icon": "🎒",
+    "title": "방수팩 (폰·여권)",
+    "desc": "비 오는 날·온천 물놀이 필수"
+  },
+  {
+    "key": "showerFilter",
+    "icon": "🚿",
+    "title": "샤워기 필터",
+    "desc": "숙소 수돗물 걱정 덜기, 2~3일 교체"
+  },
+  {
+    "key": "adapter",
+    "icon": "🔌",
+    "title": "일본 100V 멀티어댑터",
+    "desc": "일본 A형 콘센트(돼지코) · 한국 플러그 변환"
+  },
+  {
+    "key": "medicine",
+    "icon": "💊",
+    "title": "상비약·감기약",
+    "desc": "장염·감기약, 멀미약 등 휴대 상비약"
+  }
+];
+
+/* 네이버 여행 커넥트 패키지 (이 도시는 연결 상품 없음) */
+const TOURS = [];
+
+/* =====================================================================
+   [3] 상태 & 유틸
+   ===================================================================== */
+const state = {
+  tab:'home',
+  region:'all',
+  category:'all',
+  situations:new Set(),
+  filterOpen:true,
+  mapRegion:'all',
+  currentSpot:null,
+  map:null, markers:{}, activePin:null,
+  leafletReady:false, mapInited:false
+};
+const LIKES_KEY = 'japanpick_likes_v1';
+let likedSet = loadLikes();
+
+function loadLikes(){
+  try{ return new Set(JSON.parse(localStorage.getItem(LIKES_KEY) || '[]')); }catch(e){ return new Set(); }
+}
+function saveLikes(){
+  try{ localStorage.setItem(LIKES_KEY, JSON.stringify([...likedSet])); }catch(e){}
+}
+function isLiked(id){ return likedSet.has(id); }
+function likeCount(s){ return s.likes + (isLiked(s.id) ? 1 : 0); }
+function spotById(id){ return SPOTS.find(s => s.id === id); }
+function esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg, ms){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), ms || 2400);
+}
+
+const HEART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+
+/* =====================================================================
+   [4] 카드 렌더링
+   ===================================================================== */
+function coverHTML(s){
+  if (s.photo) return `<img src="${s.photo}" alt="${esc(s.name)} 사진" loading="lazy">`;
+  const c = CATS[s.category];
+  return `<div class="cover-art ${c.cls}"><span class="cover-emoji">${c.emoji}</span></div>`;
+}
+function badgeHTML(b){
+  if (!b) return '';
+  return b === 'NEW'
+    ? '<span class="badge badge-new">NEW</span>'
+    : '<span class="badge badge-verified">✓ Verified</span>';
+}
+function rainThumbTag(s){
+  if (s.rainy === 'ok') return '<span class="thumb-rain">🌧️ 비 오는 날 OK</span>';
+  if (s.rainy === 'partial') return '<span class="thumb-partial">⛅ 일부만 가능</span>';
+  return '';
+}
+function likeBtnHTML(s){
+  const liked = isLiked(s.id);
+  return `<button class="like-btn ${liked ? 'liked' : ''}" data-like="${s.id}" onclick="toggleLike('${s.id}', event)" aria-pressed="${liked}" aria-label="좋아요">
+    ${HEART_SVG}<span class="like-count">${likeCount(s)}</span></button>`;
+}
+
+function spotCardHTML(s, matchReasons){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  return `<article class="spot-card" data-spot="${s.id}" onclick="openSpot('${s.id}')">
+    <div class="spot-thumb">
+      ${coverHTML(s)}
+      <div class="thumb-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+      ${rainThumbTag(s)}
+    </div>
+    <div class="spot-body">
+      <div class="spot-meta"><span class="cat-tag">${c.emoji} ${s.category}</span><span class="dot">·</span><span>${r.emoji} ${r.name}</span></div>
+      <h3 class="spot-title">${esc(s.name)} <span class="kr">${esc(s.kr)}</span></h3>
+      <p class="spot-desc">${esc(s.desc)}</p>
+      <div class="tag-row">
+        ${(matchReasons || []).map(t => `<span class="mini-tag match">✓ ${esc(t)}</span>`).join('')}
+        ${s.noBreak ? '<span class="mini-tag">⏰ 브레이크타임 없음</span>' : ''}
+        ${s.chat ? `<span class="mini-tag coral">💬 ${s.chat} 문의</span>` : (s.phone ? '<span class="mini-tag coral">📞 전화 문의</span>' : '')}
+        ${s.rainy === 'no' ? '<span class="mini-tag muted">☔ 야외 스팟</span>' : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function pickCardHTML(s){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  return `<article class="pick-card" onclick="openSpot('${s.id}')">
+    <div class="pick-thumb">${coverHTML(s)}
+      <div class="thumb-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+    </div>
+    <div class="pick-body">
+      <div class="pick-meta">${c.emoji} ${s.category} · ${r.name}</div>
+      <h3 class="pick-title">${esc(s.name)}</h3>
+      <p class="pick-desc">${esc(s.desc)}</p>
+    </div>
+  </article>`;
+}
+
+/* =====================================================================
+   [5] 탭 전환 & 홈
+   ===================================================================== */
+function switchTab(tab){
+  state.tab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const v = document.getElementById('view-' + tab);
+  if (v) v.classList.add('active');
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+}
+function fitMapHeight(){
+  const tb = document.querySelector('.map-toolbar');
+  const mapEl = document.getElementById('map');
+  if (!tb || !mapEl) return;
+  const tabbarEl = document.querySelector('.tabbar');
+  const tabH = tabbarEl ? tabbarEl.getBoundingClientRect().height : 66;
+  const h = Math.max(320, Math.round(window.innerHeight - tb.getBoundingClientRect().bottom - tabH - 8));
+  mapEl.style.height = h + 'px';
+  if (state.map) state.map.invalidateSize();
+}
+function scrollToId(id){
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 60);
+}
+
+function renderHome(){
+  // 오늘의 픽 (editor)
+  const picks = SPOTS.filter(s => s.editor);
+  document.getElementById('pickScroll').innerHTML = picks.map(pickCardHTML).join('');
+
+  // 동네 타일
+  const regions = REGIONS.filter(r => r.id !== 'all');
+  document.getElementById('regionGrid').innerHTML = regions.map((r, i) => {
+    const n = SPOTS.filter(s => s.region === r.id).length;
+    const wide = (i === regions.length - 1) ? ' wide' : '';
+    return `<button class="region-tile ${r.cls}${wide}" onclick="goSpots({region:'${r.id}'})">
+      <span class="emoji">${r.emoji}</span>
+      <span class="rt-txt"><b>${r.name}</b><small>${r.en}</small></span>
+      <span class="count">${n} spots</span>
+    </button>`;
+  }).join('');
+}
+
+/* =====================================================================
+   [6] 스팟 목록 · 필터
+   ===================================================================== */
+/* 상황 필터 정의 (칩 렌더링 + 결과 요약줄 공용) */
+const SITS = [
+  {id:'rainy', label:'🌧️ 비 오는 날 OK'},
+  {id:'nobreak', label:'⏰ 브레이크타임 없음'},
+  {id:'chat', label:'💬 전화·메신저 문의'}
+];
+function renderFilterChips(){
+  // 지역 칩
+  document.getElementById('regionChips').innerHTML = REGIONS.map(r =>
+    `<button class="chip ${state.region === r.id ? 'active' : ''}" onclick="setRegion('${r.id}')">${r.emoji} ${r.name}</button>`
+  ).join('');
+  // 카테고리 칩
+  const catChips = [`<button class="chip cat-chip ${state.category === 'all' ? 'active' : ''}" onclick="setCategory('all')">전체</button>`]
+    .concat(CAT_ORDER.map(c =>
+      `<button class="chip cat-chip ${state.category === c ? 'active' : ''}" onclick="setCategory('${c}')">${CATS[c].emoji} ${c}</button>`
+    )).join('');
+  document.getElementById('catChips').innerHTML = catChips;
+  // 상황 칩
+  document.getElementById('sitChips').innerHTML = SITS.map(s =>
+    `<button class="chip sit-chip ${state.situations.has(s.id) ? 'active' : ''}" onclick="toggleSituation('${s.id}')">${s.label}</button>`
+  ).join('');
+  // 지도 지역 칩
+  document.getElementById('mapRegionChips').innerHTML = REGIONS.map(r =>
+    `<button class="chip ${state.mapRegion === r.id ? 'active' : ''}" onclick="setMapRegion('${r.id}')">${r.emoji} ${r.name}</button>`
+  ).join('');
+}
+
+function filteredSpots(){
+  return SPOTS.filter(s => {
+    if (state.region !== 'all' && s.region !== state.region) return false;
+    if (state.category !== 'all' && s.category !== state.category) return false;
+    if (state.situations.has('rainy') && s.rainy !== 'ok') return false;
+    if (state.situations.has('nobreak') && !s.noBreak) return false;
+    if (state.situations.has('chat') && !s.chat && !s.phone) return false;
+    return true;
+  });
+}
+
+function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); afterFilterPick(); }
+function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); afterFilterPick(); }
+function toggleSituation(key){
+  if (state.situations.has(key)) state.situations.delete(key); else state.situations.add(key);
+  renderFilterChips(); renderSpotList(); afterFilterPick();
+}
+/* 칩을 고르면 좁은 화면(모바일)에서는 필터를 접어 결과 카드가 바로 보이게 함 */
+function afterFilterPick(){
+  if (state.filterOpen && window.matchMedia('(max-width: 900px)').matches) toggleFilterPanel(false);
+}
+/* 필터 패널 접기/펼치기 */
+function applyFilterPanel(){
+  const panel = document.getElementById('filterPanel');
+  const body = document.getElementById('filterBody');
+  const btn = document.getElementById('filterToggle');
+  if (!panel || !body || !btn) return;
+  body.hidden = !state.filterOpen;
+  panel.classList.toggle('collapsed', !state.filterOpen);
+  btn.setAttribute('aria-expanded', state.filterOpen ? 'true' : 'false');
+  btn.textContent = state.filterOpen ? '필터 접기 ▴' : '필터 열기 ▾';
+}
+function toggleFilterPanel(force){
+  state.filterOpen = (typeof force === 'boolean') ? force : !state.filterOpen;
+  applyFilterPanel();
+}
+function resetFilters(){
+  state.region = 'all'; state.category = 'all'; state.situations.clear();
+  renderFilterChips(); renderSpotList();
+}
+function activeFilterCount(){
+  let n = 0;
+  if (state.region !== 'all') n++;
+  if (state.category !== 'all') n++;
+  n += state.situations.size;
+  return n;
+}
+function spotMatchInfo(s){
+  const reasons = [];
+  let score = 0;
+  if (state.region !== 'all' && s.region === state.region){
+    score += 3; reasons.push('같은 동네 ' + REGION_MAP[s.region].name);
+  }
+  if (state.category !== 'all' && s.category === state.category){
+    score += 3; reasons.push('같은 카테고리 ' + s.category);
+  }
+  if (state.situations.has('rainy') && s.rainy === 'ok'){ score += 1; reasons.push('비 오는 날 OK'); }
+  if (state.situations.has('nobreak') && s.noBreak){ score += 1; reasons.push('브레이크타임 없음'); }
+  if (state.situations.has('chat') && (s.chat || s.phone)){ score += 1; reasons.push(s.chat ? s.chat + ' 문의 가능' : '전화 문의 가능'); }
+  return {score, reasons};
+}
+function nearMatchSpots(limit){
+  const total = activeFilterCount();
+  if (!total) return [];
+  return SPOTS.map(s => ({s, ...spotMatchInfo(s)}))
+    .filter(x => x.score > 0 && x.reasons.length < total)
+    .sort((a, b) => b.score - a.score || (b.s.likes || 0) - (a.s.likes || 0))
+    .slice(0, limit || 6);
+}
+function filterSummaryPrefix(){
+  const parts = [REGION_MAP[state.region].short || REGION_MAP[state.region].name];
+  if (state.category !== 'all') parts.push(`${CATS[state.category].emoji} ${state.category}`);
+  SITS.forEach(s => { if (state.situations.has(s.id)) parts.push(s.label); });
+  return parts.join(' · ');
+}
+function renderSpotList(){
+  const list = filteredSpots();
+  const rc = document.getElementById('resultCount');
+  const el = document.getElementById('spotList');
+  if (!list.length){
+    const near = nearMatchSpots(6);
+    const total = activeFilterCount();
+    rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()}${total > 1 ? ' · 조건이 너무 많아요' : ''} ·</span><b>0곳</b>`;
+    el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
+      + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
+    return;
+  }
+  rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()} ·</span><b>${list.length}곳</b>`;
+  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
+}
+
+function goSpots(opts){
+  opts = opts || {};
+  state.region = opts.region || 'all';
+  state.category = opts.category || 'all';
+  state.situations.clear();
+  if (opts.situation) state.situations.add(opts.situation);
+  // 홈에서 특정 동네·상황으로 바로 들어올 때는 필터를 접어 결과 카드를 먼저 보여줌
+  state.filterOpen = !(opts.region || opts.category || opts.situation);
+  switchTab('spots');
+  renderFilterChips();
+  renderSpotList();
+  applyFilterPanel();
+}
+
+/* =====================================================================
+   [6-B] 1분 일정표 (타임라인 → 스팟 상세·지도 연결)
+   ===================================================================== */
+function planThumbHTML(id){
+  const s = spotById(id); if (!s) return '';
+  return s.photo
+    ? `<img src="${s.photo}" alt="" loading="lazy">`
+    : `<div class="cover-art ${CATS[s.category].cls}"><span class="cover-emoji" style="font-size:26px">${CATS[s.category].emoji}</span></div>`;
+}
+function planStepHTML(st, idx, total){
+  const s = spotById(st.spot); if (!s) return '';
+  const cls = 'plan-step' + (idx === 0 ? ' first' : '') + (idx === total - 1 ? ' last' : '');
+  const dayRow = st.day ? `<li class="plan-day">${esc(st.day)}</li>` : '';
+  return `${dayRow}<li class="${cls}">
+      <span class="plan-time en">${esc(st.time)}</span>
+      <span class="plan-rail"><span class="plan-dot"></span></span>
+      <div class="plan-step-card" role="button" tabindex="0" onclick="openSpot('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpot('${s.id}')}" aria-label="${esc(s.name)} 상세 카드 열기">
+        <span class="plan-thumb">${planThumbHTML(s.id)}</span>
+        <span class="plan-step-txt"><b>${esc(s.kr || s.name)}</b><small>${esc(st.note)} · ${REGION_MAP[s.region].name}</small></span>
+        <button class="plan-mapbtn" onclick="event.stopPropagation(); goMapSpot('${s.id}')" aria-label="${esc(s.name)} 지도에서 보기" title="지도에서 보기">📍</button>
+      </div>
+    </li>`;
+}
+function planHTML(p){
+  const steps = p.steps.map((st, i) => planStepHTML(st, i, p.steps.length)).join('');
+  const regionName = p.region === 'all' ? '일본 전체' : REGION_MAP[p.region].name;
+  return `<article class="plan-card p-${p.id}" id="plan-${p.id}">
+    <header class="plan-top">
+      <h2 class="plan-title"><span class="plan-emoji" aria-hidden="true">${p.emoji}</span>${esc(p.title)}</h2>
+      <p class="plan-sub">${esc(p.sub)}</p>
+      <div class="plan-meta">
+        <span class="plan-chip">${esc(p.tag)}</span>
+        <span class="plan-chip">🗺️ ${esc(regionName)}</span>
+        <button class="plan-mapall" onclick="goPlanMap('${p.id}')">코스 지도로 보기</button>
+      </div>
+    </header>
+    <ol class="plan-steps">${steps}</ol>
+  </article>`;
+}
+function renderPlan(){
+  const list = document.getElementById('planList');
+  if (list) list.innerHTML = ITINERARIES.map(planHTML).join('');
+  const teaser = document.getElementById('planTeaser');
+  if (teaser) teaser.innerHTML = ITINERARIES.map(p => `<button class="plan-tease" onclick="switchTab('plan'); scrollToId('plan-${p.id}')">
+      <span class="tl-emoji" aria-hidden="true">${p.emoji}</span>
+      <span class="tl-txt"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span>
+      <span class="arrow">›</span>
+    </button>`).join('');
+}
+function goMapSpot(id){
+  const s = spotById(id); if (!s) return;
+  closeSpot();
+  state.mapRegion = 'all';
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+    selectMapSpot(id);
+  }, 140);
+}
+function goPlanMap(planId){
+  const p = ITINERARIES.find(x => x.id === planId); if (!p) return;
+  state.mapRegion = p.region;
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+  }, 140);
+}
+
+/* =====================================================================
+   [7] 좋아요(Like) 토글
+   ===================================================================== */
+function toggleLike(id, ev){
+  if (ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if (likedSet.has(id)) likedSet.delete(id); else likedSet.add(id);
+  saveLikes();
+  const s = spotById(id); if (!s) return;
+  document.querySelectorAll(`[data-like="${id}"]`).forEach(btn => {
+    const liked = isLiked(id);
+    btn.classList.toggle('liked', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const cnt = btn.querySelector('.like-count');
+    if (cnt) cnt.textContent = likeCount(s);
+  });
+  toast(isLiked(id) ? '좋아요 ♥ — 이 스팟을 저장했어요' : '좋아요를 취소했어요', 1400);
+}
+
+/* =====================================================================
+   [8] 스팟 상세 시트
+   ===================================================================== */
+function rainPill(s){
+  if (s.rainy === 'ok') return `<span class="pill pill-ok">🌧️ 비 오는 날 OK</span><small>${esc(s.rainyNote)}</small>`;
+  if (s.rainy === 'partial') return `<span class="pill pill-partial">⛅ 일부만 가능</span><small>${esc(s.rainyNote)}</small>`;
+  return `<span class="pill pill-no">☔ 야외 스팟</span><small>${esc(s.rainyNote)}</small>`;
+}
+function mapUrl(s){
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
+}
+
+function openSpot(id){
+  const s = spotById(id); if (!s) return;
+  state.currentSpot = id;
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  const isAgg = !!AFFILIATE_LINKS.agoda[s.region];
+  const panel = document.getElementById('spotSheetPanel');
+  panel.innerHTML = `
+    <div class="detail-hero">
+      ${coverHTML(s)}
+      <div class="hero-shade"></div>
+      <button class="icon-btn close" onclick="closeSpot()" aria-label="닫기">✕</button>
+      <div class="hero-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+      ${s.photo ? `<span class="photo-credit">📷 ${esc(s.photoNote)}</span>` : ''}
+    </div>
+    <div class="detail-body">
+      <div class="detail-chips">
+        <span class="dc cat">${c.emoji} ${s.category}</span>
+        <span class="dc reg">${r.emoji} ${r.name}</span>
+        ${s.chat ? `<span class="dc">💬 ${s.chat} 문의</span>` : ''}
+      </div>
+      <h2 class="detail-title">${esc(s.name)}</h2>
+      <p class="detail-vn">${esc(s.kr)}</p>
+      <p class="detail-desc">${esc(s.desc)}</p>
+
+      <div class="info-grid">
+        <div class="info-row"><span class="k">🌧️ 비 오는 날</span><span class="v">${rainPill(s)}</span></div>
+        <div class="info-row"><span class="k">🗣️ 가능 언어</span><span class="v"><span class="lang-chips">${s.langs.map(l => `<span>${esc(l)}</span>`).join('')}</span></span></div>
+        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>브레이크타임 ${s.noBreak ? '없음' : '있음/확인 필요'} · 휴무 ${esc(s.closed)}</small></span></div>
+        <div class="info-row"><span class="k">📍 주소</span><span class="v">${esc(s.address)}</span></div>
+        <div class="info-row"><span class="k">💵 가격대</span><span class="v">${esc(s.price)}</span></div>
+        <div class="info-row"><span class="k">📝 현지 팁</span><span class="v">${s.localTip ? esc(s.localTip) : '<span class="local-pending">현지 체크 대기 중 — 확인되는 대로 업데이트</span>'}</span></div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn-primary" onclick="openAsk('${s.id}')">💬 일본어·전화로 바로 물어보기</button>
+        <button class="btn-outline" onclick="openMapLink('${s.id}')">📍 구글맵 열기</button>
+        <button class="btn-outline" onclick="goMapSpot('${s.id}')">🗺️ 일본픽 지도에서 보기</button>
+      </div>
+
+      <div class="aff-slot">
+        <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 일본픽 숙소 최저가</p>
+        <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 일본픽 숙소 최저가 보기 (아고다)</a>
+        <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+      </div>
+      <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
+    </div>`;
+  const overlay = document.getElementById('spotSheet');
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeSpot(){
+  const overlay = document.getElementById('spotSheet');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { overlay.hidden = true; }, 220);
+}
+function openMapLink(id){
+  const s = spotById(id); if (!s) return;
+  window.open(mapUrl(s), '_blank', 'noopener');
+}
+
+/* =====================================================================
+   [9] LINE / 전화 문의 시트
+   ===================================================================== */
+const ASK_FLAG = 'JA';
+const ASK_PHRASE = '今日営業していますか？';
+const ASK_ROM = '“쿄오 에이교오 시테이마스카?” — 오늘 영업하나요?';
+const ASK_LANG = '일본어';
+
+function openAsk(id){
+  const s = spotById(id); if (!s) return;
+  state.currentSpot = id;
+  const panel = document.getElementById('askSheetPanel');
+  const links = [];
+  if (s.zalo) links.push(`<a class="ask-link zalo" href="${s.zalo}" target="_blank" rel="noopener">LINE 열기</a>`);
+  else links.push(`<button class="ask-link slot" onclick="toast('LINE 링크는 아직 준비 중이에요. 전화나 구글맵으로 확인해 보세요.', 2800)">LINE 준비 중</button>`);
+  if (s.phone) links.push(`<a class="ask-link tel" href="tel:${s.phone.replace(/\s/g,'')}">📞 ${esc(s.phone)}</a>`);
+  links.push(`<a class="ask-link map" href="${mapUrl(s)}" target="_blank" rel="noopener">📍 구글맵 열기</a>`);
+
+  panel.innerHTML = `
+    <div class="ask-head">
+      <div class="ask-flag" aria-hidden="true">${ASK_FLAG}</div>
+      <div><b>오늘 열었나요? 한 줄로 물어보세요</b><small>${ASK_LANG} 문장을 복사해 LINE·메신저에 붙여넣으면 끝</small></div>
+    </div>
+    <span class="ask-spot-name">${esc(s.name)} · ${REGION_MAP[s.region].name}</span>
+    <div class="ask-phrase">
+      <div class="vn-text">${ASK_PHRASE}<small>${ASK_ROM}</small></div>
+      <button class="copy-btn" onclick="copyPhrase()">복사</button>
+    </div>
+    <p class="ask-sub">가게 LINE·메신저 채팅창에 붙여넣고 보내면 돼요. 전화로 바로 물어보려면 아래 번호를 누르세요.</p>
+    ${s.kakao ? `<div class="kakao-id"><span>💛 카카오톡 ID: <b>${esc(s.kakao)}</b></span><button onclick="copyKakao('${esc(s.kakao)}')">복사</button></div>` : ''}
+    <div class="ask-links">${links.join('')}</div>
+    <p class="disclosure-line" style="margin-top:10px">운영시간·휴무는 예고 없이 바뀔 수 있어요. 답장이 없으면 구글맵의 "영업 중" 표시와 최근 리뷰 날짜를 함께 확인하세요.</p>
+  `;
+  const overlay = document.getElementById('askSheet');
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+}
+function closeAsk(){
+  const overlay = document.getElementById('askSheet');
+  overlay.classList.remove('open');
+  setTimeout(() => { overlay.hidden = true; }, 200);
+}
+async function copyText(text){
+  try{
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  }catch(e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+async function copyPhrase(){
+  const ok = await copyText(ASK_PHRASE);
+  toast(ok ? '복사했어요 ✓  LINE·메신저에 붙여넣고 보내세요' : '복사가 안 됐어요 — 문장을 길게 눌러 직접 복사해 주세요', 2400);
+}
+async function copyKakao(id){
+  const ok = await copyText(id);
+  toast(ok ? '카카오톡 ID를 복사했어요: ' + id : '복사가 안 됐어요 — ID를 직접 입력해 주세요', 2200);
+}
+async function copyShopbackCode(){
+  const ok = await copyText('0mJjQq');
+  toast(ok ? '초대코드 0mJjQq 복사됐어요!' : '복사가 안 됐어요 — 초대코드 0mJjQq 를 직접 입력해 주세요', 2400);
+}
+
+/* =====================================================================
+   [10] 지도 (Leaflet + 오프라인 폴백)
+   ===================================================================== */
+function mapFiltered(){
+  return SPOTS.filter(s => state.mapRegion === 'all' || s.region === state.mapRegion);
+}
+function setMapRegion(id){
+  state.mapRegion = id;
+  renderFilterChips();
+  if (state.leafletReady) refreshMapMarkers();
+  else renderFallbackMap();
+}
+function ensureMap(){
+  if (state.mapInited) {
+    fitMapHeight();
+    if (state.leafletReady && state.map) setTimeout(() => state.map.invalidateSize(), 60);
+    return;
+  }
+  state.mapInited = true;
+  fitMapHeight();
+  if (window.L && typeof L.map === 'function'){
+    try{ initLeafletMap(); return; }catch(e){ console.warn('Leaflet init failed', e); }
+  }
+  renderFallbackMap();
+}
+function pinIcon(s, active){
+  const c = CATS[s.category];
+  return L.divIcon({
+    className: 'dp-pin' + (active ? ' active' : ''),
+    html: `<div class="pin pin-${s.region}"><span>${c.emoji}</span></div>`,
+    iconSize: [34, 34], iconAnchor: [17, 34]
+  });
+}
+function initLeafletMap(){
+  const map = L.map('map', {zoomControl:true, attributionControl:true, scrollWheelZoom:true});
+  state.map = map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, minZoom: 9,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  state.leafletReady = true;
+  refreshMapMarkers(true);
+  setTimeout(() => map.invalidateSize(), 80);
+}
+function refreshMapMarkers(fit){
+  const map = state.map;
+  Object.values(state.markers).forEach(m => map.removeLayer(m));
+  state.markers = {};
+  const list = mapFiltered();
+  list.forEach(s => {
+    const m = L.marker([s.lat, s.lng], {icon: pinIcon(s), title: s.name, keyboard:false});
+    m.on('click', () => selectMapSpot(s.id));
+    m.addTo(map);
+    state.markers[s.id] = m;
+  });
+  if (list.length){
+    const bounds = L.latLngBounds(list.map(s => [s.lat, s.lng]));
+    map.fitBounds(bounds.pad(0.22), {animate:false});
+  }
+  hideMapCard();
+}
+function selectMapSpot(id){
+  const s = spotById(id); if (!s) return;
+  if (state.leafletReady && state.map){
+    Object.entries(state.markers).forEach(([sid, m]) => {
+      m.setIcon(pinIcon(spotById(sid), sid === id));
+    });
+    // 선택한 핀이 카드에 가리지 않도록 부드럽게 이동
+    if (state.map.getZoom() < 13) state.map.setView([s.lat, s.lng], 13.5, {animate:true});
+    else state.map.panTo([s.lat, s.lng], {animate:true, duration:0.35});
+  }
+  if (!state.leafletReady){
+    document.querySelectorAll('.fb-pin').forEach(p => p.classList.toggle('active', p.dataset.spot === id));
+  }
+  showMapCard(s);
+}
+function showMapCard(s){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  const card = document.getElementById('mapCard');
+  card.innerHTML = `
+    <div class="mc-thumb">${coverHTML(s)}</div>
+    <div class="mc-body">
+      <div class="mc-meta">${c.emoji} ${s.category} · ${r.name}</div>
+      <h3 class="mc-title">${esc(s.name)}</h3>
+      <p class="mc-desc">${esc(s.desc)}</p>
+      <div class="mc-actions">
+        <button class="detail" onclick="openSpot('${s.id}')">상세 보기</button>
+        <button class="close" onclick="hideMapCard()" aria-label="닫기">✕</button>
+      </div>
+    </div>`;
+  card.hidden = false;
+}
+function hideMapCard(){
+  const card = document.getElementById('mapCard');
+  if (card){ card.hidden = true; }
+  if (state.leafletReady && state.map){
+    Object.entries(state.markers).forEach(([sid, m]) => { m.setIcon(pinIcon(spotById(sid), false)); });
+  }
+  document.querySelectorAll('.fb-pin').forEach(p => p.classList.remove('active'));
+}
+
+function renderFallbackMap(){
+  const el = document.getElementById('map');
+  const list = mapFiltered();
+  // 오프라인 폴백: 실제 좌표 대신 동네별 "약도" 배치 (좌표 기반 타일 지도는 Leaflet이 담당)
+  const anchors = {
+    fukuoka:   {x:17, y:70, label:'🍜 후쿠오카',        lx:6,  ly:80},
+    osaka:     {x:41, y:60, label:'🐙 오사카',          lx:32, ly:70},
+    kyoto:     {x:45, y:50, label:'⛩️ 교토',            lx:52, ly:56},
+    shibuya:   {x:71, y:33, label:'🏙️ 시부야·신주쿠',   lx:74, ly:24},
+    tokyo:     {x:79, y:39, label:'🗼 아사쿠사·긴자',   lx:83, ly:48}
+  };
+  const offsets = [[-9,-5],[0,-6.5],[9,-5],[-10,1],[0,0],[10,1],[-9,7],[0,8],[9,7]];
+  const idxInRegion = {};
+  const pins = list.map(s => {
+    const a = anchors[s.region] || {x:50,y:50};
+    const i = idxInRegion[s.region] = (idxInRegion[s.region] === undefined ? 0 : idxInRegion[s.region] + 1);
+    const o = offsets[i % offsets.length];
+    const x = a.x + o[0], y = a.y + o[1];
+    const c = CATS[s.category];
+    return `<button class="fb-pin" data-spot="${s.id}" style="left:${x}%; top:${y}%;" onclick="selectMapSpot('${s.id}')" aria-label="${esc(s.name)}">
+      <span class="pin pin-${s.region}"><span>${c.emoji}</span></span></button>`;
+  }).join('');
+  const labels = Object.values(anchors).map(a =>
+    `<span class="fb-label" style="left:${a.lx}%; top:${a.ly}%">${a.label}</span>`).join('');
+  el.innerHTML = `<div class="fbmap">
+    <svg class="fb-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="100" height="100" fill="#CFE2E8"/>
+      <path d="M8,66 C13,60 19,61 21,67 C23,74 18,82 12,83 C6,80 4,72 8,66 Z" fill="#E3E8CF"/>
+      <path d="M25,66 C31,60 39,57 47,51 C57,43 67,35 77,24 C82,18 86,12 90,8 C92,15 88,23 82,31 C74,43 62,53 50,61 C42,67 34,70 28,70 C24,70 23,68 25,66 Z" fill="#DDE6C7"/>
+      <path d="M35,67 C39,65 44,65 46,67 C44,71 38,72 35,70 Z" fill="#DDE6C7"/>
+      <path d="M60,20 C65,16 70,12 74,9" stroke="#C9D6B0" stroke-width="0.8" fill="none"/>
+    </svg>
+    <div class="map-legend">간이 약도 · 핀을 누르면 스팟 카드</div>
+    ${labels}
+    ${pins}
+  </div>`;
+}
+
+/* =====================================================================
+   [11] 준비물/숙소 (Marketplace) — 제휴 슬롯
+   ===================================================================== */
+function affUrl(kind, key){
+  if (kind === 'agoda') return (AFFILIATE_LINKS.agoda || {})[key] || '';
+  if (kind === 'coupang') return (AFFILIATE_LINKS.coupang || {})[key] || '';
+  if (kind === 'naverShopping') return (AFFILIATE_LINKS.naverShopping || {})[key] || '';
+  if (kind === 'naverTravel') return (AFFILIATE_LINKS.naverTravel || {})[key] || '';
+  return '';
+}
+function openAff(kind, key){
+  const url = affUrl(kind, key);
+  const label = kind === 'agoda' ? '아고다' : kind === 'coupang' ? '쿠팡 파트너스' : kind === 'naverTravel' ? '네이버 여행 커넥트' : '네이버 쇼핑 커넥트';
+  if (!url){
+    toast(`${label} 제휴 링크는 아직 준비 중이에요.`, 2400);
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
+}
+function affBtn(kind, key, label, cls){
+  const url = affUrl(kind, key);
+  if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
+  return `<button class="aff-btn ${cls} slot" onclick="openAff('${kind}','${key}')" title="제휴 링크 준비 중">${label}</button>`;
+}
+function renderMarket(){
+  // 준비물 (쿠팡 / 네이버 쇼핑)
+  document.getElementById('goodsList').innerHTML = GOODS.map(g => `
+    <div class="good">
+      <div class="ico">${g.icon}</div>
+      <div class="txt"><b>${esc(g.title)}</b><small>${esc(g.desc)}</small></div>
+      <div class="btns">
+        ${affBtn('coupang', g.key, '쿠팡에서 보기', 'coupang')}
+        ${affBtn('naverShopping', g.key, '네이버 보기', 'naver')}
+      </div>
+    </div>`).join('');
+
+  // 투어 (네이버 여행 커넥트) — 이 도시는 연결 상품 없음
+  const tourList = document.getElementById('tourList');
+  if (tourList) tourList.innerHTML = TOURS.map(t => `
+    <div class="good">
+      <div class="ico">${t.icon}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
+    </div>`).join('');
+
+  // 숙소 (아고다 · 동네별)
+  const stay = REGIONS.filter(r => r.id !== 'all').map(r => {
+    const n = SPOTS.filter(s => s.region === r.id).length;
+    return `<div class="region-aff">
+      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+    </div>`;
+  }).join('');
+  document.getElementById('stayList').innerHTML = stay;
+
+  // 링크 슬롯 상태 표시 (비어 있는 슬롯 개수 — 링크를 넣으면 자동으로 사라짐)
+  const slotCount = s => Array.from(s.querySelectorAll('.aff-btn.slot')).length;
+  document.querySelectorAll('.aff-block').forEach(block => {
+    const n = slotCount(block);
+    if (!n) return;
+    const head = block.querySelector('.aff-head');
+    const note = document.createElement('span');
+    note.className = 'aff-slot-note';
+    note.textContent = `제휴 링크 준비 중 ${n}개`;
+    head.appendChild(note);
+  });
+}
+
+/* =====================================================================
+   [12] 초기화
+   ===================================================================== */
+function init(){
+  renderHome();
+  renderFilterChips();
+  renderSpotList();
+  applyFilterPanel();
+  renderMarket();
+  renderPlan();
+  // ESC로 시트 닫기
+  window.addEventListener('resize', () => {
+    if (state.tab === 'map'){ fitMapHeight(); if (state.leafletReady && state.map) state.map.invalidateSize(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      if (!document.getElementById('askSheet').hidden) closeAsk();
+      else if (!document.getElementById('spotSheet').hidden) closeSpot();
+      else if (!document.getElementById('mapCard').hidden) hideMapCard();
+    }
+  });
+}
+init();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Miravue Pick · 미라뷰 여행 픽 허브</title>
-<meta name="description" content="미라뷰 여행 픽 허브 — 다낭·방콕·타이베이·호치민 도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지, 미라뷰 공식 채널을 한곳에 모았습니다.">
+<meta name="description" content="미라뷰 여행 픽 허브 — 다낭·방콕·타이베이·호치민·일본 도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지, 미라뷰 공식 채널을 한곳에 모았습니다.">
 <meta name="theme-color" content="#FAF4EA">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Miravue Pick · 미라뷰 여행 픽 허브">
@@ -115,6 +115,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
   transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .city-card.live:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#DCCDB3}
+.city-card.wide{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:stretch}
+.city-card.wide .city-media{height:auto; min-height:172px}
+.city-card.wide .city-body{justify-content:center}
+@media (max-width:600px){
+  .city-card.wide{grid-template-columns:1fr}
+  .city-card.wide .city-media{height:118px; min-height:0}
+}
 .city-media{position:relative; height:172px; overflow:hidden; flex:none}
 .city-media img{width:100%; height:100%; object-fit:cover}
 .city-card.live .city-media img{transition:transform .5s ease}
@@ -307,6 +314,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
     <a href="https://miravue-trip.github.io/hochiminhpick/"><span class="flag" aria-hidden="true">🇻🇳</span>호치민</a>
     <a href="https://miravue-trip.github.io/bangkokpick/"><span class="flag" aria-hidden="true">🇹🇭</span>방콕</a>
     <a href="https://miravue-trip.github.io/taipeipick/"><span class="flag" aria-hidden="true">🇹🇼</span>타이베이</a>
+    <a href="https://miravue-trip.github.io/japanpick/"><span class="flag" aria-hidden="true">🇯🇵</span>일본</a>
   </nav>
   <!-- ================= TOP BAR ================= -->
   <header class="topbar">
@@ -330,14 +338,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       <div class="hero-copy">
         <div class="eyebrow">MIRAVUE PICK · TRAVEL HUB</div>
         <h1 id="hero-title">여행지는,<br><em>미라뷰</em>가 먼저<br>걸러낸 곳만.</h1>
-        <p class="sub">다낭·방콕·타이베이·호치민 도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지를 한곳에 모았습니다. 직접 다녀와 확인한 것만 담습니다.</p>
+        <p class="sub">다낭·방콕·타이베이·호치민·일본 도시별 로컬 스팟 가이드와 다낭·호이안 인기 패키지를 한곳에 모았습니다. 직접 다녀와 확인한 것만 담습니다.</p>
         <div class="hero-actions">
           <a class="btn-hero primary" href="#cities">🌏 도시 픽 고르기</a>
           <a class="btn-hero ghost" href="#packages">✈️ 다낭 패키지 보기</a>
         </div>
         <ul class="hero-stats" aria-label="허브 현황">
-          <li><b>4</b><span>LIVE 도시 픽</span></li>
-          <li><b>95</b><span>도시별 로컬 스팟</span></li>
+          <li><b>5</b><span>LIVE 도시 픽</span></li>
+          <li><b>120</b><span>도시별 로컬 스팟</span></li>
           <li><b id="pkgStat">4</b><span>다낭 패키지</span></li>
         </ul>
       </div>
@@ -366,6 +374,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       <a class="cq-chip" href="https://miravue-trip.github.io/hochiminhpick/"><span class="flag" aria-hidden="true">🇻🇳</span>호치민픽</a>
       <a class="cq-chip" href="https://miravue-trip.github.io/bangkokpick/"><span class="flag" aria-hidden="true">🇹🇭</span>방콕픽</a>
       <a class="cq-chip" href="https://miravue-trip.github.io/taipeipick/"><span class="flag" aria-hidden="true">🇹🇼</span>타이베이픽</a>
+      <a class="cq-chip" href="https://miravue-trip.github.io/japanpick/"><span class="flag" aria-hidden="true">🇯🇵</span>일본픽</a>
     </nav>
 
     <!-- ================= CITY PICKS ================= -->
@@ -449,6 +458,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
               <li>⏱️ 1분 일정표</li>
             </ul>
             <a class="btn-card" href="https://miravue-trip.github.io/hochiminhpick/">호치민픽 열기 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+
+        <!-- 일본픽 LIVE -->
+        <article class="city-card live wide">
+          <div class="city-media">
+            <img src="assets/photo_japan_fushimi.jpg" alt="후시미 이나리 신사 도리이 (교토)" loading="lazy">
+            <span class="badge live-badge"><i aria-hidden="true"></i>LIVE</span>
+          </div>
+          <div class="city-body">
+            <h3 class="city-title"><span class="en">JapanPick</span><span class="kr">일본픽</span></h3>
+            <p class="city-desc">시부야·신주쿠·아사쿠사·긴자·도쿄역·오사카·교토·후쿠오카 로컬 스팟 25곳 · 비 오는 날 OK · 1분 일정표</p>
+            <ul class="tag-row" aria-label="주요 특징">
+              <li>🗺️ 도쿄·오사카·교토·후쿠오카</li>
+              <li>🌧️ 비 오는 날 OK</li>
+              <li>⏱️ 1분 일정표</li>
+            </ul>
+            <a class="btn-card" href="https://miravue-trip.github.io/japanpick/">일본픽 열기 <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
 
