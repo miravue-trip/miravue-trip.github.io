@@ -317,12 +317,18 @@ img{display:block}
 .src-shopback{background:#FFEBDD; color:#B8531C}
 .sb-block{border-color:#F4CFB4; background:linear-gradient(180deg,#FFF8F2 0%,#FFFFFF 62%)}
 .sb-desc{margin:0 0 12px; font-size:12px; line-height:1.6; color:var(--ink2); letter-spacing:-.01em}
-.sb-code-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
-.sb-code-box{flex:1 1 150px; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:14px; border:1.5px dashed #F0A574; background:#FFF3E8}
+.sb-code-row{display:flex; flex-direction:column; gap:8px}
+.sb-code-box{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:14px; border:1.5px dashed #F0A574; background:#FFF3E8}
 .sb-code-box .lbl{font-size:10.5px; font-weight:800; color:#B35A27; white-space:nowrap}
 .sb-code-box b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:18px; font-weight:900; letter-spacing:.06em; color:#8E3D10}
-.sb-copy{flex:none; border:none; border-radius:12px; padding:11px 14px; background:#E8611C; color:#fff; font-size:12.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 4px 12px rgba(232,97,28,.24)}
-.sb-copy:active{transform:scale(.97)}
+.sb-btns{display:flex; gap:8px}
+.sb-copy,.sb-go{flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:44px; border-radius:12px; padding:11px 10px; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; text-decoration:none; cursor:pointer; transition:background .18s, border-color .18s, transform .12s}
+.sb-copy{background:#fff; border:1.5px solid #F0A574; color:#B8460F}
+.sb-copy:hover{background:#FFF3E8}
+.sb-copy:active,.sb-go:active{transform:scale(.97)}
+.sb-go{flex:1.35 1 0; background:#E8611C; border:1.5px solid #E8611C; color:#fff; box-shadow:0 4px 12px rgba(232,97,28,.24)}
+.sb-go:hover{background:#D25313; border-color:#D25313}
+.sb-go .arr{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800}
 .sb-cond{margin:10px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); font-weight:600}
 .goods-list{display:grid; gap:9px}
 .good{display:flex; gap:11px; align-items:center; padding:10px; border-radius:16px; background:#FBF7EF; border:1px solid var(--line2)}
@@ -760,9 +766,12 @@ img{display:block}
       <p class="sb-desc">아고다·트립닷컴·익스피디아 등을 직접 예약할 때 샵백을 경유하면 추가 캐시백을 받을 수 있어요. (※ 위 아고다 최저가 버튼과 중복 적립은 되지 않으니, 다른 예약처 이용 시 참고하세요!)</p>
       <div class="sb-code-row">
         <div class="sb-code-box"><span class="lbl">초대 코드</span><b id="shopbackCode">0mJjQq</b></div>
-        <button class="sb-copy" type="button" onclick="copyShopbackCode()">코드 복사</button>
+        <div class="sb-btns">
+          <button class="sb-copy" type="button" onclick="copyShopbackCode()">코드 복사</button>
+          <a class="sb-go" href="https://www.shopback.co.kr/referred-signup-bonus?raf=0mJjQq" target="_blank" rel="noopener noreferrer" aria-label="샵백 가입 페이지 새 창으로 열기 (초대코드 0mJjQq 자동 적용)">샵백 바로가기 <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <p class="sb-cond">가입 후 180일 이내 적립 캐시백 ₩5,000 승인 완료 시 지급</p>
+      <p class="sb-cond">샵백 바로가기 링크로 가입하면 초대코드 0mJjQq가 자동 적용돼요 · 가입 후 180일 이내 적립 캐시백 ₩5,000 승인 완료 시 지급</p>
     </section>
 
     <div class="disclosure-box">

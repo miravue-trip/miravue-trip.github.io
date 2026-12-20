@@ -182,6 +182,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 .pkg-more{margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.6}
 .pkg-more a{color:var(--green2); font-weight:800; text-decoration:underline; text-underline-offset:2px}
 .pkg-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); font-size:11.5px; font-weight:700; color:var(--green); line-height:1.55}
+/* ---------- packages pagination ---------- */
+.pkg-pager{display:flex; align-items:center; justify-content:center; gap:8px; margin:16px 0 0}
+.pkg-pager[hidden]{display:none}
+.pkg-page-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:10px 15px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--green); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; box-shadow:var(--shadow-sm); transition:border-color .18s, color .18s, background .18s, transform .12s}
+.pkg-page-btn:hover:not(:disabled){border-color:var(--coral); color:var(--coral-deep); background:#FFF8F2}
+.pkg-page-btn:active:not(:disabled){transform:scale(.97)}
+.pkg-page-btn:disabled{opacity:.35; cursor:default; box-shadow:none}
+.pkg-page-status{min-width:52px; text-align:center; font-family:'Outfit','Noto Sans KR',sans-serif; font-size:13px; font-weight:800; letter-spacing:.03em; color:var(--ink2)}
 /* ---------- 경제적 이해관계 고지 (상단·제휴 버튼 위) ---------- */
 .top-disclosure{margin:14px var(--pad) 0; padding:9px 13px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em}
 .top-disclosure p{margin:0}
@@ -330,7 +338,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
         <ul class="hero-stats" aria-label="허브 현황">
           <li><b>4</b><span>LIVE 도시 픽</span></li>
           <li><b>95</b><span>도시별 로컬 스팟</span></li>
-          <li><b>4</b><span>다낭 패키지</span></li>
+          <li><b id="pkgStat">4</b><span>다낭 패키지</span></li>
         </ul>
       </div>
       <figure class="hero-visual">
@@ -458,73 +466,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       </div>
 
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-      <div class="pkg-grid">
-
-        <a class="pkg-card" href="https://naver.me/GuCqd9Aj" target="_blank" rel="noopener noreferrer sponsored" aria-label="모두투어 · 다낭/바나힐/호이안 3박5일, 387,030원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
-          <span class="pkg-top">
-            <span class="pkg-agency">모두투어</span>
-            <span class="pkg-badge">출발확정 핫딜</span>
-          </span>
-          <h3>모두투어 · 다낭/바나힐/호이안 3박5일</h3>
-          <p>4성 → 5성 호텔 무료 UP · 출발확정 핫딜. 바나힐·호이안 일정을 함께 담은 3박5일 패키지. 2027-03-30 출발 기준.</p>
-          <ul class="pkg-tags" aria-label="상품 특징">
-            <li>3박5일</li><li>5성 UP</li><li>출발확정</li><li>바나힐</li>
-          </ul>
-          <span class="pkg-foot">
-            <span class="pkg-price">387,030<small>원~</small></span>
-            <span class="pkg-cta">패키지 보기 →</span>
-          </span>
-        </a>
-
-        <a class="pkg-card" href="https://naver.me/xQJ08mw3" target="_blank" rel="noopener noreferrer sponsored" aria-label="노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일, 640,103원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
-          <span class="pkg-top">
-            <span class="pkg-agency">노랑풍선</span>
-            <span class="pkg-badge">NO옵션·NO팁</span>
-          </span>
-          <h3>노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일</h3>
-          <p>티웨이항공(TW011) · 차밍쇼·야경투어·씨푸드 포함. 2027-03-02 출발 기준.</p>
-          <ul class="pkg-tags" aria-label="상품 특징">
-            <li>3박5일</li><li>5성</li><li>NO옵션·NO팁</li><li>티웨이</li>
-          </ul>
-          <span class="pkg-foot">
-            <span class="pkg-price">640,103<small>원~</small></span>
-            <span class="pkg-cta">패키지 보기 →</span>
-          </span>
-        </a>
-
-        <a class="pkg-card" href="https://naver.me/FbVDzG4g" target="_blank" rel="noopener noreferrer sponsored" aria-label="참좋은여행 · 5성 전신마사지·식사UP 5일, 629,530원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
-          <span class="pkg-top">
-            <span class="pkg-agency">참좋은여행</span>
-            <span class="pkg-badge">노옵션</span>
-          </span>
-          <h3>참좋은여행 · 5성 전신마사지·식사UP 5일</h3>
-          <p>노옵션 · 5성 호텔 31만원 상당 혜택 포함 · 호이안 야경·전신마사지·식사 UP. 2027-03-02 출발 기준.</p>
-          <ul class="pkg-tags" aria-label="상품 특징">
-            <li>3박5일</li><li>5성</li><li>노옵션</li><li>전신마사지</li>
-          </ul>
-          <span class="pkg-foot">
-            <span class="pkg-price">629,530<small>원~</small></span>
-            <span class="pkg-cta">패키지 보기 →</span>
-          </span>
-        </a>
-
-        <a class="pkg-card" href="https://naver.me/IMZ8nlpA" target="_blank" rel="noopener noreferrer sponsored" aria-label="노랑풍선 · 대한항공 KE459 5성 패키지, 826,405원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
-          <span class="pkg-top">
-            <span class="pkg-agency">노랑풍선</span>
-            <span class="pkg-badge">대한항공</span>
-          </span>
-          <h3>노랑풍선 · 대한항공 KE459 5성 패키지</h3>
-          <p>대한항공(KE459) · NO옵션·NO팁 · 차밍쇼·야경투어·씨푸드 포함. 2027-03-06 출발 기준.</p>
-          <ul class="pkg-tags" aria-label="상품 특징">
-            <li>3박5일</li><li>5성</li><li>NO옵션·NO팁</li><li>대한항공</li>
-          </ul>
-          <span class="pkg-foot">
-            <span class="pkg-price">826,405<small>원~</small></span>
-            <span class="pkg-cta">패키지 보기 →</span>
-          </span>
-        </a>
-
-      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <nav class="pkg-pager" id="pkgPager" aria-label="패키지 페이지 넘김" hidden>
+        <button class="pkg-page-btn" id="pkgPrev" type="button" aria-label="이전 페이지">‹ 이전</button>
+        <span class="pkg-page-status" id="pkgPageStatus" aria-live="polite">1 / 1</span>
+        <button class="pkg-page-btn" id="pkgNext" type="button" aria-label="다음 페이지">다음 ›</button>
+      </nav>
       <p class="pkg-more"><a href="https://miravue-trip.github.io/danangpick/">🌴 다낭픽 '준비물/숙소' 탭</a>에서 아고다 동네별 숙소 최저가와 쿠팡 파트너스 우기·여행 필수템을 함께 볼 수 있어요.</p>
       <p class="pkg-note">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
@@ -589,5 +536,97 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
   </footer>
 
 </div>
+<script>
+/* ============================================================
+   패키지·상품 목록 — PACKAGES 배열에 항목을 추가하면
+   PAGE_SIZE(4개) 단위로 자동 페이지가 나뉩니다 (1 / 2, 2 / 2 …).
+   ============================================================ */
+(function(){
+  const PACKAGES = [
+    {
+      href: "https://naver.me/GuCqd9Aj",
+      agency: "모두투어",
+      badge: "출발확정 핫딜",
+      title: "모두투어 · 다낭/바나힐/호이안 3박5일",
+      desc: "4성 → 5성 호텔 무료 UP · 출발확정 핫딜. 바나힐·호이안 일정을 함께 담은 3박5일 패키지. 2027-03-30 출발 기준.",
+      tags: ["3박5일", "5성 UP", "출발확정", "바나힐"],
+      price: "387,030",
+      aria: "모두투어 · 다낭/바나힐/호이안 3박5일, 387,030원부터 — 네이버 여행 커넥트에서 새 창으로 열기"
+    },
+    {
+      href: "https://naver.me/xQJ08mw3",
+      agency: "노랑풍선",
+      badge: "NO옵션·NO팁",
+      title: "노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일",
+      desc: "티웨이항공(TW011) · 차밍쇼·야경투어·씨푸드 포함. 2027-03-02 출발 기준.",
+      tags: ["3박5일", "5성", "NO옵션·NO팁", "티웨이"],
+      price: "640,103",
+      aria: "노랑풍선 · 5성 NO옵션·NO팁 다낭/호이안 5일, 640,103원부터 — 네이버 여행 커넥트에서 새 창으로 열기"
+    },
+    {
+      href: "https://naver.me/FbVDzG4g",
+      agency: "참좋은여행",
+      badge: "노옵션",
+      title: "참좋은여행 · 5성 전신마사지·식사UP 5일",
+      desc: "노옵션 · 5성 호텔 31만원 상당 혜택 포함 · 호이안 야경·전신마사지·식사 UP. 2027-03-02 출발 기준.",
+      tags: ["3박5일", "5성", "노옵션", "전신마사지"],
+      price: "629,530",
+      aria: "참좋은여행 · 5성 전신마사지·식사UP 5일, 629,530원부터 — 네이버 여행 커넥트에서 새 창으로 열기"
+    },
+    {
+      href: "https://naver.me/IMZ8nlpA",
+      agency: "노랑풍선",
+      badge: "대한항공",
+      title: "노랑풍선 · 대한항공 KE459 5성 패키지",
+      desc: "대한항공(KE459) · NO옵션·NO팁 · 차밍쇼·야경투어·씨푸드 포함. 2027-03-06 출발 기준.",
+      tags: ["3박5일", "5성", "NO옵션·NO팁", "대한항공"],
+      price: "826,405",
+      aria: "노랑풍선 · 대한항공 KE459 5성 패키지, 826,405원부터 — 네이버 여행 커넥트에서 새 창으로 열기"
+    }
+  ];
+  const PAGE_SIZE = 4; // 한 페이지에 보여 줄 카드 수
+
+  const grid = document.getElementById("pkgGrid");
+  const pager = document.getElementById("pkgPager");
+  const prevBtn = document.getElementById("pkgPrev");
+  const nextBtn = document.getElementById("pkgNext");
+  const status = document.getElementById("pkgPageStatus");
+  const stat = document.getElementById("pkgStat");
+  if(!grid || !pager || !prevBtn || !nextBtn || !status) return;
+
+  let page = 1;
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function cardHTML(p){
+    return '<a class="pkg-card" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + esc(p.aria) + '">'
+      + '<span class="pkg-top"><span class="pkg-agency">' + esc(p.agency) + '</span><span class="pkg-badge">' + esc(p.badge) + '</span></span>'
+      + '<h3>' + esc(p.title) + '</h3>'
+      + '<p>' + esc(p.desc) + '</p>'
+      + '<ul class="pkg-tags" aria-label="상품 특징">' + p.tags.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>'
+      + '<span class="pkg-foot"><span class="pkg-price">' + esc(p.price) + '<small>원~</small></span><span class="pkg-cta">패키지 보기 →</span></span>'
+      + '</a>';
+  }
+
+  function totalPages(){ return Math.max(1, Math.ceil(PACKAGES.length / PAGE_SIZE)); }
+
+  function renderPackages(){
+    const total = totalPages();
+    page = Math.min(Math.max(1, page), total);
+    const start = (page - 1) * PAGE_SIZE;
+    grid.innerHTML = PACKAGES.slice(start, start + PAGE_SIZE).map(cardHTML).join('');
+    status.textContent = page + " / " + total;
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= total;
+    pager.hidden = false;
+    pager.dataset.page = String(page);
+    pager.dataset.total = String(total);
+    if(stat) stat.textContent = String(PACKAGES.length);
+  }
+
+  prevBtn.addEventListener("click", () => { if(page > 1){ page -= 1; renderPackages(); } });
+  nextBtn.addEventListener("click", () => { if(page < totalPages()){ page += 1; renderPackages(); } });
+  renderPackages();
+})();
+</script>
 </body>
 </html>
