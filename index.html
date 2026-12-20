@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miravue Pick · 미라뷰 여행 픽 허브</title>
+<meta name="description" content="미라뷰 여행 픽 허브 — 다낭픽(DanangPick)을 시작으로 도시별 로컬 스팟 가이드와 미라뷰의 디지털 도구·공식 채널을 한곳에 모았습니다.">
+<meta name="theme-color" content="#FAF4EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miravue Pick · 미라뷰 여행 픽 허브">
+<meta property="og:description" content="도시별 로컬 스팟 가이드와 여행 준비에 바로 쓰는 디지털 도구를 한곳에.">
+<meta property="og:url" content="https://miravue-trip.github.io/">
+<meta property="og:image" content="https://miravue-trip.github.io/assets/photo_cau_rong.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4D3A'/%3E%3Cpath d='M32 52s15-12.3 15-24a15 15 0 1 0-30 0c0 11.7 15 24 15 24z' fill='none' stroke='%23FAF4EA' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23E9744A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Miravue Pick · 미라뷰 여행 픽 허브
+   색: 웜아이보리 / 코랄 / 딥그린 (DanangPick과 동일 토큰)
+   ============================================================ */
+:root{
+  --ivory:#FAF4EA; --cream:#F3EBDD; --paper:#FFFDF9; --card:#FFFFFF;
+  --ink:#1E2B24; --ink2:#3E4C44; --muted:#7C877F;
+  --green:#1F4D3A; --green2:#2E6B52; --green-soft:#E3EFE8;
+  --coral:#E9744A; --coral-deep:#D75F36; --coral-soft:#FCE7DC;
+  --gold:#C4923F; --line:#EADFCB; --line2:#F2E9DA;
+  --shadow:0 8px 24px rgba(48,36,18,.08);
+  --shadow-sm:0 4px 14px rgba(48,36,18,.06);
+  --radius:22px;
+  --shell-w:1080px;
+  --pad:28px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:#E9DFCE; color:var(--ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; word-break:keep-all;
+}
+a{color:inherit}
+img{display:block}
+ul{margin:0;padding:0;list-style:none}
+.en{font-family:'Outfit','Noto Sans KR',sans-serif}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-offset:2px; border-radius:12px}
+
+.shell{
+  position:relative; max-width:var(--shell-w); margin:0 auto; min-height:100dvh;
+  background:var(--ivory); box-shadow:0 0 80px rgba(40,30,15,.14); overflow-x:hidden;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px var(--pad) 10px; background:rgba(250,244,234,.93); backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);
+}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; min-width:0}
+.brand-mark{
+  width:38px; height:38px; border-radius:13px; background:var(--green); color:var(--ivory);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(31,77,58,.28); flex:none;
+}
+.brand-name{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800; font-size:20px; line-height:1.05; letter-spacing:-.01em; color:var(--green)}
+.brand-name .dot{color:var(--coral)}
+.brand-sub{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:-.01em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-pill{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--green);
+  box-shadow:var(--shadow-sm); white-space:nowrap; text-decoration:none; transition:border-color .18s, transform .18s;
+}
+.top-pill:hover{border-color:var(--coral); transform:translateY(-1px)}
+.top-pill .flag{font-size:12px}
+
+/* ---------- shared ---------- */
+.eyebrow{font-family:'Outfit',sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--coral-deep); text-transform:uppercase}
+.section{padding:34px var(--pad) 0}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.sec-head h2{font-size:clamp(21px,2.6vw,27px); line-height:1.2; font-weight:900; letter-spacing:-.03em; margin:5px 0 0; color:var(--ink)}
+.sec-note{font-size:11.5px; font-weight:600; color:var(--muted); padding-bottom:3px}
+
+/* ---------- hero ---------- */
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:26px; align-items:center; padding:34px var(--pad) 4px}
+.hero h1{font-size:clamp(30px,4.4vw,46px); line-height:1.16; font-weight:900; letter-spacing:-.04em; margin:10px 0 12px; color:var(--ink)}
+.hero h1 em{font-style:normal; color:var(--coral)}
+.hero p.sub{margin:0; font-size:14px; color:var(--ink2); font-weight:500; max-width:460px; line-height:1.65}
+.hero-actions{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap}
+.btn-hero{
+  display:inline-flex; align-items:center; gap:6px; padding:12px 16px; border-radius:14px; border:none;
+  font-size:13px; font-weight:800; letter-spacing:-.01em; text-decoration:none; transition:transform .18s, box-shadow .18s;
+}
+.btn-hero:hover{transform:translateY(-2px)}
+.btn-hero.primary{background:var(--green); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.24)}
+.btn-hero.ghost{background:#fff; color:var(--green); border:1px solid var(--line); box-shadow:var(--shadow-sm)}
+.hero-stats{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap}
+.hero-stats li{display:flex; align-items:baseline; gap:6px}
+.hero-stats b{font-family:'Outfit',sans-serif; font-size:26px; font-weight:900; color:var(--green); line-height:1}
+.hero-stats span{font-size:11.5px; font-weight:600; color:var(--muted)}
+.hero-visual{margin:0; border-radius:26px; overflow:hidden; position:relative; height:330px; box-shadow:var(--shadow); background:var(--green)}
+.hero-visual img{width:100%; height:100%; object-fit:cover}
+.hero-visual .veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,25,20,0) 38%, rgba(20,25,20,.66) 100%)}
+.hero-visual .float-chip{position:absolute; top:14px; left:14px; background:rgba(255,253,249,.94); color:var(--green); font-size:11px; font-weight:800; padding:6px 10px; border-radius:999px; box-shadow:var(--shadow-sm)}
+.hero-visual .cap{position:absolute; left:16px; right:16px; bottom:14px; color:#fff; display:flex; align-items:flex-end; justify-content:space-between; gap:8px}
+.hero-visual .cap b{font-size:14.5px; font-weight:800; letter-spacing:-.02em; display:block}
+.hero-visual .cap small{font-size:11px; opacity:.86}
+.cap-badge{font-family:'Outfit',sans-serif; font-size:11px; font-weight:900; letter-spacing:.08em; background:var(--coral); color:#fff; padding:5px 10px; border-radius:999px; flex:none}
+
+/* ---------- city cards ---------- */
+.city-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch}
+.city-card{
+  position:relative; display:flex; flex-direction:column; background:var(--paper);
+  border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.city-card.live:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#DCCDB3}
+.city-media{position:relative; height:172px; overflow:hidden; flex:none}
+.city-media img{width:100%; height:100%; object-fit:cover}
+.city-card.live .city-media img{transition:transform .5s ease}
+.city-card.live:hover .city-media img{transform:scale(1.04)}
+.badge{
+  position:absolute; top:12px; left:12px; display:inline-flex; align-items:center; gap:5px;
+  padding:5px 10px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1.3;
+}
+.badge.live-badge{background:var(--green); color:#fff; box-shadow:0 4px 10px rgba(31,77,58,.3)}
+.badge.live-badge i{display:inline-block; width:6px; height:6px; border-radius:50%; background:#7BE0A8; box-shadow:0 0 0 3px rgba(123,224,168,.25)}
+.badge.soon-badge{background:rgba(255,253,249,.94); color:var(--coral-deep); border:1px solid var(--coral-soft)}
+.city-body{padding:16px 16px 18px; display:flex; flex-direction:column; flex:1; gap:10px}
+.city-title{margin:0; display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.city-title .en{font-family:'Outfit','Noto Sans KR',sans-serif; font-size:20px; font-weight:800; letter-spacing:-.01em; color:var(--green)}
+.city-title .kr{font-size:13px; font-weight:800; color:var(--ink2)}
+.city-desc{margin:0; font-size:13px; font-weight:600; color:var(--ink2); line-height:1.55}
+.tag-row{display:flex; flex-wrap:wrap; gap:6px}
+.tag-row li{font-size:11px; font-weight:700; padding:5px 9px; border-radius:999px; background:var(--green-soft); color:var(--green); letter-spacing:-.01em}
+.city-card.soon .tag-row li{background:var(--cream); color:var(--ink2)}
+.btn-card{
+  margin-top:auto; display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 14px;
+  border-radius:13px; background:var(--green); color:#fff; font-size:13px; font-weight:800; letter-spacing:-.01em;
+  text-decoration:none; box-shadow:0 6px 16px rgba(31,77,58,.22); transition:background .18s, transform .18s;
+}
+.btn-card:hover{background:var(--green2); transform:translateY(-1px)}
+.btn-card .arrow{font-family:'Outfit',sans-serif; font-weight:800}
+.btn-card.disabled{background:var(--cream); color:var(--muted); box-shadow:none; cursor:default}
+.btn-card.disabled:hover{background:var(--cream); transform:none}
+
+/* 준비 중 도시 카드 — 일러스트 대체 배너 */
+.soon-media{display:flex; align-items:center; justify-content:center; isolation:isolate}
+.soon-media::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(circle at 82% 18%, rgba(255,253,249,.55) 0 9%, transparent 10%),
+             radial-gradient(circle at 12% 86%, rgba(255,253,249,.35) 0 14%, transparent 15%);
+}
+.soon-media.bangkok{background:linear-gradient(135deg,#F6D9B8 0%,#F0B58C 55%,#E78E63 100%)}
+.soon-media.taipei{background:linear-gradient(135deg,#DCE9DF 0%,#A9CDB9 55%,#5F9A7E 100%)}
+.soon-emoji{font-size:56px; line-height:1; filter:drop-shadow(0 8px 12px rgba(48,36,18,.18))}
+.soon-status{
+  display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+  font-size:11.5px; font-weight:700; color:var(--coral-deep); background:var(--coral-soft);
+  padding:6px 10px; border-radius:10px; letter-spacing:-.01em;
+}
+
+/* ---------- store ---------- */
+.store-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch}
+.store-card{
+  display:flex; flex-direction:column; gap:9px; padding:18px; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); text-decoration:none; color:inherit;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.store-card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#F1BFA8}
+.store-icon{
+  width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  font-size:22px; background:var(--coral-soft); flex:none;
+}
+.store-icon.planner{background:var(--green-soft)}
+.store-icon.ledger{background:#F7ECCF}
+.store-tag{align-self:flex-start; font-size:10.5px; font-weight:800; color:var(--coral-deep); background:var(--coral-soft); padding:4px 9px; border-radius:999px; letter-spacing:.01em}
+.store-card h3{margin:0; font-size:16px; line-height:1.4; font-weight:800; letter-spacing:-.025em; color:var(--ink)}
+.store-card p{margin:0; font-size:12.5px; line-height:1.6; color:var(--ink2); flex:1}
+.store-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px; padding-top:12px; border-top:1px dashed var(--line)}
+.price{font-family:'Outfit',sans-serif; font-size:22px; font-weight:900; color:var(--green); line-height:1}
+.store-cta{font-size:12px; font-weight:800; color:var(--coral-deep); white-space:nowrap}
+.store-note{margin:12px 0 0; font-size:11px; color:var(--muted)}
+
+/* ---------- channels ---------- */
+.channel-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.channel-card{
+  display:flex; align-items:center; gap:12px; padding:14px 15px; background:#fff; border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow-sm); text-decoration:none; color:inherit;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.channel-card:hover{transform:translateY(-2px); border-color:#F1BFA8; box-shadow:var(--shadow)}
+.ch-icon{
+  width:42px; height:42px; border-radius:14px; flex:none; display:flex; align-items:center; justify-content:center;
+  background:var(--green-soft); color:var(--green); font-family:'Outfit',sans-serif; font-size:18px; font-weight:900;
+}
+.ch-icon.coral{background:var(--coral-soft); color:var(--coral-deep)}
+.ch-icon.gold{background:#F7ECCF; color:#8F6A24}
+.ch-text{min-width:0}
+.ch-text h3{margin:0; font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3}
+.ch-text .handle{display:block; font-size:12px; font-weight:700; color:var(--green2); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ch-text .desc{display:block; font-size:11px; font-weight:500; color:var(--muted); margin-top:2px; line-height:1.45}
+.ch-arrow{margin-left:auto; font-family:'Outfit',sans-serif; font-size:16px; font-weight:800; color:var(--coral); flex:none}
+
+/* ---------- footer ---------- */
+.footer{margin-top:42px; padding:24px var(--pad) 32px; border-top:1px solid var(--line); background:var(--cream); text-align:center}
+.footer-brand{display:inline-flex; align-items:center; gap:8px; font-family:'Outfit','Noto Sans KR',sans-serif; font-size:15px; font-weight:800; color:var(--green); letter-spacing:-.01em}
+.footer-brand .brand-mark{width:28px; height:28px; border-radius:9px}
+.footer p{margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--muted)}
+.footer p.copy{margin-top:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  :root{--pad:20px}
+  .city-grid{grid-template-columns:repeat(2,1fr)}
+  .store-grid{grid-template-columns:repeat(2,1fr)}
+  .channel-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr; gap:20px; padding-top:26px}
+  .hero-visual{height:240px; order:-1}
+  .hero p.sub{max-width:none}
+}
+@media (max-width:600px){
+  :root{--pad:16px}
+  .city-grid,.store-grid,.channel-grid{grid-template-columns:1fr}
+  .city-media{height:180px}
+  .hero{padding-top:20px}
+  .hero h1{font-size:31px}
+  .hero-visual{height:210px; border-radius:22px}
+  .hero-stats{gap:16px}
+  .hero-stats b{font-size:22px}
+  .brand-name{font-size:18px}
+  .section{padding-top:28px}
+  .top-pill{padding:6px 10px; font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Miravue Pick 맨 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Miravue Pick<span class="dot">.</span></span>
+        <span class="brand-sub" style="display:block">미라뷰 여행 픽 허브</span>
+      </span>
+    </a>
+    <a class="top-pill" href="https://www.threads.com/@miravue.travel" target="_blank" rel="noopener noreferrer" aria-label="스레드 @miravue.travel 새 창으로 열기"><span class="flag" aria-hidden="true">🧵</span> @miravue.travel</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">MIRAVUE PICK · TRAVEL HUB</div>
+        <h1 id="hero-title">여행지는,<br><em>미라뷰</em>가 먼저<br>걸러낸 곳만.</h1>
+        <p class="sub">도시별 로컬 스팟 가이드와 여행 준비에 바로 쓰는 디지털 도구를 한곳에 모았습니다. 직접 다녀와 확인한 것만 담습니다.</p>
+        <div class="hero-actions">
+          <a class="btn-hero primary" href="https://miravue-trip.github.io/danangpick/" target="_blank" rel="noopener noreferrer">🌴 다낭픽 바로 보기</a>
+          <a class="btn-hero ghost" href="#store">🛒 디지털 도구 둘러보기</a>
+        </div>
+        <ul class="hero-stats" aria-label="허브 현황">
+          <li><b>1</b><span>LIVE 도시 픽</span></li>
+          <li><b>2</b><span>준비 중 도시 픽</span></li>
+          <li><b>3</b><span>디지털 도구</span></li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/photo_my_khe_beach.jpg" alt="다낭 미케비치 해변과 바다 (다낭 여행 실사)">
+        <div class="veil"></div>
+        <span class="float-chip">📷 다낭 미케비치 · 여행 실사</span>
+        <figcaption class="cap">
+          <div>
+            <b>DanangPick에서 시작</b>
+            <small>다낭·호이안 로컬 스팟 15곳</small>
+          </div>
+          <span class="cap-badge">LIVE</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= CITY PICKS ================= -->
+    <section class="section" id="cities" aria-labelledby="cities-title">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">CITY PICKS</div>
+          <h2 id="cities-title">도시별 여행 픽</h2>
+        </div>
+        <span class="sec-note">현지 실사 기반 · 도시마다 하나씩</span>
+      </div>
+
+      <div class="city-grid">
+
+        <!-- 다낭픽 LIVE -->
+        <article class="city-card live">
+          <div class="city-media">
+            <img src="assets/photo_cau_rong.jpg" alt="다낭 용다리 야경 (다낭 여행 실사)" loading="lazy">
+            <span class="badge live-badge"><i aria-hidden="true"></i>LIVE</span>
+          </div>
+          <div class="city-body">
+            <h3 class="city-title"><span class="en">DanangPick</span><span class="kr">다낭픽</span></h3>
+            <p class="city-desc">다낭·호이안 로컬 스팟 · 비 오는 날 OK · 1분 일정표</p>
+            <ul class="tag-row" aria-label="주요 특징">
+              <li>🗺️ 다낭·호이안</li>
+              <li>🌧️ 비 오는 날 OK</li>
+              <li>⏱️ 1분 일정표</li>
+            </ul>
+            <a class="btn-card" href="https://miravue-trip.github.io/danangpick/" target="_blank" rel="noopener noreferrer">다낭픽 열기 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- 방콕픽 준비 중 -->
+        <article class="city-card soon">
+          <div class="city-media soon-media bangkok" aria-hidden="true">
+            <span class="soon-emoji">🛕</span>
+            <span class="badge soon-badge">준비 중</span>
+          </div>
+          <div class="city-body">
+            <h3 class="city-title"><span class="en">BangkokPick</span><span class="kr">방콕픽</span></h3>
+            <p class="city-desc">방콕·아유타야 로컬 스팟 가이드를 준비하고 있습니다.</p>
+            <ul class="tag-row" aria-label="주요 특징">
+              <li>🗺️ 방콕·아유타야</li>
+              <li>🌧️ 비 오는 날 OK</li>
+              <li>⏱️ 1분 일정표</li>
+            </ul>
+            <span class="soon-status">🧵 스레드 @miravue.travel 실사 연동 중</span>
+            <span class="btn-card disabled">준비 중</span>
+          </div>
+        </article>
+
+        <!-- 타이베이픽 준비 중 -->
+        <article class="city-card soon">
+          <div class="city-media soon-media taipei" aria-hidden="true">
+            <span class="soon-emoji">🏮</span>
+            <span class="badge soon-badge">준비 중</span>
+          </div>
+          <div class="city-body">
+            <h3 class="city-title"><span class="en">TaipeiPick</span><span class="kr">타이베이픽</span></h3>
+            <p class="city-desc">타이베이·지우펀 로컬 스팟 가이드를 준비하고 있습니다.</p>
+            <ul class="tag-row" aria-label="주요 특징">
+              <li>🗺️ 타이베이·지우펀</li>
+              <li>🌧️ 비 오는 날 OK</li>
+              <li>⏱️ 1분 일정표</li>
+            </ul>
+            <span class="soon-status">🧵 스레드 @miravue.travel 실사 연동 중</span>
+            <span class="btn-card disabled">준비 중</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= STORE ================= -->
+    <section class="section" id="store" aria-labelledby="store-title">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">DIGITAL TOOLS &amp; STORE</div>
+          <h2 id="store-title">Miravue 디지털 도구 · 스토어</h2>
+        </div>
+        <span class="sec-note">Gumroad에서 안전하게 결제</span>
+      </div>
+
+      <div class="store-grid">
+
+        <a class="store-card" href="https://parkuscribe.gumroad.com/l/sea-travel-prep-kit-2027" target="_blank" rel="noopener noreferrer" aria-label="동남아 여행 준비 PDF+엑셀 체크리스트 키트, $4부터 — Gumroad에서 새 창으로 열기">
+          <span class="store-icon travel" aria-hidden="true">🧳</span>
+          <span class="store-tag">여행 준비</span>
+          <h3>동남아 여행 준비 PDF+엑셀 체크리스트 키트</h3>
+          <p>출국 전 꼭 챙길 것과 일정을 PDF·엑셀로 한 번에 정리한 동남아 여행 준비 키트.</p>
+          <span class="store-foot">
+            <span class="price">$4+</span>
+            <span class="store-cta">Gumroad에서 보기 →</span>
+          </span>
+        </a>
+
+        <a class="store-card" href="https://parkuscribe.gumroad.com/l/mochi-2027-planner-sticker-kit" target="_blank" rel="noopener noreferrer" aria-label="2027 미니멀 디지털 플래너와 스티커 40종, $5부터 — Gumroad에서 새 창으로 열기">
+          <span class="store-icon planner" aria-hidden="true">🗓️</span>
+          <span class="store-tag">플래너</span>
+          <h3>2027 미니멀 디지털 플래너 &amp; 스티커 40종</h3>
+          <p>2027년 한 해를 미니멀하게 기록하는 디지털 플래너와 스티커 40종 세트.</p>
+          <span class="store-foot">
+            <span class="price">$5+</span>
+            <span class="store-cta">Gumroad에서 보기 →</span>
+          </span>
+        </a>
+
+        <a class="store-card" href="https://parkuscribe.gumroad.com/l/offline-solo-ledger-tracker" target="_blank" rel="noopener noreferrer" aria-label="구독료 없는 오프라인 정산 장부, $7부터 — Gumroad에서 새 창으로 열기">
+          <span class="store-icon ledger" aria-hidden="true">🧾</span>
+          <span class="store-tag">정산 장부</span>
+          <h3>구독료 없는 오프라인 정산 장부</h3>
+          <p>구독료 없이 오프라인에서 기록하는 1인 정산 장부.</p>
+          <span class="store-foot">
+            <span class="price">$7+</span>
+            <span class="store-cta">Gumroad에서 보기 →</span>
+          </span>
+        </a>
+
+      </div>
+      <p class="store-note">* 결제와 파일 다운로드는 Gumroad에서 진행됩니다. 가격은 각 판매 페이지 기준입니다.</p>
+    </section>
+
+    <!-- ================= CHANNELS ================= -->
+    <section class="section" id="channels" aria-labelledby="channels-title">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">OFFICIAL CHANNELS</div>
+          <h2 id="channels-title">Miravue 공식 채널</h2>
+        </div>
+        <span class="sec-note">여행 기록은 채널에서 이어집니다</span>
+      </div>
+
+      <div class="channel-grid">
+
+        <a class="channel-card" href="https://blog.naver.com/miravue" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그 blog.naver.com/miravue — 새 창으로 열기">
+          <span class="ch-icon" aria-hidden="true">N</span>
+          <span class="ch-text">
+            <h3>네이버 블로그</h3>
+            <span class="handle">blog.naver.com/miravue</span>
+            <span class="desc">긴 여행 후기와 현지 정보가 쌓인 메인 블로그</span>
+          </span>
+          <span class="ch-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="channel-card" href="https://miravue.tistory.com" target="_blank" rel="noopener noreferrer" aria-label="티스토리 miravue.tistory.com — 새 창으로 열기">
+          <span class="ch-icon coral" aria-hidden="true">T</span>
+          <span class="ch-text">
+            <h3>티스토리</h3>
+            <span class="handle">miravue.tistory.com</span>
+            <span class="desc">새로운 여행 글과 정보를 이어 가는 티스토리</span>
+          </span>
+          <span class="ch-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="channel-card" href="https://www.threads.com/@miravue.travel" target="_blank" rel="noopener noreferrer" aria-label="스레드 @miravue.travel — 새 창으로 열기">
+          <span class="ch-icon gold" aria-hidden="true">@</span>
+          <span class="ch-text">
+            <h3>스레드</h3>
+            <span class="handle">@miravue.travel</span>
+            <span class="desc">짧고 빠른 여행 소식과 현장 실사를 전하는 스레드</span>
+          </span>
+          <span class="ch-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <span class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
+      </span>
+      Miravue Pick · 미라뷰 여행 픽 허브
+    </span>
+    <p>도시별 여행 픽과 여행 준비에 바로 쓰는 디지털 도구를 한곳에.</p>
+    <p class="copy">© 2026 Miravue · 외부 링크는 새 창에서 열리며, 결제는 Gumroad에서 진행됩니다.</p>
+  </footer>
+
+</div>
+</body>
+</html>
