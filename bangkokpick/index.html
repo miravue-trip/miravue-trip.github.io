@@ -187,12 +187,21 @@ img{display:block}
 .chip.sit-chip{font-size:11.5px; padding:7px 11px}
 .chip.sit-chip.active{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 4px 12px rgba(233,116,74,.28)}
 
-.filter-panel{position:sticky; top:calc(61px + var(--hub-nav-h)); z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding-top:8px; border-bottom:1px solid var(--line2)}
+/* 필터 패널은 스크롤에 따라 위로 올라가도록 static (모바일에서 카드를 가리지 않음) + 접기/펼치기 */
+.filter-panel{position:static; background:var(--ivory); padding-top:2px; border-bottom:1px solid var(--line2)}
 .filter-label{font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--muted); padding:6px 16px 2px; text-transform:uppercase}
-.result-bar{display:flex; align-items:center; justify-content:space-between; padding:8px 16px 8px}
-.result-count{font-size:12px; color:var(--ink2); font-weight:700}
-.result-count b{color:var(--coral-deep)}
-.reset-btn{border:none; background:none; font-size:11.5px; font-weight:800; color:var(--green); text-decoration:underline; text-underline-offset:2px; padding:2px 0}
+.filter-body{padding-bottom:2px}
+.result-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 16px 6px}
+.result-count{display:flex; align-items:baseline; gap:5px; min-width:0; font-size:12px; color:var(--ink2); font-weight:700}
+.result-count .rc-filters{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.result-count b{color:var(--coral-deep); flex:none; white-space:nowrap}
+.result-tools{display:flex; align-items:center; gap:10px; flex:none}
+.reset-btn{border:none; background:none; font-size:11.5px; font-weight:800; color:var(--green); text-decoration:underline; text-underline-offset:2px; padding:2px 0; white-space:nowrap}
+.filter-toggle{border:1px solid var(--line); background:#fff; color:var(--green); font-size:11.5px; font-weight:800; letter-spacing:-.01em; padding:5px 10px; border-radius:999px; line-height:1.2; white-space:nowrap}
+.filter-toggle:active{transform:scale(.97)}
+.filter-panel.collapsed .result-bar{padding:8px 16px 8px}
+.filter-panel.collapsed .filter-body{display:none}
+.filter-panel.collapsed .reset-btn{display:none}
 
 /* ---------- spot cards ---------- */
 .spot-list{display:grid; gap:14px; padding:10px 16px 8px}
@@ -656,16 +665,21 @@ img{display:block}
 
   <!-- ================= SPOTS ================= -->
   <section class="view" id="view-spots" aria-label="스팟">
-    <div class="filter-panel">
-      <div class="filter-label">지역</div>
-      <div class="chips" id="regionChips"></div>
-      <div class="filter-label">카테고리</div>
-      <div class="chips" id="catChips"></div>
-      <div class="filter-label">상황</div>
-      <div class="chips" id="sitChips"></div>
+    <div class="filter-panel" id="filterPanel">
       <div class="result-bar">
         <span class="result-count" id="resultCount"></span>
-        <button class="reset-btn" onclick="resetFilters()">필터 초기화</button>
+        <span class="result-tools">
+          <button class="reset-btn" id="resetBtn" onclick="resetFilters()">필터 초기화</button>
+          <button class="filter-toggle" id="filterToggle" type="button" onclick="toggleFilterPanel()" aria-expanded="true" aria-controls="filterBody">필터 접기 ▴</button>
+        </span>
+      </div>
+      <div class="filter-body" id="filterBody">
+        <div class="filter-label">지역</div>
+        <div class="chips" id="regionChips"></div>
+        <div class="filter-label">카테고리</div>
+        <div class="chips" id="catChips"></div>
+        <div class="filter-label">상황</div>
+        <div class="chips" id="sitChips"></div>
       </div>
     </div>
     <div class="spot-list" id="spotList"></div>
@@ -1791,6 +1805,7 @@ const state = {
   region:'all',
   category:'all',
   situations:new Set(),
+  filterOpen:true,
   mapRegion:'all',
   currentSpot:null,
   map:null, markers:{}, activePin:null,
@@ -1935,6 +1950,12 @@ function renderHome(){
 /* =====================================================================
    [6] 스팟 목록 · 필터
    ===================================================================== */
+/* 상황 필터 정의 (칩 렌더링 + 결과 요약줄 공용) */
+const SITS = [
+  {id:'rainy', label:'🌧️ 비 오는 날 OK'},
+  {id:'nobreak', label:'⏰ 브레이크타임 없음'},
+  {id:'chat', label:'💬 전화·메신저 문의'}
+];
 function renderFilterChips(){
   // 지역 칩
   document.getElementById('regionChips').innerHTML = REGIONS.map(r =>
@@ -1947,12 +1968,7 @@ function renderFilterChips(){
     )).join('');
   document.getElementById('catChips').innerHTML = catChips;
   // 상황 칩
-  const sits = [
-    {id:'rainy', label:'🌧️ 비 오는 날 OK'},
-    {id:'nobreak', label:'⏰ 브레이크타임 없음'},
-    {id:'chat', label:'💬 전화·메신저 문의'}
-  ];
-  document.getElementById('sitChips').innerHTML = sits.map(s =>
+  document.getElementById('sitChips').innerHTML = SITS.map(s =>
     `<button class="chip sit-chip ${state.situations.has(s.id) ? 'active' : ''}" onclick="toggleSituation('${s.id}')">${s.label}</button>`
   ).join('');
   // 지도 지역 칩
@@ -1972,11 +1988,30 @@ function filteredSpots(){
   });
 }
 
-function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); }
-function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); }
+function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); afterFilterPick(); }
+function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); afterFilterPick(); }
 function toggleSituation(key){
   if (state.situations.has(key)) state.situations.delete(key); else state.situations.add(key);
-  renderFilterChips(); renderSpotList();
+  renderFilterChips(); renderSpotList(); afterFilterPick();
+}
+/* 칩을 고르면 좁은 화면(모바일)에서는 필터를 접어 결과 카드가 바로 보이게 함 */
+function afterFilterPick(){
+  if (state.filterOpen && window.matchMedia('(max-width: 900px)').matches) toggleFilterPanel(false);
+}
+/* 필터 패널 접기/펼치기 */
+function applyFilterPanel(){
+  const panel = document.getElementById('filterPanel');
+  const body = document.getElementById('filterBody');
+  const btn = document.getElementById('filterToggle');
+  if (!panel || !body || !btn) return;
+  body.hidden = !state.filterOpen;
+  panel.classList.toggle('collapsed', !state.filterOpen);
+  btn.setAttribute('aria-expanded', state.filterOpen ? 'true' : 'false');
+  btn.textContent = state.filterOpen ? '필터 접기 ▴' : '필터 열기 ▾';
+}
+function toggleFilterPanel(force){
+  state.filterOpen = (typeof force === 'boolean') ? force : !state.filterOpen;
+  applyFilterPanel();
 }
 function resetFilters(){
   state.region = 'all'; state.category = 'all'; state.situations.clear();
@@ -2011,21 +2046,26 @@ function nearMatchSpots(limit){
     .sort((a, b) => b.score - a.score || (b.s.likes || 0) - (a.s.likes || 0))
     .slice(0, limit || 6);
 }
+function filterSummaryPrefix(){
+  const parts = [REGION_MAP[state.region].short || REGION_MAP[state.region].name];
+  if (state.category !== 'all') parts.push(`${CATS[state.category].emoji} ${state.category}`);
+  SITS.forEach(s => { if (state.situations.has(s.id)) parts.push(s.label); });
+  return parts.join(' · ');
+}
 function renderSpotList(){
   const list = filteredSpots();
   const rc = document.getElementById('resultCount');
-  const regionName = REGION_MAP[state.region].name;
   const el = document.getElementById('spotList');
   if (!list.length){
     const near = nearMatchSpots(6);
     const total = activeFilterCount();
-    rc.innerHTML = `${regionName} · <b>0곳</b>` + (total > 1 ? ' · 조건이 너무 많아요' : '');
+    rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()}${total > 1 ? ' · 조건이 너무 많아요' : ''} ·</span><b>0곳</b>`;
     el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
       + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
         + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
     return;
   }
-  rc.innerHTML = `${regionName} · <b>${list.length}곳</b>`;
+  rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()} ·</span><b>${list.length}곳</b>`;
   el.innerHTML = list.map(s => spotCardHTML(s)).join('');
 }
 
@@ -2035,9 +2075,12 @@ function goSpots(opts){
   state.category = opts.category || 'all';
   state.situations.clear();
   if (opts.situation) state.situations.add(opts.situation);
+  // 홈에서 특정 동네·상황으로 바로 들어올 때는 필터를 접어 결과 카드를 먼저 보여줌
+  state.filterOpen = !(opts.region || opts.category || opts.situation);
   switchTab('spots');
   renderFilterChips();
   renderSpotList();
+  applyFilterPanel();
 }
 
 /* =====================================================================
@@ -2485,6 +2528,7 @@ function init(){
   renderHome();
   renderFilterChips();
   renderSpotList();
+  applyFilterPanel();
   renderMarket();
   renderPlan();
   // ESC로 시트 닫기
