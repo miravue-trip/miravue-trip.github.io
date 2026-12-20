@@ -1,0 +1,15 @@
+# Miravue Pick — robots.txt
+# https://miravue-trip.github.io/
+
+User-agent: *
+Allow: /
+
+# Google Search
+User-agent: Googlebot
+Allow: /
+
+# Naver Search (Yeti)
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://miravue-trip.github.io/sitemap.xml
