@@ -1,0 +1,2486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HoChiMinhPick · 호치민픽 — 호치민에서, 한 번에</title>
+<meta name="description" content="호치민 로컬 스팟 &amp; 비 오는 날 체크. 동커이·벤탄·타오디엔·3군·푸미흥 스팟 20곳의 영업시간·브레이크타임·가능 언어를 한눈에 보고, 🗓️ 1분 일정표와 Zalo·전화 한 줄 문의까지.">
+<meta name="theme-color" content="#FAF4EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4D3A'/%3E%3Cpath d='M32 52s15-12.3 15-24a15 15 0 1 0-30 0c0 11.7 15 24 15 24z' fill='none' stroke='%23FAF4EA' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23E9744A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HoChiMinhPick · 호치민픽 — 모바일 퍼스트 프로토타입 (단일 파일)
+   색: 웜아이보리 / 코랄 / 딥그린
+   ============================================================ */
+:root{
+  --ivory:#FAF4EA; --cream:#F3EBDD; --paper:#FFFDF9; --card:#FFFFFF;
+  --ink:#1E2B24; --ink2:#3E4C44; --muted:#7C877F;
+  --green:#1F4D3A; --green2:#2E6B52; --green-soft:#E3EFE8;
+  --coral:#E9744A; --coral-deep:#D75F36; --coral-soft:#FCE7DC;
+  --gold:#C4923F; --line:#EADFCB; --line2:#F2E9DA;
+  --shadow:0 8px 24px rgba(48,36,18,.08);
+  --shadow-sm:0 4px 14px rgba(48,36,18,.06);
+  --radius:22px;
+  --app-w:480px;
+  --tabbar-h:66px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:#E9DFCE; color:var(--ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+img{display:block}
+[hidden]{display:none !important}
+.en{font-family:'Outfit','Noto Sans KR',sans-serif}
+
+#app{
+  position:relative; max-width:var(--app-w); margin:0 auto; min-height:100dvh;
+  background:var(--ivory); box-shadow:0 0 80px rgba(40,30,15,.14); overflow-x:hidden;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px 10px; background:rgba(250,244,234,.93); backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2);
+}
+.brand{display:flex; align-items:center; gap:10px}
+.brand-mark{
+  width:38px; height:38px; border-radius:13px; background:var(--green); color:var(--ivory);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(31,77,58,.28); flex:none;
+}
+.brand-name{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800; font-size:20px; line-height:1.05; letter-spacing:-.01em; color:var(--green)}
+.brand-name .dot{color:var(--coral)}
+.brand-sub{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:-.01em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:196px}
+.top-pill{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 11px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--green);
+  box-shadow:var(--shadow-sm); white-space:nowrap;
+}
+.top-pill .flag{font-size:12px}
+
+/* ---------- views ---------- */
+.view{display:none; padding-bottom:calc(var(--tabbar-h) + 34px); animation:fadeUp .28s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+/* ---------- home ---------- */
+.hero{padding:18px 16px 4px}
+.eyebrow{font-family:'Outfit',sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--coral-deep); text-transform:uppercase}
+.hero h1{font-size:33px; line-height:1.16; font-weight:900; letter-spacing:-.035em; margin:8px 0 8px; color:var(--ink)}
+.hero h1 em{font-style:normal; color:var(--coral)}
+.hero p.sub{margin:0; font-size:13.5px; color:var(--ink2); font-weight:500}
+.hero-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.btn-hero{
+  display:inline-flex; align-items:center; gap:6px; padding:11px 14px; border-radius:14px; border:none;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+}
+.btn-hero.primary{background:var(--green); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.24)}
+.btn-hero.ghost{background:#fff; color:var(--green); border:1px solid var(--line)}
+.hero-visual{margin:16px 16px 0; border-radius:24px; overflow:hidden; position:relative; height:196px; box-shadow:var(--shadow)}
+.hero-visual img{width:100%; height:100%; object-fit:cover}
+.hero-visual .veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,25,20,0) 35%, rgba(20,25,20,.62) 100%)}
+.hero-visual .cap{position:absolute; left:14px; right:14px; bottom:12px; color:#fff; display:flex; align-items:flex-end; justify-content:space-between; gap:8px}
+.hero-visual .cap b{font-size:14px; font-weight:800; letter-spacing:-.02em; display:block}
+.hero-visual .cap small{font-size:10.5px; opacity:.85}
+.hero-visual .float-chip{position:absolute; top:12px; left:12px; background:rgba(255,253,249,.94); color:var(--green); font-size:11px; font-weight:800; padding:6px 10px; border-radius:999px; box-shadow:var(--shadow-sm)}
+
+.section{padding:22px 16px 0}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:10px}
+.sec-head h2{font-size:18px; font-weight:900; letter-spacing:-.03em; margin:0}
+.sec-head p{margin:3px 0 0; font-size:12px; color:var(--muted); font-weight:500}
+.sec-more{font-size:11.5px; font-weight:800; color:var(--coral-deep); background:none; border:none; padding:4px 0; white-space:nowrap}
+
+.pick-scroll{display:flex; gap:12px; overflow-x:auto; margin:0 -16px; padding:2px 16px 10px; scroll-snap-type:x mandatory; scrollbar-width:none}
+.pick-scroll::-webkit-scrollbar{display:none}
+.pick-card{
+  flex:0 0 214px; scroll-snap-align:start; background:#fff; border:1px solid var(--line2);
+  border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); cursor:pointer; position:relative;
+}
+.pick-thumb{height:120px; position:relative; overflow:hidden}
+.pick-thumb img{width:100%; height:100%; object-fit:cover}
+.pick-body{padding:10px 12px 12px}
+.pick-meta{font-size:10.5px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.pick-title{font-size:14px; font-weight:800; letter-spacing:-.02em; margin:0 0 4px; line-height:1.25}
+.pick-desc{font-size:11.5px; color:var(--ink2); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+.region-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.region-tile{
+  position:relative; border-radius:18px; padding:14px 14px 12px; border:1px solid var(--line2); background:#fff;
+  text-align:left; overflow:hidden; box-shadow:var(--shadow-sm);
+}
+.region-tile .emoji{font-size:22px; display:block; margin-bottom:8px}
+.region-tile b{font-size:14.5px; font-weight:800; letter-spacing:-.02em; display:block}
+.region-tile small{font-size:11px; color:var(--muted); font-weight:600}
+.region-tile .count{position:absolute; top:12px; right:12px; font-size:10.5px; font-weight:800; color:var(--green); background:var(--green-soft); padding:3px 8px; border-radius:999px}
+.region-tile.wide{grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:12px 14px}
+.region-tile.wide .emoji{margin:0}
+.region-tile .rt-txt{min-width:0}
+.region-tile.wide b{font-size:15px}
+.region-tile.t1{background:linear-gradient(135deg,#FFF7EE,#FBE7D6)}
+.region-tile.t2{background:linear-gradient(135deg,#FFF9EC,#F7E6C6)}
+.region-tile.t3{background:linear-gradient(135deg,#F1F8F2,#DDEDE2)}
+.region-tile.t4{background:linear-gradient(135deg,#EEF6F1,#D3E8DB)}
+.region-tile.t5{background:linear-gradient(135deg,#FDF1EA,#F6D9C4)}
+.region-tile.t6{background:linear-gradient(135deg,#F7EEF3,#EBCFDB)}
+
+.sit-grid{display:grid; grid-template-columns:1fr; gap:8px}
+.sit-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px; border-radius:16px;
+  background:#fff; border:1px solid var(--line2); text-align:left; box-shadow:var(--shadow-sm);
+}
+.sit-btn .lead{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.sit-btn .lead .ico{width:34px; height:34px; border-radius:11px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-size:17px}
+.sit-btn small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:1px}
+.sit-btn .arrow{color:var(--muted); font-size:16px}
+
+.agoda-banner{
+  margin:0 16px; padding:16px; border-radius:20px; color:#fff; position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#234C3D 0%,#1F4D3A 55%,#2E6B52 100%); box-shadow:0 10px 24px rgba(31,77,58,.26);
+}
+.agoda-banner::after{content:""; position:absolute; right:-30px; top:-36px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.08)}
+.agoda-banner .tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; background:rgba(255,255,255,.16); padding:4px 8px; border-radius:999px; margin-bottom:8px}
+.agoda-banner b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.agoda-banner p{margin:4px 0 12px; font-size:11.5px; opacity:.82}
+.agoda-banner .row{display:flex; gap:8px; flex-wrap:wrap}
+.agoda-banner button,.agoda-banner a.go{border:none; border-radius:12px; padding:10px 13px; font-size:12px; font-weight:800; text-decoration:none; display:inline-block; cursor:pointer}
+.agoda-banner .go{background:var(--coral); color:#fff}
+.agoda-banner .alt{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25)}
+
+.mood-strip{display:grid; grid-template-columns:1.15fr .85fr; gap:10px}
+.mood-strip figure{margin:0; border-radius:16px; overflow:hidden; position:relative; height:150px; box-shadow:var(--shadow-sm)}
+.mood-strip figure img{width:100%; height:100%; object-fit:cover}
+.mood-strip figcaption{position:absolute; left:10px; bottom:8px; color:#fff; font-size:10.5px; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mood-strip .tall{grid-row:span 1}
+
+.disclosure-line{font-size:10.5px; color:var(--muted); line-height:1.55; letter-spacing:-.01em}
+.disclosure-line.travel{margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11px; font-weight:700}
+.disclosure-box{margin:18px 16px 0; padding:12px 14px; border-radius:14px; background:#F4EDE0; border:1px dashed var(--line); font-size:11px; color:#6C756D; line-height:1.6}
+.site-foot{padding:20px 16px 26px; text-align:center; color:var(--muted); font-size:10.5px; line-height:1.7}
+.site-foot b{color:var(--green); font-family:'Outfit',sans-serif; font-weight:800}
+
+/* ---------- filter chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:8px; padding:4px 16px 8px}
+.chip{
+  flex:none; padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:#fff;
+  font-size:12.5px; font-weight:700; color:var(--ink2); white-space:nowrap; letter-spacing:-.01em;
+  transition:all .15s ease;
+}
+.chip.active{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px rgba(31,77,58,.22)}
+.chip.cat-chip{font-size:11.5px; padding:6px 11px; background:#FFFDF9}
+.chip.cat-chip.active{background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none}
+.chip.sit-chip{font-size:11.5px; padding:7px 11px}
+.chip.sit-chip.active{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 4px 12px rgba(233,116,74,.28)}
+
+.filter-panel{position:sticky; top:61px; z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding-top:8px; border-bottom:1px solid var(--line2)}
+.filter-label{font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--muted); padding:6px 16px 2px; text-transform:uppercase}
+.result-bar{display:flex; align-items:center; justify-content:space-between; padding:8px 16px 8px}
+.result-count{font-size:12px; color:var(--ink2); font-weight:700}
+.result-count b{color:var(--coral-deep)}
+.reset-btn{border:none; background:none; font-size:11.5px; font-weight:800; color:var(--green); text-decoration:underline; text-underline-offset:2px; padding:2px 0}
+
+/* ---------- spot cards ---------- */
+.spot-list{display:grid; gap:14px; padding:10px 16px 8px}
+.spot-card{
+  background:#fff; border:1px solid var(--line2); border-radius:20px; overflow:hidden;
+  box-shadow:var(--shadow-sm); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
+}
+.spot-card:active{transform:scale(.985)}
+.spot-thumb{position:relative; aspect-ratio:16/9.6; overflow:hidden; background:var(--cream)}
+.spot-thumb img{width:100%; height:100%; object-fit:cover}
+.cover-art{width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden}
+.cover-art::before{content:""; position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.28); right:-40px; top:-50px}
+.cover-art::after{content:""; position:absolute; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.18); left:-30px; bottom:-40px}
+.cover-emoji{font-size:58px; filter:drop-shadow(0 6px 10px rgba(60,40,20,.18)); position:relative; z-index:1}
+.cat-rest{background:linear-gradient(135deg,#F8DCCB,#F0B596)}
+.cat-cafe{background:linear-gradient(135deg,#EFE0C9,#DDBF95)}
+.cat-stay{background:linear-gradient(135deg,#D9EADF,#A8CCB5)}
+.cat-well{background:linear-gradient(135deg,#D9ECE9,#A6CFC8)}
+.cat-shop{background:linear-gradient(135deg,#F2DFDA,#E1B8AA)}
+.cat-attr{background:linear-gradient(135deg,#DCE8F2,#ADC6DF)}
+.thumb-top{position:absolute; top:10px; left:10px; right:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; z-index:2}
+.badge{display:inline-flex; align-items:center; gap:4px; padding:5px 9px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.01em; box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.badge-verified{background:rgba(255,253,249,.95); color:var(--green)}
+.badge-new{background:var(--coral); color:#fff}
+.like-btn{
+  display:inline-flex; align-items:center; gap:4px; padding:5px 10px 5px 8px; border-radius:999px; border:none;
+  background:rgba(255,253,249,.95); color:var(--ink2); font-size:11.5px; font-weight:800; box-shadow:0 2px 8px rgba(0,0,0,.14);
+}
+.like-btn svg{width:14px; height:14px; transition:transform .15s ease}
+.like-btn.liked{color:var(--coral-deep); background:#fff}
+.like-btn.liked svg{fill:var(--coral); stroke:var(--coral); transform:scale(1.12)}
+.thumb-rain{position:absolute; left:10px; bottom:10px; z-index:2; background:rgba(31,77,58,.88); color:#fff; font-size:10.5px; font-weight:800; padding:5px 9px; border-radius:999px}
+.thumb-partial{position:absolute; left:10px; bottom:10px; z-index:2; background:rgba(60,70,64,.78); color:#fff; font-size:10.5px; font-weight:800; padding:5px 9px; border-radius:999px}
+.spot-body{padding:13px 15px 14px}
+.spot-meta{font-size:11.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:5px; margin-bottom:4px}
+.spot-meta .cat-tag{color:var(--green)}
+.spot-meta .dot{opacity:.6}
+.spot-title{margin:0 0 5px; font-size:16.5px; font-weight:800; letter-spacing:-.025em; line-height:1.28}
+.spot-title .kr{font-size:11.5px; color:var(--muted); font-weight:700; margin-left:5px}
+.spot-desc{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.tag-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.mini-tag{font-size:10.5px; font-weight:700; color:var(--green); background:var(--green-soft); padding:4px 8px; border-radius:8px}
+.mini-tag.muted{color:#6C756D; background:#EFE9DC}
+.mini-tag.coral{color:var(--coral-deep); background:var(--coral-soft)}
+.empty-state{padding:40px 20px; text-align:center; color:var(--muted); font-size:13px}
+.empty-state b{display:block; font-size:15px; color:var(--ink); margin-bottom:6px}
+.empty-state button{margin-top:12px; border:none; background:var(--green); color:#fff; font-weight:800; padding:10px 16px; border-radius:12px; font-size:12.5px}
+.empty-state.when-empty{padding:28px 16px 10px}
+.near-head{padding:2px 2px 0}
+.near-head b{display:block; font-size:14px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+.near-head small{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5}
+.mini-tag.match{color:#8A6420; background:#F6ECD8}
+
+/* ---------- map view ---------- */
+.map-toolbar{position:sticky; top:61px; z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); padding-top:6px; border-bottom:1px solid var(--line2)}
+#map{position:relative; height:calc(100dvh - 170px - var(--tabbar-h)); min-height:320px; width:100%; background:#E8E2D4; z-index:1}
+.leaflet-container{font-family:inherit; background:#E8E2D4}
+.leaflet-control-attribution{font-size:9px !important; background:rgba(255,253,249,.8) !important}
+.dp-pin{background:none; border:none}
+.dp-pin .pin{
+  width:34px; height:34px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 10px rgba(30,40,30,.32); border:2px solid #FFFDF9;
+}
+.dp-pin .pin span{transform:rotate(45deg); font-size:15px; line-height:1}
+.dp-pin.active .pin{transform:rotate(-45deg) scale(1.2); box-shadow:0 0 0 5px rgba(233,116,74,.32), 0 6px 14px rgba(30,40,30,.4); z-index:5}
+.pin-dongkhoi{background:var(--coral)}
+.pin-benthan{background:var(--green)}
+.pin-thaodien{background:#3A7CA5}
+.pin-district3{background:#C4923F}
+.pin-phumyhung{background:#7B5A8C}
+.map-card{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom, 0px));
+  width:calc(100% - 24px); max-width:calc(var(--app-w) - 24px); z-index:80; background:#fff;
+  border-radius:20px; border:1px solid var(--line2); box-shadow:0 12px 30px rgba(30,30,20,.24); overflow:hidden;
+  display:flex; gap:0; animation:cardIn .22s ease;
+}
+@keyframes cardIn{from{opacity:0; transform:translate(-50%, 10px)}to{opacity:1; transform:translate(-50%, 0)}}
+.map-card .mc-thumb{width:104px; flex:none; position:relative; overflow:hidden; background:var(--cream)}
+.map-card .mc-thumb img{width:100%; height:100%; object-fit:cover}
+.map-card .mc-body{flex:1; padding:10px 10px 10px 12px; min-width:0}
+.map-card .mc-meta{font-size:10.5px; font-weight:800; color:var(--green); margin-bottom:2px}
+.map-card .mc-title{font-size:14px; font-weight:800; letter-spacing:-.02em; margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.map-card .mc-desc{font-size:11px; color:var(--muted); margin:0 0 7px; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+.map-card .mc-actions{display:flex; gap:6px}
+.map-card .mc-actions button{border:none; border-radius:10px; padding:7px 10px; font-size:11px; font-weight:800}
+.map-card .mc-actions .detail{background:var(--green); color:#fff}
+.map-card .mc-actions .close{background:#F1EADC; color:var(--ink2); padding:7px 9px}
+.map-legend{position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:30; background:rgba(255,253,249,.92); border:1px solid var(--line2); border-radius:999px; padding:5px 11px; font-size:10px; font-weight:700; color:var(--ink2); white-space:nowrap; box-shadow:var(--shadow-sm)}
+.fbmap{position:absolute; inset:0; background:#CFE2E8; overflow:hidden}
+.fbmap svg.fb-bg{position:absolute; inset:0; width:100%; height:100%}
+.fbmap .fb-label{position:absolute; font-size:10px; font-weight:800; color:#55655C; letter-spacing:.02em; opacity:.85; white-space:nowrap; transform:translate(-50%,-50%); pointer-events:none}
+.fb-pin{position:absolute; transform:translate(-50%,-100%); border:none; background:none; padding:0; z-index:3}
+.fb-pin .pin{width:32px; height:32px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid #FFFDF9; box-shadow:0 4px 10px rgba(30,40,30,.3)}
+.fb-pin .pin span{transform:rotate(45deg); font-size:14px}
+.fb-pin.active .pin{box-shadow:0 0 0 5px rgba(233,116,74,.35), 0 6px 12px rgba(30,40,30,.4)}
+.fb-pin.active{z-index:6}
+.fbmap .map-legend{position:absolute; top:8px; left:10px; z-index:30; background:rgba(255,253,249,.92); border:1px solid var(--line2); border-radius:999px; padding:5px 10px; font-size:9.5px; font-weight:700; color:var(--ink2); white-space:nowrap; box-shadow:var(--shadow-sm)}
+
+/* ---------- market view ---------- */
+.market-head{padding:18px 16px 4px}
+.market-head h1{font-size:26px; font-weight:900; letter-spacing:-.03em; margin:6px 0 6px; line-height:1.2}
+.market-head p{margin:0; font-size:12.5px; color:var(--ink2)}
+.aff-block{margin:18px 16px 0; background:#fff; border:1px solid var(--line2); border-radius:22px; padding:16px 14px 14px; box-shadow:var(--shadow-sm)}
+.aff-head{margin-bottom:12px}
+.aff-head h2{font-size:16px; font-weight:900; letter-spacing:-.025em; margin:6px 0 0; line-height:1.3}
+.aff-head p{margin:3px 0 0; font-size:11px; color:var(--muted); font-weight:600}
+.aff-src{display:inline-flex; align-items:center; font-size:10px; font-weight:800; padding:5px 9px; border-radius:999px; white-space:nowrap}
+.aff-slot-note{display:inline-block; margin-left:5px; font-size:10px; font-weight:700; color:var(--muted)}
+.src-coupang{background:#FDE8E1; color:#C24A22}
+.src-naver{background:#E3F1E8; color:#1B6B45}
+.src-agoda{background:#E7EAF6; color:#3C4E9A}
+.src-both{background:#F3EAD9; color:#8A6420}
+.goods-list{display:grid; gap:9px}
+.good{display:flex; gap:11px; align-items:center; padding:10px; border-radius:16px; background:#FBF7EF; border:1px solid var(--line2)}
+.good .ico{width:46px; height:46px; flex:none; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; background:#fff; border:1px solid var(--line2)}
+.good .txt{flex:1; min-width:0}
+.good .txt b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.good .txt small{display:block; font-size:11px; color:var(--muted); line-height:1.4; margin-top:2px}
+.good .txt .tour-price{display:inline-block; margin:3px 0 1px; font-size:11.5px; font-weight:900; color:var(--coral-deep); background:var(--coral-soft); padding:1px 7px; border-radius:7px; letter-spacing:-.01em; line-height:1.5}
+.good .btns{display:flex; flex-direction:column; gap:5px; flex:none}
+.aff-btn{border:none; border-radius:10px; padding:7px 9px; font-size:10.5px; font-weight:800; white-space:nowrap; display:inline-block; text-decoration:none; text-align:center; cursor:pointer}
+.aff-btn.coupang{background:var(--coral); color:#fff}
+.aff-btn.naver{background:var(--green); color:#fff}
+.aff-btn.agoda{background:#3C4E9A; color:#fff}
+.aff-btn.slot{background:#EFE9DC; color:#7C877F}
+.aff-btn:active{transform:scale(.97)}
+.region-aff-list{display:grid; gap:8px}
+.region-aff{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px; background:#FBF7EF; border:1px solid var(--line2)}
+.region-aff .l{display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; letter-spacing:-.02em}
+.region-aff .l .e{font-size:19px}
+.region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
+.aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
+
+/* ---------- bottom nav ---------- */
+.tabbar{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:var(--app-w); z-index:70;
+  height:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px);
+  display:grid; grid-template-columns:repeat(5, 1fr); align-items:center;
+  background:rgba(255,253,249,.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(60,45,20,.06);
+}
+.tab{border:none; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A948C; font-size:10px; font-weight:700; letter-spacing:-.03em; padding:6px 0; white-space:nowrap}
+.tab svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.tab.active{color:var(--green)}
+.tab.active svg{stroke:var(--green)}
+.tab.active .tab-label{font-weight:900}
+.tab .tab-dot{width:4px; height:4px; border-radius:50%; background:var(--coral); opacity:0; margin-top:-1px}
+.tab.active .tab-dot{opacity:1}
+
+/* ---------- overlays / sheets ---------- */
+.overlay{
+  position:fixed; inset:0; z-index:90; background:rgba(20,28,22,.5); display:flex; align-items:flex-end; justify-content:center;
+  opacity:0; transition:opacity .2s ease;
+}
+.overlay.open{opacity:1}
+.sheet{
+  width:100%; max-width:var(--app-w); max-height:93dvh; overflow-y:auto; background:var(--paper);
+  border-radius:26px 26px 0 0; transform:translateY(26px); transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  position:relative; box-shadow:0 -12px 40px rgba(20,20,10,.25); overscroll-behavior:contain;
+}
+.overlay.open .sheet{transform:translateY(0)}
+.overlay.ask-overlay{z-index:120; background:rgba(20,28,22,.4)}
+.ask-sheet{border-radius:26px 26px 0 0; padding:18px 16px calc(20px + env(safe-area-inset-bottom, 0px))}
+
+.detail-hero{position:relative; height:204px; background:var(--cream); overflow:hidden}
+.detail-hero img{width:100%; height:100%; object-fit:cover}
+.detail-hero .cover-art{height:100%}
+.detail-hero .cover-emoji{font-size:82px}
+.detail-hero .hero-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,20,15,.28) 0%, rgba(15,20,15,0) 30%, rgba(15,20,15,0) 70%, rgba(15,20,15,.35) 100%); pointer-events:none}
+.icon-btn.close{
+  position:absolute; top:12px; left:12px; z-index:3; width:36px; height:36px; border-radius:50%; border:none;
+  background:rgba(255,253,249,.94); color:var(--ink); font-size:16px; font-weight:800; box-shadow:0 3px 10px rgba(0,0,0,.18);
+  display:flex; align-items:center; justify-content:center;
+}
+.detail-hero .hero-top{position:absolute; top:12px; right:12px; z-index:3; display:flex; gap:6px; align-items:center}
+.detail-hero .badge{box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.photo-credit{position:absolute; right:10px; bottom:10px; z-index:3; font-size:9.5px; font-weight:700; color:#fff; background:rgba(20,25,20,.5); padding:4px 8px; border-radius:999px; backdrop-filter:blur(4px)}
+.detail-body{padding:15px 16px 22px}
+.detail-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.dc{font-size:11px; font-weight:800; padding:5px 9px; border-radius:999px; background:#F1EADC; color:var(--ink2)}
+.dc.cat{background:var(--green); color:#fff}
+.dc.reg{background:var(--coral-soft); color:var(--coral-deep)}
+.detail-title{margin:0 0 2px; font-size:23px; font-weight:900; letter-spacing:-.03em; line-height:1.22}
+.detail-vn{font-size:12px; color:var(--muted); font-weight:600; margin:0 0 10px}
+.detail-desc{font-size:13px; color:var(--ink2); line-height:1.58; margin:0 0 11px}
+.info-grid{display:grid; gap:0; border:1px solid var(--line2); border-radius:18px; overflow:hidden; background:#fff; margin-bottom:13px}
+.info-row{display:flex; gap:10px; padding:9px 12px; border-bottom:1px solid var(--line2); align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-row .k{flex:none; width:98px; font-size:11.5px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:5px; padding-top:1px}
+.info-row .v{flex:1; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5}
+.info-row .v small{display:block; font-weight:500; color:var(--muted); font-size:11px; margin-top:2px}
+.pill{display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:800}
+.pill-ok{background:var(--green-soft); color:var(--green)}
+.pill-partial{background:#F1E9D8; color:#7A6425}
+.pill-no{background:#EFEAE2; color:#6C756D}
+.lang-chips{display:flex; flex-wrap:wrap; gap:5px}
+.lang-chips span{font-size:11px; font-weight:700; background:#F4EEE1; padding:3px 8px; border-radius:8px; color:var(--ink2)}
+
+.detail-actions{display:grid; gap:8px; margin-bottom:14px}
+.btn-primary{
+  width:100%; border:none; border-radius:16px; padding:15px 16px; background:var(--green); color:#fff;
+  font-size:14px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px rgba(31,77,58,.26);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-primary:active{transform:scale(.985)}
+.btn-outline{
+  width:100%; border:1px solid var(--line); border-radius:16px; padding:13px 16px; background:#fff; color:var(--ink);
+  font-size:13.5px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-agoda{
+  width:100%; border:none; border-radius:16px; padding:14px 16px; background:#3C4E9A; color:#fff; font-size:13.5px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 8px 18px rgba(60,78,154,.22); text-decoration:none; box-sizing:border-box;
+}
+.aff-slot{border-top:1px dashed var(--line); padding-top:14px; margin-top:4px}
+.aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
+.aff-slot .disclosure-line{margin-top:9px}
+.verified-note{font-size:10.5px; color:var(--muted); margin-top:10px; text-align:center}
+
+/* ask sheet */
+.ask-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:12px}
+.ask-flag{width:42px; height:42px; flex:none; border-radius:14px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:15px; font-weight:800; color:var(--coral-deep); letter-spacing:.02em}
+.ask-head b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.ask-head small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.ask-spot-name{font-size:11.5px; font-weight:800; color:var(--green); background:var(--green-soft); display:inline-block; padding:4px 9px; border-radius:999px; margin-bottom:10px}
+.ask-phrase{
+  display:flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--green); border-radius:18px;
+  padding:14px 14px; margin-bottom:10px; box-shadow:0 6px 16px rgba(31,77,58,.08);
+}
+.ask-phrase .vn-text{flex:1; font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.35}
+.ask-phrase .vn-text small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:4px; letter-spacing:0}
+.copy-btn{border:none; background:var(--coral); color:#fff; border-radius:12px; padding:10px 13px; font-size:12.5px; font-weight:800; white-space:nowrap; box-shadow:0 4px 10px rgba(233,116,74,.28)}
+.ask-sub{font-size:11px; color:var(--muted); margin:0 0 10px}
+.ask-links{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px}
+.ask-link{
+  display:flex; align-items:center; justify-content:center; gap:6px; border-radius:14px; padding:12px 10px; font-size:12.5px; font-weight:800;
+  text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+}
+.ask-link.zalo{background:#E8F2FD; border-color:#BBD8F6; color:#0B67C2}
+.ask-link.mess{background:#F1EDFD; border-color:#CDBFF5; color:#5B3DC2}
+.ask-link.kakao{background:#FDF6C8; border-color:#EFDD74; color:#5B4A00}
+.ask-link.tel{background:var(--green-soft); border-color:#BEDCCB; color:var(--green)}
+.ask-link.map{background:#fff; color:var(--ink)}
+.ask-link.slot{background:#F2ECE0; color:#8A948C; border-style:dashed}
+.ask-link:active{transform:scale(.98)}
+.kakao-id{display:flex; align-items:center; justify-content:space-between; gap:8px; background:#FDF6C8; border:1px solid #EFDD74; border-radius:14px; padding:10px 12px; font-size:12.5px; font-weight:800; color:#5B4A00; margin-bottom:8px}
+.kakao-id button{border:none; background:#5B4A00; color:#fff; border-radius:9px; padding:6px 9px; font-size:11px; font-weight:800}
+
+#toast{
+  position:fixed; left:50%; bottom:calc(var(--tabbar-h) + 24px); transform:translate(-50%, 12px); z-index:200;
+  background:rgba(27,38,31,.94); color:#fff; font-size:12.5px; font-weight:700; padding:11px 16px; border-radius:14px;
+  opacity:0; pointer-events:none; transition:all .22s ease; max-width:calc(var(--app-w) - 40px); text-align:center; line-height:1.45;
+}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 1분 일정표 ---------- */
+.plan-head{padding:18px 16px 4px}
+.plan-head h1{font-size:27px; font-weight:900; letter-spacing:-.03em; margin:6px 0 6px; line-height:1.2}
+.plan-head p{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.6}
+.plan-head p b{color:var(--green); font-weight:800}
+.plan-list{display:grid; gap:16px; padding:14px 16px 0}
+.plan-card{background:#fff; border:1px solid var(--line2); border-radius:22px; box-shadow:var(--shadow-sm); overflow:hidden}
+.plan-top{padding:15px 15px 12px; background:linear-gradient(135deg,#FFF7EE,#FBE7D6); border-bottom:1px solid var(--line2)}
+.plan-card.p-rainy .plan-top{background:linear-gradient(135deg,#EAF3F8,#D5E6F1)}
+.plan-card.p-anthuong .plan-top{background:linear-gradient(135deg,#F1F8F2,#DDEDE2)}
+.plan-title{margin:0; font-size:17.5px; font-weight:900; letter-spacing:-.03em; line-height:1.3; display:flex; align-items:center; gap:7px}
+.plan-emoji{font-size:21px; line-height:1}
+.plan-sub{margin:4px 0 9px; font-size:11.5px; color:var(--ink2); font-weight:600; line-height:1.5}
+.plan-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.plan-chip{font-size:10.5px; font-weight:800; color:var(--green); background:#fff; border:1px solid var(--line2); padding:4px 8px; border-radius:999px; white-space:nowrap}
+.plan-mapall{margin-left:auto; border:none; background:var(--green); color:#fff; font-size:10.5px; font-weight:800; padding:6px 10px; border-radius:999px; white-space:nowrap}
+.plan-steps{list-style:none; margin:0; padding:8px 12px 14px}
+.plan-day{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:900; color:var(--coral-deep); letter-spacing:.03em; padding:10px 4px 6px}
+.plan-day::after{content:""; flex:1; height:1px; background:var(--line2)}
+.plan-step{display:flex; gap:9px; align-items:stretch; padding:4px 0}
+.plan-time{flex:none; width:42px; text-align:right; font-size:12px; font-weight:800; color:var(--green); padding-top:16px; letter-spacing:0}
+.plan-rail{flex:none; width:14px; position:relative}
+.plan-rail::before{content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--line)}
+.plan-step.first .plan-rail::before{top:25px}
+.plan-step.last .plan-rail::before{bottom:calc(100% - 25px)}
+.plan-dot{position:absolute; left:1px; top:19px; width:12px; height:12px; border-radius:50%; background:var(--coral); border:2px solid #fff; box-shadow:0 0 0 2px var(--coral-soft); z-index:1}
+.plan-step-card{flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:7px 8px 7px 7px; border:1px solid var(--line2); background:#FBF7EF; border-radius:15px; cursor:pointer; text-align:left; transition:transform .12s ease}
+.plan-step-card:active{transform:scale(.985)}
+.plan-thumb{width:56px; height:56px; flex:none; border-radius:11px; overflow:hidden; background:var(--cream); display:block}
+.plan-thumb img{width:100%; height:100%; object-fit:cover}
+.plan-step-txt{flex:1; min-width:0; display:block}
+.plan-step-txt b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.32; word-break:keep-all}
+.plan-step-txt small{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11px; color:var(--muted); font-weight:600; line-height:1.4; margin-top:2px; word-break:keep-all}
+.plan-mapbtn{flex:none; width:34px; height:34px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:15px; display:flex; align-items:center; justify-content:center; padding:0}
+.plan-teaser{display:grid; gap:9px}
+.plan-tease{display:flex; align-items:center; gap:11px; padding:12px 13px; border-radius:16px; border:1px solid var(--line2); background:#fff; text-align:left; box-shadow:var(--shadow-sm); width:100%}
+.plan-tease .tl-emoji{width:40px; height:40px; flex:none; border-radius:13px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-size:19px}
+.plan-tease .tl-txt{flex:1; min-width:0}
+.plan-tease b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.plan-tease small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.plan-tease .arrow{color:var(--muted); font-size:16px}
+
+.local-pending{color:var(--muted); font-weight:600}
+
+@media (max-width: 359px){
+  .brand-sub{max-width:118px}
+  .top-pill{padding:6px 8px; font-size:11px}
+  .tab{font-size:9.5px}
+  .plan-time{width:38px; font-size:11.5px}
+  .plan-step-txt b{font-size:12.5px}
+}
+@media (min-width: 481px){
+  .overlay{align-items:center}
+  .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">HoChiMinhPick<span class="dot">.</span></div>
+        <div class="brand-sub">호치민에서, 한 번에 · 비 오는 날 체크</div>
+      </div>
+    </div>
+    <button class="top-pill" onclick="switchTab('map')" aria-label="지도 열기"><span class="flag">📍</span> 호치민 5개 동네</button>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home" aria-label="홈">
+    <div class="hero">
+      <div class="eyebrow">HOCHIMINH LOCAL SPOTS · 2026</div>
+      <h1>호치민에서,<br><em>한 번에</em>.</h1>
+      <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 영업시간·브레이크타임·가능 언어를 한눈에 보고, Zalo·메신저로 한 줄 문의까지.</p>
+      <div class="hero-actions">
+        <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
+        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="assets/photo_landmark_81.jpg" alt="랜드마크 81에서 바라본 호치민 야경 (호치민 여행 실사)" style="object-position:50% 60%">
+      <div class="veil"></div>
+      <span class="float-chip">📷 호치민 여행 실사</span>
+      <div class="cap">
+        <div><b>비 와도 문 여는 곳부터</b><small>랜드마크 81 야경 · 호치민</small></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="sec-head">
+        <div><h2>오늘의 픽</h2><p>편집장이 고른 호치민 5개 동네 로컬 스팟</p></div>
+        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
+      </div>
+      <div class="pick-scroll" id="pickScroll"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>동네로 찾기</h2><p>동커이부터 푸미흥까지, 동네별 로컬 스팟</p></div></div>
+      <div class="region-grid" id="regionGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>상황으로 찾기</h2><p>여행 중 바로 겪는 문제부터</p></div></div>
+      <div class="sit-grid">
+        <button class="sit-btn" onclick="goSpots({situation:'rainy'})">
+          <span class="lead"><span class="ico">🌧️</span><span>비 오는 날 OK<small>지붕·실내에서 먹고 쉬는 곳</small></span></span><span class="arrow">›</span>
+        </button>
+        <button class="sit-btn" onclick="goSpots({situation:'nobreak'})">
+          <span class="lead"><span class="ico">⏰</span><span>브레이크타임 없음<small>오후 2~5시에 문 닫는 가게 거르기</small></span></span><span class="arrow">›</span>
+        </button>
+        <button class="sit-btn" onclick="goSpots({situation:'chat'})">
+          <span class="lead"><span class="ico">💬</span><span>Zalo / 메신저 문의<small>오늘 여는지 한 줄로 물어볼 수 있는 곳</small></span></span><span class="arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="sec-plan">
+      <div class="sec-head">
+        <div><h2>🗓️ 1분 일정표</h2><p>고민 없이 따라가는 코스 3가지 · 시간표를 누르면 상세 카드가 열려요</p></div>
+        <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
+      </div>
+      <div class="plan-teaser" id="planTeaser"></div>
+    </section>
+
+    <section class="section">
+      <div class="agoda-banner">
+        <span class="tag">AGODA · 제휴</span>
+        <b>이 동네 숙소 최저가 보기</b>
+        <p>동커이·벤탄·타오디엔·3군·푸미흥 — 아고다 호치민에서 숙소 가격을 비교해 보세요.</p>
+        <div class="row">
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
+          <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><div><h2>호치민 로컬 풍경</h2><p>호치민 여행 중 직접 찍은 실사 사진</p></div></div>
+      <div class="mood-strip">
+        <figure><img src="assets/photo_local_table.jpg" alt="호치민에서 먹은 베트남 로컬 한 상 (호치민 여행 실사)" loading="lazy"><figcaption>로컬 한 상 · 베트남 가정식</figcaption></figure>
+        <figure class="tall"><img src="assets/photo_landmark_night.jpg" alt="밤에 올려다본 랜드마크 81 (호치민 여행 실사)" loading="lazy"><figcaption>랜드마크 81 야경</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="disclosure-box">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
+      스팟 영업시간·휴무는 2026-12-20 기준 공개 정보(Google Maps)로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
+    </div>
+    <footer class="site-foot">
+      <b>HoChiMinhPick · 호치민픽</b><br>호치민에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 HoChiMinhPick
+    </footer>
+  </section>
+
+  <!-- ================= SPOTS ================= -->
+  <section class="view" id="view-spots" aria-label="스팟">
+    <div class="filter-panel">
+      <div class="filter-label">지역</div>
+      <div class="chips" id="regionChips"></div>
+      <div class="filter-label">카테고리</div>
+      <div class="chips" id="catChips"></div>
+      <div class="filter-label">상황</div>
+      <div class="chips" id="sitChips"></div>
+      <div class="result-bar">
+        <span class="result-count" id="resultCount"></span>
+        <button class="reset-btn" onclick="resetFilters()">필터 초기화</button>
+      </div>
+    </div>
+    <div class="spot-list" id="spotList"></div>
+  </section>
+
+  <!-- ================= MAP ================= -->
+  <section class="view" id="view-map" aria-label="지도">
+    <div class="map-toolbar">
+      <div class="chips" id="mapRegionChips"></div>
+    </div>
+    <div id="map"></div>
+    <div class="map-card" id="mapCard" hidden></div>
+  </section>
+
+  <!-- ================= 1-MINUTE ITINERARY ================= -->
+  <section class="view" id="view-plan" aria-label="1분 일정표">
+    <div class="plan-head">
+      <div class="eyebrow">1-MINUTE ITINERARY</div>
+      <h1>🗓️ 1분 일정표</h1>
+      <p>시간표의 스팟을 누르면 <b>상세 카드</b>가 바로 열리고, <b>📍</b> 버튼을 누르면 <b>지도</b>에서 위치를 찾아줘요. 영업시간은 2026-12-20 기준이니 방문 전 한 번 더 확인하세요.</p>
+    </div>
+    <div class="plan-list" id="planList"></div>
+    <div class="disclosure-box">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
+      일정표 속 영업시간·휴무는 2026-12-20 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
+    </div>
+    <footer class="site-foot">
+      <b>HoChiMinhPick · 호치민픽</b><br>호치민에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 HoChiMinhPick
+    </footer>
+  </section>
+
+  <!-- ================= MARKET ================= -->
+  <section class="view" id="view-market" aria-label="준비물·숙소">
+    <div class="market-head">
+      <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
+      <h1>호치민 준비물 &amp; 숙소</h1>
+      <p>우기 대비 꿀템부터 동네별 숙소 최저가까지 한 번에.</p>
+    </div>
+
+    <section class="aff-block" id="sec-goods">
+      <div class="aff-head">
+        <span class="aff-src src-both">쿠팡 파트너스 · 네이버 쇼핑 커넥트</span>
+        <h2>🧳 호치민 우기·여행 필수템 모음</h2><p>우비 · 방수팩 · 샤워기 필터 · 베트남 eSIM · 멀티어댑터 · 모기기피제</p>
+      </div>
+      <div class="goods-list" id="goodsList"></div>
+      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line" style="margin-top:4px">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="aff-block" id="sec-stay">
+      <div class="aff-head">
+        <span class="aff-src src-agoda">아고다</span>
+        <h2>🏨 호치민 숙소 최저가 보기</h2><p>동네를 고르면 아고다 호치민 최저가로 이동</p>
+      </div>
+      <div class="region-aff-list" id="stayList"></div>
+      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+      <p class="disclosure-line" style="margin-top:4px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <div class="disclosure-box">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
+      상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
+    </div>
+    <footer class="site-foot">
+      <b>HoChiMinhPick · 호치민픽</b><br>호치민에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 HoChiMinhPick
+    </footer>
+  </section>
+
+  <!-- ================= BOTTOM TABS ================= -->
+  <nav class="tabbar" role="tablist" aria-label="하단 탭">
+    <button class="tab active" data-tab="home" onclick="switchTab('home')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.7 20v-5.4h4.6V20"/></svg>
+      <span class="tab-label">홈</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="spots" onclick="switchTab('spots')" role="tab">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg>
+      <span class="tab-label">스팟</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="plan" onclick="switchTab('plan')" role="tab">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8.2 13.5h2.2"/><path d="M13.6 13.5h2.2"/><path d="M8.2 17h2.2"/><path d="M13.6 17h2.2"/></svg>
+      <span class="tab-label">일정표</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="map" onclick="switchTab('map')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M12 21.5s7-5.6 7-11.2a7 7 0 1 0-14 0c0 5.6 7 11.2 7 11.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
+      <span class="tab-label">지도</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="market" onclick="switchTab('market')" role="tab">
+      <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1.1 11.5h-15.2z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>
+      <span class="tab-label">준비물/숙소</span><span class="tab-dot"></span>
+    </button>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ================= SPOT DETAIL SHEET ================= -->
+<div id="spotSheet" class="overlay" hidden onclick="if(event.target===this) closeSpot()">
+  <div class="sheet" id="spotSheetPanel" role="dialog" aria-modal="true" aria-label="스팟 상세"></div>
+</div>
+
+<!-- ================= ASK SHEET ================= -->
+<div id="askSheet" class="overlay ask-overlay" hidden onclick="if(event.target===this) closeAsk()">
+  <div class="sheet ask-sheet" id="askSheetPanel" role="dialog" aria-modal="true" aria-label="Zalo·메신저 문의"></div>
+</div>
+
+<!-- ================= LEAFLET ================= -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script>
+/* =====================================================================
+   [1] AFFILIATE_LINKS — 제휴 링크 설정 블록
+   ---------------------------------------------------------------------
+   ★ 여기 값만 바꾸면 사이트 전체(홈·상세·준비물/숙소 탭)에 바로 반영됩니다.
+   ★ 빈 문자열("")은 '링크 슬롯(준비 중)'으로 표시되고, 링크를 넣으면
+     버튼을 눌렀을 때 새 창으로 열립니다. (rel="sponsored noopener")
+   ★ 대가성 문구는 페이지 하단·각 제휴 영역에 이미 들어가 있습니다.
+   ===================================================================== */
+const AFFILIATE_LINKS = {
+  // ── 1) 아고다 파트너스 (도시 공식 city 코드 · 호치민 city=13170, 2026-12-20 agoda.com 응답으로 검증) ──
+  agoda: {
+    dongkhoi: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
+    benthan: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
+    thaodien: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
+    district3: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
+    phumyhung: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170"
+  },
+
+  // ── 2) 쿠팡 파트너스 (공용 여행 준비물 — 검증된 단축 링크 재사용 · 베트남 eSIM 포함) ──────────
+  coupang: {
+    raincoat: "https://link.coupang.com/a/jDyWPN6p64",
+    drybag: "https://link.coupang.com/a/jDyYPD8UCW",
+    showerFilter: "https://link.coupang.com/a/jDyZ4YrUmi",
+    esim: "https://link.coupang.com/a/jDy052ukjk",
+    adapter: "https://link.coupang.com/a/jDy12iTpUi",
+    medicine: "https://link.coupang.com/a/jDy3vAxt8K"
+  },
+
+  // ── 3) 네이버 쇼핑 커넥트 (같은 상품의 네이버 링크 · 베트남 eSIM 포함) ──────────────────────
+  naverShopping: {
+    raincoat: "https://naver.me/xiLlwAEs",
+    drybag: "https://naver.me/GwfvImmu",
+    showerFilter: "https://naver.me/FBMtJ6Up",
+    esim: "https://naver.me/FlBj2WXF",
+    adapter: "https://naver.me/GYDQci5z",
+    medicine: "https://naver.me/Gy3BNjLt"
+  },
+
+  // ── 4) 네이버 여행 커넥트 (호치민 전용 링크 없음 — 미표시) ──────────────────
+  naverTravel: {}
+};
+
+/* =====================================================================
+   [2] 데이터 — 지역 / 카테고리 / 스팟 20곳
+   좌표·주소·영업시간은 2026-12-20 Google Maps(maps) 기준으로 확인. 정밀 조정은 lat/lng만 바꾸면 됩니다.
+   localTip은 현지 확인 내용을 얹는 자리(비어 있으면 '현지 체크 대기'로 표시), checkedBy는 현지 확인 담당.
+   zalo 값은 'Zalo 문의 링크 슬롯'입니다(비어 있으면 슬롯 표시).
+   ===================================================================== */
+const REGIONS = [
+  {
+    "id": "all",
+    "name": "전체",
+    "short": "전체",
+    "en": "All",
+    "emoji": "✨",
+    "cls": ""
+  },
+  {
+    "id": "dongkhoi",
+    "name": "1군 동커이·오페라",
+    "short": "동커이",
+    "en": "Dong Khoi",
+    "emoji": "🏛️",
+    "cls": "t1"
+  },
+  {
+    "id": "benthan",
+    "name": "벤탄·부이비엔",
+    "short": "벤탄",
+    "en": "Ben Thanh",
+    "emoji": "🏮",
+    "cls": "t2"
+  },
+  {
+    "id": "thaodien",
+    "name": "타오디엔 (2군)",
+    "short": "타오디엔",
+    "en": "Thao Dien",
+    "emoji": "🌿",
+    "cls": "t3"
+  },
+  {
+    "id": "district3",
+    "name": "3군·빈탄 (랜드마크81)",
+    "short": "3군·빈탄",
+    "en": "District 3",
+    "emoji": "🌇",
+    "cls": "t4"
+  },
+  {
+    "id": "phumyhung",
+    "name": "푸미흥·메콩 거점",
+    "short": "푸미흥",
+    "en": "Phu My Hung",
+    "emoji": "🌉",
+    "cls": "t5"
+  }
+];
+const REGION_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+
+const CATS = {
+  Restaurant:{emoji:'🍜', cls:'cat-rest'},
+  Cafe:      {emoji:'☕', cls:'cat-cafe'},
+  Stay:      {emoji:'🏨', cls:'cat-stay'},
+  Wellness:  {emoji:'💆', cls:'cat-well'},
+  Shopping:  {emoji:'🛍️', cls:'cat-shop'},
+  Attraction:{emoji:'📸', cls:'cat-attr'}
+};
+const CAT_ORDER = ['Restaurant','Cafe','Stay','Wellness','Shopping','Attraction'];
+
+const SPOTS = [
+  {
+    "badge": "Verified",
+    "likes": 46,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "공연장 내부는 실내 · 외관은 야외",
+    "langs": [
+      "베트남어",
+      "영어",
+      "한국어 일부 공연 안내"
+    ],
+    "price": "외관 무료 · 공연 티켓 별도",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "opera-house",
+    "name": "Saigon Opera House",
+    "kr": "사이공 오페라하우스",
+    "region": "dongkhoi",
+    "category": "Attraction",
+    "lat": 10.7766128,
+    "lng": 106.7031715,
+    "address": "07 Công trường Lam Sơn, Sài Gòn, Hồ Chí Minh 700000",
+    "desc": "19세기 프랑스 식민지 시대에 지은 오페라 하우스. 낮에는 외관 포토존과 투어로, 밤에는 공연 일정에 따라 조명이 켜진 무대를 볼 수 있다. 동커이 거리와 응우옌 후에 도보 5분 거리다.",
+    "hours": "매일 09:00–17:00 (공연 일정 별도)",
+    "photo": "assets/photo_opera_house.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 41,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "no",
+    "rainyNote": "야외 보행자 거리",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "nguyen-hue",
+    "name": "Nguyen Hue Walking Street",
+    "kr": "응우옌 후에 워킹스트리트",
+    "region": "dongkhoi",
+    "category": "Attraction",
+    "lat": 10.7738229,
+    "lng": 106.7036792,
+    "address": "Nguyễn Huệ, Sài Gòn, Thành phố Hồ Chí Minh",
+    "desc": "시청 앞 광장에서 사이공 강 방향으로 뻗은 넓은 보행자 거리. 저녁에는 분수·조명과 거리 공연이 열리고, 주변 카페 아파트와 오페라 하우스로 걸어 이어진다.",
+    "hours": "24시간 (보행자 거리 · 저녁 조명)",
+    "photo": "assets/photo_nguyen_hue.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 36,
+    "noBreak": false,
+    "closed": "토·일 휴무 (청사 내부)",
+    "rainy": "no",
+    "rainyNote": "외관 야외 · 청사 내부는 관람 불가",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "외관 무료 · 내부 관람 불가",
+    "phone": "+84 28 3829 1055",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "people-committee",
+    "name": "Ho Chi Minh City People's Committee Hall",
+    "kr": "호치민 인민위원회 청사 (시청)",
+    "region": "dongkhoi",
+    "category": "Attraction",
+    "lat": 10.7765431,
+    "lng": 106.700916,
+    "address": "86 Lê Thánh Tôn, Sài Gòn, Hồ Chí Minh 700000",
+    "desc": "프랑스 식민지풍 노란색 청사로 호치민 시청으로 쓰이는 건물. 내부는 일반 관람이 안 되지만, 응우옌 후에 거리에서 바라보는 야간 조명 외관이 특히 아름답다.",
+    "hours": "월–금 07:00–11:30, 13:30–17:00 (외관은 상시 관람)",
+    "photo": "assets/photo_people_committee.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 52,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "우체국 홀 실내 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "central-post-office",
+    "name": "Saigon Central Post Office",
+    "kr": "사이공 중앙우체국",
+    "region": "dongkhoi",
+    "category": "Attraction",
+    "lat": 10.7799129,
+    "lng": 106.699902,
+    "address": "02 Công trường Công xã Paris, Bến Nghé, Quận 1, Hồ Chí Minh 70000",
+    "desc": "1886~1891년에 지은 노란색 프렌치 식민지 건축 우체국. 아치형 천장 홀 안에 기념품점과 우체국 창구가 있고, 노트르담 대성당 바로 옆이라 함께 둘러보기 좋다.",
+    "hours": "월–토 08:00–18:00 · 일 08:00–17:00",
+    "photo": "assets/photo_central_post_office.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 44,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 카페·상점 밀집 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "커피 40,000–70,000동대",
+    "phone": "+84 969 111 284",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "cafe-apartment",
+    "name": "The Cafe Apartment",
+    "kr": "카페 아파트먼트",
+    "region": "dongkhoi",
+    "category": "Cafe",
+    "lat": 10.7740888,
+    "lng": 106.7040596,
+    "address": "42 Nguyễn Huệ, Sài Gòn, Hồ Chí Minh 700000",
+    "desc": "1960년대 아파트를 개조해 카페·소품숍·바가 층층이 들어선 건물. 계단과 복도마다 가게가 숨어 있어 골목 탐험처럼 돌아다니기 좋고, 응우옌 후에 거리 바로 앞이다.",
+    "hours": "매일 08:00–23:00 (목요일 08:30 시작)",
+    "photo": "assets/photo_cafe_apartment.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 55,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "지붕 있는 시장 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어",
+      "한국어 일부 상인"
+    ],
+    "price": "입장 무료 · 기념품·식사 별도",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "ben-thanh",
+    "name": "Ben Thanh Market",
+    "kr": "벤탄시장",
+    "region": "benthan",
+    "category": "Shopping",
+    "lat": 10.7725168,
+    "lng": 106.6980208,
+    "address": "Ben Thanh, Ho Chi Minh",
+    "desc": "호치민에서 가장 오래되고 유명한 시장. 기념품·커피·과일·의류부터 야시장 먹거리까지 한 건물에 모여 있고, 남문 시계탑 앞이 대표 포토존이다.",
+    "hours": "매일 06:00–18:00 · 야시장 18:00–22:00 (지도 시간 미표기 · 현장 확인)",
+    "photo": "assets/photo_ben_thanh.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 39,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "no",
+    "rainyNote": "야외 거리",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "무료 산책 · 맥주 30,000–80,000동대",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "bui-vien",
+    "name": "Bui Vien Walking Street",
+    "kr": "부이비엔 워킹스트리트",
+    "region": "benthan",
+    "category": "Attraction",
+    "lat": 10.767351,
+    "lng": 106.6938836,
+    "address": "Bùi Viện, Phạm Ngũ Lão, Bến Thành, Hồ Chí Minh",
+    "desc": "밤마다 네온사인과 음악이 가득한 배낭여행자 거리. 호프·길거리 음식·마사지숍이 이어지고, 저녁 8시 이후에 가장 활기가 넘친다.",
+    "hours": "24시간 (저녁·심야 활기)",
+    "photo": "assets/photo_bui_vien.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 33,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "no",
+    "rainyNote": "야외 공원",
+    "langs": [
+      "베트남어"
+    ],
+    "price": "무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "tao-dan",
+    "name": "Tao Dan Park",
+    "kr": "따오단 공원",
+    "region": "benthan",
+    "category": "Attraction",
+    "lat": 10.7755796,
+    "lng": 106.6920797,
+    "address": "Ben Thanh, Ho Chi Minh 700000",
+    "desc": "도심 한복판의 큰 공원. 오래된 나무 그늘과 산책로, 운동하는 현지인들로 아침·저녁 모두 산뜻하고, 벤탄시장·통일궁과 가까워 쉬어 가기 좋다.",
+    "hours": "매일 05:00–22:00",
+    "photo": "assets/photo_tao_dan.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 42,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "포장 중심 · 매장 앞 대기 공간 위주",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "반미 1개 60,000–70,000동대",
+    "phone": "+84 338 044 646",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "banh-mi-huynh-hoa",
+    "name": "Bánh Mì Huỳnh Hoa",
+    "kr": "반미 후인호아",
+    "region": "benthan",
+    "category": "Restaurant",
+    "lat": 10.7715226,
+    "lng": 106.6923968,
+    "address": "26 Lê Thị Riêng, Bến Thành, Hồ Chí Minh",
+    "desc": "각종 고기와 파테를 가득 채운 반미로 유명한 호치민 대표 노포. 늘 줄이 있지만 회전이 빠르고, 벤탄시장에서 도보 10분 거리다.",
+    "hours": "매일 06:00–22:00",
+    "photo": "assets/photo_banh_mi_huynh_hoa.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 40,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "실내 다이닝 있음 · 강변 테라스는 야외",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "1인 500,000–1,000,000동대 (강뷰 다이닝)",
+    "phone": "+84 28 3744 6632",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "the-deck",
+    "name": "The Deck Saigon",
+    "kr": "더 데크 사이공",
+    "region": "thaodien",
+    "category": "Restaurant",
+    "lat": 10.8072065,
+    "lng": 106.7443897,
+    "address": "38 Nguyễn Ư Dĩ, An Khánh, Hồ Chí Minh 10000",
+    "desc": "사이공 강변에 자리한 강뷰 레스토랑. 정원과 수변 테라스에서 베트남·아시안 요리와 칵테일을 즐기고, 해 질 무렵 노을이 특히 좋다.",
+    "hours": "매일 08:00–24:00",
+    "photo": "assets/photo_the_deck.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 45,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 카페 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "브런치 1인 200,000–400,000동대",
+    "phone": "+84 909 722 627",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "wknd",
+    "name": "WKND",
+    "kr": "위크엔드 (WKND)",
+    "region": "thaodien",
+    "category": "Cafe",
+    "lat": 10.8063967,
+    "lng": 106.7338756,
+    "address": "27 Tống Hữu Định, An Khánh, Hồ Chí Minh 700000",
+    "desc": "타오디엔에서 특히 인기 있는 브런치 카페. 오픈 샌드위치·베이글·에그 베네딕트 같은 아침 메뉴와 밝은 실내가 강점이다.",
+    "hours": "매일 07:30–22:00",
+    "photo": "assets/photo_wknd.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 28,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 편집숍 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "소품 100,000동대~",
+    "phone": "+84 787 520 991",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "ohquao",
+    "name": "OHQUAO Living etc.",
+    "kr": "오콰오 리빙",
+    "region": "thaodien",
+    "category": "Shopping",
+    "lat": 10.8029151,
+    "lng": 106.7326438,
+    "address": "19 Đ. Số 38, An Khánh, Hồ Chí Minh 700000",
+    "desc": "베트남 작가·디자이너의 소품과 엽서, 인테리어 소품을 모은 편집숍. 구경만 해도 재미있는 장난감·그림·생활용품이 빽빽하게 진열돼 있다.",
+    "hours": "매일 10:00–20:00",
+    "photo": "assets/photo_ohquao.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 35,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "지붕 있는 루프톱 · 폭우 시 노출",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "칵테일 150,000–250,000동대",
+    "phone": "+84 374 035 975",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "chenh-venh",
+    "name": "Chênh Vênh Rooftop",
+    "kr": "첸 벤 루프톱",
+    "region": "thaodien",
+    "category": "Cafe",
+    "lat": 10.801494,
+    "lng": 106.7291903,
+    "address": "7 Đường số 54, An Khánh, Hồ Chí Minh 70000",
+    "desc": "타오디엔 골목 위로 올라가 도시 스카이라인을 내려다보는 루프톱 바. 해 질 무렵부터 밤까지 조명과 음악이 어우러져 노을·야경 사진 찍기 좋다.",
+    "hours": "매일 16:30–00:30",
+    "photo": "assets/photo_chenh_venh.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 50,
+    "noBreak": false,
+    "closed": "월요일 휴무",
+    "rainy": "partial",
+    "rainyNote": "성당 내부는 실내 · 관람 시간 확인",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "무료",
+    "phone": "+84 28 3829 0093",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "tan-dinh-church",
+    "name": "Tan Dinh Church",
+    "kr": "떤딘성당 (핑크성당)",
+    "region": "district3",
+    "category": "Attraction",
+    "lat": 10.7883359,
+    "lng": 106.6906789,
+    "address": "289 Hai Bà Trưng, Xuân Hòa, Hồ Chí Minh 700000",
+    "desc": "로마네스크 양식에 분홍색 외벽을 입힌 1876년 성당. '핑크 성당'이라는 별명으로 사진 찍으러 오는 사람이 많고, 내부 스테인드글라스도 인상적이다.",
+    "hours": "화–토 07:30–11:30, 14:30–18:30 · 일 06:30–10:30, 16:30–20:30 (월 휴무)",
+    "photo": "assets/photo_tan_dinh_church.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 47,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "실내 전시관 + 야외 항공기·탱크 전시",
+    "langs": [
+      "베트남어",
+      "영어",
+      "한국어 일부 안내"
+    ],
+    "price": "입장료 약 40,000동 (성인)",
+    "phone": "+84 28 3930 5587",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "war-museum",
+    "name": "War Remnants Museum",
+    "kr": "전쟁박물관",
+    "region": "district3",
+    "category": "Attraction",
+    "lat": 10.7795106,
+    "lng": 106.6920916,
+    "address": "Phường 6, Quận 3, Hồ Chí Minh 700000",
+    "desc": "베트남 전쟁의 기록을 다룬 박물관. 실내 전시관과 함께 야외에 전투기·헬리콥터·탱크가 전시돼 있어 2시간 이상 둘러보기 좋다.",
+    "hours": "매일 07:30–17:30",
+    "photo": "assets/photo_war_museum.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 58,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 전망대·쇼핑몰 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어",
+      "한국어 일부 안내"
+    ],
+    "price": "스카이뷰 성인 약 300,000동대 · 쇼핑몰 무료",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "실사 사진 · Miravue",
+    "editor": true,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "landmark-81",
+    "name": "Landmark 81",
+    "kr": "랜드마크 81",
+    "region": "district3",
+    "category": "Attraction",
+    "lat": 10.7951153,
+    "lng": 106.7221002,
+    "address": "720A Điện Biên Phủ, Thạnh Mỹ Tây, Hồ Chí Minh 72300",
+    "desc": "호치민에서 가장 높은 461m 마천루. 79층 스카이뷰 전망대와 대형 쇼핑몰이 있고, 밤이 되면 강변 빌딩 숲과 사이공 강 야경이 한눈에 들어온다.",
+    "hours": "매일 10:00–21:30 (토·일 09:30 시작)",
+    "photo": "assets/photo_landmark_81.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 31,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 쇼핑몰 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "입장 무료 · 쇼핑·식사 별도",
+    "phone": "+84 908 793 907",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "crescent-mall",
+    "name": "Crescent Mall",
+    "kr": "크레센트몰",
+    "region": "phumyhung",
+    "category": "Shopping",
+    "lat": 10.7285028,
+    "lng": 106.7187707,
+    "address": "101 Đ. Tôn Dật Tiên, Khu đô thị Phú Mỹ Hưng, Tân Mỹ, Hồ Chí Minh",
+    "desc": "푸미흥의 크레센트 호숫가에 선 대형 쇼핑몰. 영화관·식당·마트·브랜드숍이 한 건물에 있어 비 오는 날이나 저녁 시간을 보내기 좋다.",
+    "hours": "매일 10:00–22:00",
+    "photo": "assets/photo_crescent_mall.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 44,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 스파 · 비 오는 날 OK",
+    "langs": [
+      "베트남어",
+      "영어",
+      "한국어 일부 안내"
+    ],
+    "price": "마사지 60분 300,000–500,000동대",
+    "phone": "+84 906 799 137",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "golden-lotus",
+    "name": "Golden Lotus Healing Land",
+    "kr": "골든 로터스 힐링랜드",
+    "region": "phumyhung",
+    "category": "Wellness",
+    "lat": 10.7234559,
+    "lng": 106.7159648,
+    "address": "139 Đ. Tôn Dật Tiên, Khu đô thị Phú Mỹ Hưng, Tân Hưng, Hồ Chí Minh 700000",
+    "desc": "푸미흥에서 평점이 높은 대형 마사지·스파. 넓은 시설에서 베트남 전통 마사지·아로마·풋 마사지를 받을 수 있어 여행 피로를 풀기 좋다.",
+    "hours": "매일 07:00–24:00",
+    "photo": "assets/photo_golden_lotus.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 29,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "실내 레스토랑 · 선착장·정원은 야외",
+    "langs": [
+      "베트남어",
+      "영어 메뉴"
+    ],
+    "price": "레스토랑·마리나 이용 별도",
+    "phone": "+84 962 277 335",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "saigon-marina",
+    "name": "Saigon South Marina Club",
+    "kr": "사이공 사우스 마리나 클럽",
+    "region": "phumyhung",
+    "category": "Attraction",
+    "lat": 10.7202386,
+    "lng": 106.7168743,
+    "address": "9A Đ. Trần Văn Trà, Khu đô thị Phú Mỹ Hưng, Tân Hưng, Hồ Chí Minh 700000",
+    "desc": "푸미흥 남단 사이공 강변의 마리나·레스토랑 클럽. 강을 바라보는 잔디 정원과 보트 선착장이 있어 산책과 저녁 식사 코스로 좋다.",
+    "hours": "일–목 07:00–22:30 · 금–토 07:00–23:00",
+    "photo": "assets/photo_saigon_marina.jpg"
+  },
+  {
+    "badge": "Verified",
+    "likes": 37,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "실내 투어 데스크 · 우천 시 투어 일정 확인",
+    "langs": [
+      "베트남어",
+      "영어"
+    ],
+    "price": "투어 상품별 상이 (데스크 문의)",
+    "phone": "+84 985 370 437",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "대표 이미지 · Google Maps",
+    "editor": false,
+    "verifiedAt": "2026-12-20",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "kim-travel",
+    "name": "KIM TRAVEL (Mekong Delta Tour)",
+    "kr": "김 트래블 (메콩 델타 투어)",
+    "region": "phumyhung",
+    "category": "Attraction",
+    "lat": 10.7734318,
+    "lng": 106.697281,
+    "address": "17 Thủ Khoa Huân, Bến Thành, Hồ Chí Minh 700000",
+    "desc": "메콩 델타·꾸찌 터널 당일 투어를 운영하는 여행사 데스크. 벤탄시장 뒤편에 있어 호치민 시내 숙소에서 메콩 투어를 예약하기 좋은 거점이다.",
+    "hours": "매일 07:00–22:00",
+    "photo": "assets/photo_kim_travel.jpg"
+  }
+];
+
+const ITINERARIES = [
+  {
+    "id": "rainy",
+    "emoji": "☔",
+    "title": "비 오는 날 실내 코스",
+    "sub": "중앙우체국→카페 아파트→벤탄→랜드마크 81→푸미흥 — 젖지 않는 실내 동선",
+    "tag": "하루 · 6곳",
+    "region": "all",
+    "steps": [
+      {
+        "time": "09:00",
+        "spot": "central-post-office",
+        "note": "우체국 홀과 기념품점 실내 관람"
+      },
+      {
+        "time": "10:15",
+        "spot": "cafe-apartment",
+        "note": "응우옌 후에 카페 아파트에서 커피"
+      },
+      {
+        "time": "11:30",
+        "spot": "ben-thanh",
+        "note": "지붕 있는 시장에서 점심·기념품"
+      },
+      {
+        "time": "14:30",
+        "spot": "landmark-81",
+        "note": "실내 스카이뷰 전망대와 쇼핑몰"
+      },
+      {
+        "time": "17:30",
+        "spot": "crescent-mall",
+        "note": "크레센트몰 구경과 저녁"
+      },
+      {
+        "time": "19:30",
+        "spot": "golden-lotus",
+        "note": "푸미흥 스파에서 비 오는 밤 마무리"
+      }
+    ]
+  },
+  {
+    "id": "first",
+    "emoji": "🧭",
+    "title": "첫 호치민 3박4일 핵심 코스",
+    "sub": "도착일부터 귀국일까지 — 처음 호치민이라면 이 순서로",
+    "tag": "3박 4일 · 20곳",
+    "region": "all",
+    "steps": [
+      {
+        "day": "DAY 1 · 도착일",
+        "time": "16:30",
+        "spot": "people-committee",
+        "note": "인민위원회 청사 야경과 응우옌 후에 산책"
+      },
+      {
+        "time": "17:15",
+        "spot": "nguyen-hue",
+        "note": "보행자 거리 저녁 산책"
+      },
+      {
+        "time": "18:00",
+        "spot": "opera-house",
+        "note": "오페라 하우스 야간 외관"
+      },
+      {
+        "time": "19:00",
+        "spot": "cafe-apartment",
+        "note": "카페 아파트에서 첫 저녁"
+      },
+      {
+        "day": "DAY 2 · 1군·3군 클래식",
+        "time": "08:30",
+        "spot": "central-post-office",
+        "note": "사이공 중앙우체국 아침 관람"
+      },
+      {
+        "time": "10:00",
+        "spot": "tan-dinh-church",
+        "note": "핑크성당 떤딘성당 (월 휴무)"
+      },
+      {
+        "time": "11:30",
+        "spot": "war-museum",
+        "note": "전쟁박물관 실내·야외 전시"
+      },
+      {
+        "time": "13:30",
+        "spot": "banh-mi-huynh-hoa",
+        "note": "반미 후인호아 점심 (포장)"
+      },
+      {
+        "time": "15:00",
+        "spot": "tao-dan",
+        "note": "따오단 공원 산책"
+      },
+      {
+        "time": "16:30",
+        "spot": "ben-thanh",
+        "note": "벤탄시장 기념품 쇼핑"
+      },
+      {
+        "time": "19:00",
+        "spot": "bui-vien",
+        "note": "부이비엔 거리 저녁·맥주"
+      },
+      {
+        "day": "DAY 3 · 타오디엔·랜드마크 81",
+        "time": "09:00",
+        "spot": "wknd",
+        "note": "타오디엔 브런치 카페"
+      },
+      {
+        "time": "10:30",
+        "spot": "ohquao",
+        "note": "편집숍에서 소품 구경"
+      },
+      {
+        "time": "12:00",
+        "spot": "the-deck",
+        "note": "사이공 강뷰 점심"
+      },
+      {
+        "time": "16:30",
+        "spot": "chenh-venh",
+        "note": "루프톱에서 노을·야경"
+      },
+      {
+        "time": "18:00",
+        "spot": "landmark-81",
+        "note": "스카이뷰 야경과 쇼핑몰"
+      },
+      {
+        "time": "20:30",
+        "spot": "golden-lotus",
+        "note": "스파에서 하루 마무리"
+      },
+      {
+        "day": "DAY 4 · 푸미흥·메콩 → 공항",
+        "time": "07:00",
+        "spot": "kim-travel",
+        "note": "메콩 델타 당일 투어 집결"
+      },
+      {
+        "time": "17:00",
+        "spot": "crescent-mall",
+        "note": "투어 후 쇼핑몰에서 저녁·쇼핑"
+      },
+      {
+        "time": "18:30",
+        "spot": "saigon-marina",
+        "note": "사이공 강변 산책 후 공항으로"
+      }
+    ]
+  },
+  {
+    "id": "dongkhoi",
+    "emoji": "🌿",
+    "title": "1군·타오디엔 감성 반나절 코스",
+    "sub": "응우옌 후에 → 오페라 하우스 → 타오디엔 브런치·편집숍·루프톱",
+    "tag": "반나절 · 6곳",
+    "region": "all",
+    "steps": [
+      {
+        "time": "09:00",
+        "spot": "nguyen-hue",
+        "note": "보행자 거리 아침 산책"
+      },
+      {
+        "time": "09:45",
+        "spot": "cafe-apartment",
+        "note": "카페 아파트에서 아침 커피"
+      },
+      {
+        "time": "10:45",
+        "spot": "opera-house",
+        "note": "오페라 하우스 외관 포토"
+      },
+      {
+        "time": "12:30",
+        "spot": "wknd",
+        "note": "타오디엔 브런치"
+      },
+      {
+        "time": "14:00",
+        "spot": "ohquao",
+        "note": "편집숍 구경"
+      },
+      {
+        "time": "16:30",
+        "spot": "chenh-venh",
+        "note": "루프톱에서 해 질 녘 한 잔"
+      }
+    ]
+  }
+];
+
+/* 준비물·꿀템 (쿠팡 파트너스 / 네이버 쇼핑 커넥트) */
+const GOODS = [
+  {
+    "key": "raincoat",
+    "icon": "🧥",
+    "title": "우비·판초 (우기 필수)",
+    "desc": "5~11월 우기 소나기·스콜 대비, 가방 커버 포함"
+  },
+  {
+    "key": "drybag",
+    "icon": "🎒",
+    "title": "방수팩 (폰·여권)",
+    "desc": "메콩 보트·비 오는 날 필수"
+  },
+  {
+    "key": "showerFilter",
+    "icon": "🚿",
+    "title": "샤워기 필터",
+    "desc": "숙소 수돗물 걱정 덜기, 2~3일 교체"
+  },
+  {
+    "key": "esim",
+    "icon": "📱",
+    "title": "베트남 eSIM (데이터)",
+    "desc": "공항에서 바로 켜는 무제한 데이터 — 호치민·메콩 전역"
+  },
+  {
+    "key": "adapter",
+    "icon": "🔌",
+    "title": "220V 멀티어댑터",
+    "desc": "베트남 220V · 멀티탭 하나로 여러 기기 충전"
+  },
+  {
+    "key": "medicine",
+    "icon": "💊",
+    "title": "상비약·모기퇴치",
+    "desc": "장염·감기약, 모기 스프레이 — 모기 매개 질병 주의"
+  }
+];
+
+/* 네이버 여행 커넥트 패키지 (호치민은 연결 상품 없음 — 미표시) */
+const TOURS = [];
+
+/* =====================================================================
+   [3] 상태 & 유틸
+   ===================================================================== */
+const state = {
+  tab:'home',
+  region:'all',
+  category:'all',
+  situations:new Set(),
+  mapRegion:'all',
+  currentSpot:null,
+  map:null, markers:{}, activePin:null,
+  leafletReady:false, mapInited:false
+};
+const LIKES_KEY = 'hochiminhpick_likes_v1';
+let likedSet = loadLikes();
+
+function loadLikes(){
+  try{ return new Set(JSON.parse(localStorage.getItem(LIKES_KEY) || '[]')); }catch(e){ return new Set(); }
+}
+function saveLikes(){
+  try{ localStorage.setItem(LIKES_KEY, JSON.stringify([...likedSet])); }catch(e){}
+}
+function isLiked(id){ return likedSet.has(id); }
+function likeCount(s){ return s.likes + (isLiked(s.id) ? 1 : 0); }
+function spotById(id){ return SPOTS.find(s => s.id === id); }
+function esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg, ms){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), ms || 2400);
+}
+
+const HEART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+
+/* =====================================================================
+   [4] 카드 렌더링
+   ===================================================================== */
+function coverHTML(s){
+  if (s.photo) return `<img src="${s.photo}" alt="${esc(s.name)} 사진" loading="lazy">`;
+  const c = CATS[s.category];
+  return `<div class="cover-art ${c.cls}"><span class="cover-emoji">${c.emoji}</span></div>`;
+}
+function badgeHTML(b){
+  if (!b) return '';
+  return b === 'NEW'
+    ? '<span class="badge badge-new">NEW</span>'
+    : '<span class="badge badge-verified">✓ Verified</span>';
+}
+function rainThumbTag(s){
+  if (s.rainy === 'ok') return '<span class="thumb-rain">🌧️ 비 오는 날 OK</span>';
+  if (s.rainy === 'partial') return '<span class="thumb-partial">⛅ 일부만 가능</span>';
+  return '';
+}
+function likeBtnHTML(s){
+  const liked = isLiked(s.id);
+  return `<button class="like-btn ${liked ? 'liked' : ''}" data-like="${s.id}" onclick="toggleLike('${s.id}', event)" aria-pressed="${liked}" aria-label="좋아요">
+    ${HEART_SVG}<span class="like-count">${likeCount(s)}</span></button>`;
+}
+
+function spotCardHTML(s, matchReasons){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  return `<article class="spot-card" data-spot="${s.id}" onclick="openSpot('${s.id}')">
+    <div class="spot-thumb">
+      ${coverHTML(s)}
+      <div class="thumb-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+      ${rainThumbTag(s)}
+    </div>
+    <div class="spot-body">
+      <div class="spot-meta"><span class="cat-tag">${c.emoji} ${s.category}</span><span class="dot">·</span><span>${r.emoji} ${r.name}</span></div>
+      <h3 class="spot-title">${esc(s.name)} <span class="kr">${esc(s.kr)}</span></h3>
+      <p class="spot-desc">${esc(s.desc)}</p>
+      <div class="tag-row">
+        ${(matchReasons || []).map(t => `<span class="mini-tag match">✓ ${esc(t)}</span>`).join('')}
+        ${s.noBreak ? '<span class="mini-tag">⏰ 브레이크타임 없음</span>' : ''}
+        ${s.chat ? `<span class="mini-tag coral">💬 ${s.chat} 문의</span>` : (s.phone ? '<span class="mini-tag coral">📞 전화 문의</span>' : '')}
+        ${s.rainy === 'no' ? '<span class="mini-tag muted">☔ 야외 스팟</span>' : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function pickCardHTML(s){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  return `<article class="pick-card" onclick="openSpot('${s.id}')">
+    <div class="pick-thumb">${coverHTML(s)}
+      <div class="thumb-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+    </div>
+    <div class="pick-body">
+      <div class="pick-meta">${c.emoji} ${s.category} · ${r.name}</div>
+      <h3 class="pick-title">${esc(s.name)}</h3>
+      <p class="pick-desc">${esc(s.desc)}</p>
+    </div>
+  </article>`;
+}
+
+/* =====================================================================
+   [5] 탭 전환 & 홈
+   ===================================================================== */
+function switchTab(tab){
+  state.tab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const v = document.getElementById('view-' + tab);
+  if (v) v.classList.add('active');
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+}
+function fitMapHeight(){
+  const tb = document.querySelector('.map-toolbar');
+  const mapEl = document.getElementById('map');
+  if (!tb || !mapEl) return;
+  const tabbarEl = document.querySelector('.tabbar');
+  const tabH = tabbarEl ? tabbarEl.getBoundingClientRect().height : 66;
+  const h = Math.max(320, Math.round(window.innerHeight - tb.getBoundingClientRect().bottom - tabH - 8));
+  mapEl.style.height = h + 'px';
+  if (state.map) state.map.invalidateSize();
+}
+function scrollToId(id){
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 60);
+}
+
+function renderHome(){
+  // 오늘의 픽 (editor)
+  const picks = SPOTS.filter(s => s.editor);
+  document.getElementById('pickScroll').innerHTML = picks.map(pickCardHTML).join('');
+
+  // 동네 타일
+  const regions = REGIONS.filter(r => r.id !== 'all');
+  document.getElementById('regionGrid').innerHTML = regions.map((r, i) => {
+    const n = SPOTS.filter(s => s.region === r.id).length;
+    const wide = (i === regions.length - 1) ? ' wide' : '';
+    return `<button class="region-tile ${r.cls}${wide}" onclick="goSpots({region:'${r.id}'})">
+      <span class="emoji">${r.emoji}</span>
+      <span class="rt-txt"><b>${r.name}</b><small>${r.en}</small></span>
+      <span class="count">${n} spots</span>
+    </button>`;
+  }).join('');
+}
+
+/* =====================================================================
+   [6] 스팟 목록 · 필터
+   ===================================================================== */
+function renderFilterChips(){
+  // 지역 칩
+  document.getElementById('regionChips').innerHTML = REGIONS.map(r =>
+    `<button class="chip ${state.region === r.id ? 'active' : ''}" onclick="setRegion('${r.id}')">${r.emoji} ${r.name}</button>`
+  ).join('');
+  // 카테고리 칩
+  const catChips = [`<button class="chip cat-chip ${state.category === 'all' ? 'active' : ''}" onclick="setCategory('all')">전체</button>`]
+    .concat(CAT_ORDER.map(c =>
+      `<button class="chip cat-chip ${state.category === c ? 'active' : ''}" onclick="setCategory('${c}')">${CATS[c].emoji} ${c}</button>`
+    )).join('');
+  document.getElementById('catChips').innerHTML = catChips;
+  // 상황 칩
+  const sits = [
+    {id:'rainy', label:'🌧️ 비 오는 날 OK'},
+    {id:'nobreak', label:'⏰ 브레이크타임 없음'},
+    {id:'chat', label:'💬 Zalo·메신저 문의'}
+  ];
+  document.getElementById('sitChips').innerHTML = sits.map(s =>
+    `<button class="chip sit-chip ${state.situations.has(s.id) ? 'active' : ''}" onclick="toggleSituation('${s.id}')">${s.label}</button>`
+  ).join('');
+  // 지도 지역 칩
+  document.getElementById('mapRegionChips').innerHTML = REGIONS.map(r =>
+    `<button class="chip ${state.mapRegion === r.id ? 'active' : ''}" onclick="setMapRegion('${r.id}')">${r.emoji} ${r.name}</button>`
+  ).join('');
+}
+
+function filteredSpots(){
+  return SPOTS.filter(s => {
+    if (state.region !== 'all' && s.region !== state.region) return false;
+    if (state.category !== 'all' && s.category !== state.category) return false;
+    if (state.situations.has('rainy') && s.rainy !== 'ok') return false;
+    if (state.situations.has('nobreak') && !s.noBreak) return false;
+    if (state.situations.has('chat') && !s.chat && !s.phone) return false;
+    return true;
+  });
+}
+
+function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); }
+function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); }
+function toggleSituation(key){
+  if (state.situations.has(key)) state.situations.delete(key); else state.situations.add(key);
+  renderFilterChips(); renderSpotList();
+}
+function resetFilters(){
+  state.region = 'all'; state.category = 'all'; state.situations.clear();
+  renderFilterChips(); renderSpotList();
+}
+function activeFilterCount(){
+  let n = 0;
+  if (state.region !== 'all') n++;
+  if (state.category !== 'all') n++;
+  n += state.situations.size;
+  return n;
+}
+function spotMatchInfo(s){
+  const reasons = [];
+  let score = 0;
+  if (state.region !== 'all' && s.region === state.region){
+    score += 3; reasons.push('같은 동네 ' + REGION_MAP[s.region].name);
+  }
+  if (state.category !== 'all' && s.category === state.category){
+    score += 3; reasons.push('같은 카테고리 ' + s.category);
+  }
+  if (state.situations.has('rainy') && s.rainy === 'ok'){ score += 1; reasons.push('비 오는 날 OK'); }
+  if (state.situations.has('nobreak') && s.noBreak){ score += 1; reasons.push('브레이크타임 없음'); }
+  if (state.situations.has('chat') && (s.chat || s.phone)){ score += 1; reasons.push(s.chat ? s.chat + ' 문의 가능' : '전화 문의 가능'); }
+  return {score, reasons};
+}
+function nearMatchSpots(limit){
+  const total = activeFilterCount();
+  if (!total) return [];
+  return SPOTS.map(s => ({s, ...spotMatchInfo(s)}))
+    .filter(x => x.score > 0 && x.reasons.length < total)
+    .sort((a, b) => b.score - a.score || (b.s.likes || 0) - (a.s.likes || 0))
+    .slice(0, limit || 6);
+}
+function renderSpotList(){
+  const list = filteredSpots();
+  const rc = document.getElementById('resultCount');
+  const regionName = REGION_MAP[state.region].name;
+  const el = document.getElementById('spotList');
+  if (!list.length){
+    const near = nearMatchSpots(6);
+    const total = activeFilterCount();
+    rc.innerHTML = `${regionName} · <b>0곳</b>` + (total > 1 ? ' · 조건이 너무 많아요' : '');
+    el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
+      + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
+    return;
+  }
+  rc.innerHTML = `${regionName} · <b>${list.length}곳</b>`;
+  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
+}
+
+function goSpots(opts){
+  opts = opts || {};
+  state.region = opts.region || 'all';
+  state.category = opts.category || 'all';
+  state.situations.clear();
+  if (opts.situation) state.situations.add(opts.situation);
+  switchTab('spots');
+  renderFilterChips();
+  renderSpotList();
+}
+
+/* =====================================================================
+   [6-B] 1분 일정표 (타임라인 → 스팟 상세·지도 연결)
+   ===================================================================== */
+function planThumbHTML(id){
+  const s = spotById(id); if (!s) return '';
+  return s.photo
+    ? `<img src="${s.photo}" alt="" loading="lazy">`
+    : `<div class="cover-art ${CATS[s.category].cls}"><span class="cover-emoji" style="font-size:26px">${CATS[s.category].emoji}</span></div>`;
+}
+function planStepHTML(st, idx, total){
+  const s = spotById(st.spot); if (!s) return '';
+  const cls = 'plan-step' + (idx === 0 ? ' first' : '') + (idx === total - 1 ? ' last' : '');
+  const dayRow = st.day ? `<li class="plan-day">${esc(st.day)}</li>` : '';
+  return `${dayRow}<li class="${cls}">
+      <span class="plan-time en">${esc(st.time)}</span>
+      <span class="plan-rail"><span class="plan-dot"></span></span>
+      <div class="plan-step-card" role="button" tabindex="0" onclick="openSpot('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpot('${s.id}')}" aria-label="${esc(s.name)} 상세 카드 열기">
+        <span class="plan-thumb">${planThumbHTML(s.id)}</span>
+        <span class="plan-step-txt"><b>${esc(s.kr || s.name)}</b><small>${esc(st.note)} · ${REGION_MAP[s.region].name}</small></span>
+        <button class="plan-mapbtn" onclick="event.stopPropagation(); goMapSpot('${s.id}')" aria-label="${esc(s.name)} 지도에서 보기" title="지도에서 보기">📍</button>
+      </div>
+    </li>`;
+}
+function planHTML(p){
+  const steps = p.steps.map((st, i) => planStepHTML(st, i, p.steps.length)).join('');
+  const regionName = p.region === 'all' ? '호치민 전체' : REGION_MAP[p.region].name;
+  return `<article class="plan-card p-${p.id}" id="plan-${p.id}">
+    <header class="plan-top">
+      <h2 class="plan-title"><span class="plan-emoji" aria-hidden="true">${p.emoji}</span>${esc(p.title)}</h2>
+      <p class="plan-sub">${esc(p.sub)}</p>
+      <div class="plan-meta">
+        <span class="plan-chip">${esc(p.tag)}</span>
+        <span class="plan-chip">🗺️ ${esc(regionName)}</span>
+        <button class="plan-mapall" onclick="goPlanMap('${p.id}')">코스 지도로 보기</button>
+      </div>
+    </header>
+    <ol class="plan-steps">${steps}</ol>
+  </article>`;
+}
+function renderPlan(){
+  const list = document.getElementById('planList');
+  if (list) list.innerHTML = ITINERARIES.map(planHTML).join('');
+  const teaser = document.getElementById('planTeaser');
+  if (teaser) teaser.innerHTML = ITINERARIES.map(p => `<button class="plan-tease" onclick="switchTab('plan'); scrollToId('plan-${p.id}')">
+      <span class="tl-emoji" aria-hidden="true">${p.emoji}</span>
+      <span class="tl-txt"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span>
+      <span class="arrow">›</span>
+    </button>`).join('');
+}
+function goMapSpot(id){
+  const s = spotById(id); if (!s) return;
+  closeSpot();
+  state.mapRegion = 'all';
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+    selectMapSpot(id);
+  }, 140);
+}
+function goPlanMap(planId){
+  const p = ITINERARIES.find(x => x.id === planId); if (!p) return;
+  state.mapRegion = p.region;
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+  }, 140);
+}
+
+/* =====================================================================
+   [7] 좋아요(Like) 토글
+   ===================================================================== */
+function toggleLike(id, ev){
+  if (ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if (likedSet.has(id)) likedSet.delete(id); else likedSet.add(id);
+  saveLikes();
+  const s = spotById(id); if (!s) return;
+  document.querySelectorAll(`[data-like="${id}"]`).forEach(btn => {
+    const liked = isLiked(id);
+    btn.classList.toggle('liked', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const cnt = btn.querySelector('.like-count');
+    if (cnt) cnt.textContent = likeCount(s);
+  });
+  toast(isLiked(id) ? '좋아요 ♥ — 이 스팟을 저장했어요' : '좋아요를 취소했어요', 1400);
+}
+
+/* =====================================================================
+   [8] 스팟 상세 시트
+   ===================================================================== */
+function rainPill(s){
+  if (s.rainy === 'ok') return `<span class="pill pill-ok">🌧️ 비 오는 날 OK</span><small>${esc(s.rainyNote)}</small>`;
+  if (s.rainy === 'partial') return `<span class="pill pill-partial">⛅ 일부만 가능</span><small>${esc(s.rainyNote)}</small>`;
+  return `<span class="pill pill-no">☔ 야외 스팟</span><small>${esc(s.rainyNote)}</small>`;
+}
+function mapUrl(s){
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
+}
+
+function openSpot(id){
+  const s = spotById(id); if (!s) return;
+  state.currentSpot = id;
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  const isAgg = !!AFFILIATE_LINKS.agoda[s.region];
+  const panel = document.getElementById('spotSheetPanel');
+  panel.innerHTML = `
+    <div class="detail-hero">
+      ${coverHTML(s)}
+      <div class="hero-shade"></div>
+      <button class="icon-btn close" onclick="closeSpot()" aria-label="닫기">✕</button>
+      <div class="hero-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+      ${s.photo ? `<span class="photo-credit">📷 ${esc(s.photoNote)}</span>` : ''}
+    </div>
+    <div class="detail-body">
+      <div class="detail-chips">
+        <span class="dc cat">${c.emoji} ${s.category}</span>
+        <span class="dc reg">${r.emoji} ${r.name}</span>
+        ${s.chat ? `<span class="dc">💬 ${s.chat} 문의</span>` : ''}
+      </div>
+      <h2 class="detail-title">${esc(s.name)}</h2>
+      <p class="detail-vn">${esc(s.kr)}</p>
+      <p class="detail-desc">${esc(s.desc)}</p>
+
+      <div class="info-grid">
+        <div class="info-row"><span class="k">🌧️ 비 오는 날</span><span class="v">${rainPill(s)}</span></div>
+        <div class="info-row"><span class="k">🗣️ 가능 언어</span><span class="v"><span class="lang-chips">${s.langs.map(l => `<span>${esc(l)}</span>`).join('')}</span></span></div>
+        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>브레이크타임 ${s.noBreak ? '없음' : '있음/확인 필요'} · 휴무 ${esc(s.closed)}</small></span></div>
+        <div class="info-row"><span class="k">📍 주소</span><span class="v">${esc(s.address)}</span></div>
+        <div class="info-row"><span class="k">💵 가격대</span><span class="v">${esc(s.price)}</span></div>
+        <div class="info-row"><span class="k">📝 현지 팁</span><span class="v">${s.localTip ? esc(s.localTip) : '<span class="local-pending">현지 체크 대기 중 — 확인되는 대로 업데이트</span>'}</span></div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn-primary" onclick="openAsk('${s.id}')">💬 Zalo / 메신저로 바로 물어보기</button>
+        <button class="btn-outline" onclick="openMapLink('${s.id}')">📍 구글맵 열기</button>
+        <button class="btn-outline" onclick="goMapSpot('${s.id}')">🗺️ 호치민픽 지도에서 보기</button>
+      </div>
+
+      <div class="aff-slot">
+        <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 호치민픽 숙소 최저가</p>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 호치민픽 숙소 최저가 보기 (아고다)</a>
+        <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <p class="disclosure-line" style="margin-top:4px">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+      </div>
+      <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
+    </div>`;
+  const overlay = document.getElementById('spotSheet');
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeSpot(){
+  const overlay = document.getElementById('spotSheet');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { overlay.hidden = true; }, 220);
+}
+function openMapLink(id){
+  const s = spotById(id); if (!s) return;
+  window.open(mapUrl(s), '_blank', 'noopener');
+}
+
+/* =====================================================================
+   [9] Zalo / 메신저 문의 시트
+   ===================================================================== */
+const VI_PHRASE = 'Hôm nay quán có mở cửa không ạ?';
+
+function openAsk(id){
+  const s = spotById(id); if (!s) return;
+  state.currentSpot = id;
+  const panel = document.getElementById('askSheetPanel');
+  const links = [];
+  if (s.zalo) links.push(`<a class="ask-link zalo" href="${s.zalo}" target="_blank" rel="noopener">Zalo 열기</a>`);
+  else links.push(`<button class="ask-link slot" onclick="toast('Zalo 링크는 아직 준비 중이에요. 전화나 구글맵으로 확인해 보세요.', 2800)">Zalo 준비 중</button>`);
+  if (s.messenger) links.push(`<a class="ask-link mess" href="${s.messenger}" target="_blank" rel="noopener">Messenger 열기</a>`);
+  else links.push(`<button class="ask-link slot" onclick="toast('메신저 링크는 아직 준비 중이에요. 전화나 구글맵으로 확인해 보세요.', 2800)">메신저 준비 중</button>`);
+  if (s.phone) links.push(`<a class="ask-link tel" href="tel:${s.phone.replace(/\s/g,'')}">📞 ${esc(s.phone)}</a>`);
+  links.push(`<a class="ask-link map" href="${mapUrl(s)}" target="_blank" rel="noopener">📍 구글맵 열기</a>`);
+
+  panel.innerHTML = `
+    <div class="ask-head">
+      <div class="ask-flag" aria-hidden="true">VI</div>
+      <div><b>오늘 열었나요? 한 줄로 물어보세요</b><small>베트남어 문장을 복사해 Zalo·메신저에 붙여넣으면 끝</small></div>
+    </div>
+    <span class="ask-spot-name">${esc(s.name)} · ${REGION_MAP[s.region].name}</span>
+    <div class="ask-phrase">
+      <div class="vn-text">${VI_PHRASE}<small>“홈 나이 꽌 꼬 머 꺼어 콩 아?” — 오늘 문 여나요?</small></div>
+      <button class="copy-btn" onclick="copyPhrase()">복사</button>
+    </div>
+    <p class="ask-sub">가게 Zalo/메신저 채팅창에 붙여넣고 보내면 돼요. 미리 채팅방을 열어 두려면 아래 버튼을 누르세요.</p>
+    ${s.kakao ? `<div class="kakao-id"><span>💛 카카오톡 ID: <b>${esc(s.kakao)}</b></span><button onclick="copyKakao('${esc(s.kakao)}')">복사</button></div>` : ''}
+    <div class="ask-links">${links.join('')}</div>
+    <p class="disclosure-line" style="margin-top:10px">운영시간·휴무는 예고 없이 바뀔 수 있어요. 답장이 없으면 구글맵의 "영업 중" 표시와 최근 리뷰 날짜를 함께 확인하세요.</p>
+  `;
+  const overlay = document.getElementById('askSheet');
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('open'));
+}
+function closeAsk(){
+  const overlay = document.getElementById('askSheet');
+  overlay.classList.remove('open');
+  setTimeout(() => { overlay.hidden = true; }, 200);
+}
+async function copyText(text){
+  try{
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  }catch(e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+async function copyPhrase(){
+  const ok = await copyText(VI_PHRASE);
+  toast(ok ? '복사했어요 ✓  Zalo·메신저에 붙여넣고 보내세요' : '복사가 안 됐어요 — 문장을 길게 눌러 직접 복사해 주세요', 2400);
+}
+async function copyKakao(id){
+  const ok = await copyText(id);
+  toast(ok ? '카카오톡 ID를 복사했어요: ' + id : '복사가 안 됐어요 — ID를 직접 입력해 주세요', 2200);
+}
+
+/* =====================================================================
+   [10] 지도 (Leaflet + 오프라인 폴백)
+   ===================================================================== */
+function mapFiltered(){
+  return SPOTS.filter(s => state.mapRegion === 'all' || s.region === state.mapRegion);
+}
+function setMapRegion(id){
+  state.mapRegion = id;
+  renderFilterChips();
+  if (state.leafletReady) refreshMapMarkers();
+  else renderFallbackMap();
+}
+function ensureMap(){
+  if (state.mapInited) {
+    fitMapHeight();
+    if (state.leafletReady && state.map) setTimeout(() => state.map.invalidateSize(), 60);
+    return;
+  }
+  state.mapInited = true;
+  fitMapHeight();
+  if (window.L && typeof L.map === 'function'){
+    try{ initLeafletMap(); return; }catch(e){ console.warn('Leaflet init failed', e); }
+  }
+  renderFallbackMap();
+}
+function pinIcon(s, active){
+  const c = CATS[s.category];
+  return L.divIcon({
+    className: 'dp-pin' + (active ? ' active' : ''),
+    html: `<div class="pin pin-${s.region}"><span>${c.emoji}</span></div>`,
+    iconSize: [34, 34], iconAnchor: [17, 34]
+  });
+}
+function initLeafletMap(){
+  const map = L.map('map', {zoomControl:true, attributionControl:true, scrollWheelZoom:true});
+  state.map = map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, minZoom: 9,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  state.leafletReady = true;
+  refreshMapMarkers(true);
+  setTimeout(() => map.invalidateSize(), 80);
+}
+function refreshMapMarkers(fit){
+  const map = state.map;
+  Object.values(state.markers).forEach(m => map.removeLayer(m));
+  state.markers = {};
+  const list = mapFiltered();
+  list.forEach(s => {
+    const m = L.marker([s.lat, s.lng], {icon: pinIcon(s), title: s.name, keyboard:false});
+    m.on('click', () => selectMapSpot(s.id));
+    m.addTo(map);
+    state.markers[s.id] = m;
+  });
+  if (list.length){
+    const bounds = L.latLngBounds(list.map(s => [s.lat, s.lng]));
+    map.fitBounds(bounds.pad(0.22), {animate:false});
+  }
+  hideMapCard();
+}
+function selectMapSpot(id){
+  const s = spotById(id); if (!s) return;
+  if (state.leafletReady && state.map){
+    Object.entries(state.markers).forEach(([sid, m]) => {
+      m.setIcon(pinIcon(spotById(sid), sid === id));
+    });
+    // 선택한 핀이 카드에 가리지 않도록 부드럽게 이동
+    if (state.map.getZoom() < 13) state.map.setView([s.lat, s.lng], 13.5, {animate:true});
+    else state.map.panTo([s.lat, s.lng], {animate:true, duration:0.35});
+  }
+  if (!state.leafletReady){
+    document.querySelectorAll('.fb-pin').forEach(p => p.classList.toggle('active', p.dataset.spot === id));
+  }
+  showMapCard(s);
+}
+function showMapCard(s){
+  const r = REGION_MAP[s.region], c = CATS[s.category];
+  const card = document.getElementById('mapCard');
+  card.innerHTML = `
+    <div class="mc-thumb">${coverHTML(s)}</div>
+    <div class="mc-body">
+      <div class="mc-meta">${c.emoji} ${s.category} · ${r.name}</div>
+      <h3 class="mc-title">${esc(s.name)}</h3>
+      <p class="mc-desc">${esc(s.desc)}</p>
+      <div class="mc-actions">
+        <button class="detail" onclick="openSpot('${s.id}')">상세 보기</button>
+        <button class="close" onclick="hideMapCard()" aria-label="닫기">✕</button>
+      </div>
+    </div>`;
+  card.hidden = false;
+}
+function hideMapCard(){
+  const card = document.getElementById('mapCard');
+  if (card){ card.hidden = true; }
+  if (state.leafletReady && state.map){
+    Object.entries(state.markers).forEach(([sid, m]) => { m.setIcon(pinIcon(spotById(sid), false)); });
+  }
+  document.querySelectorAll('.fb-pin').forEach(p => p.classList.remove('active'));
+}
+
+function renderFallbackMap(){
+  const el = document.getElementById('map');
+  const list = mapFiltered();
+  // 오프라인 폴백: 실제 좌표 대신 동네별 "약도" 배치 (좌표 기반 타일 지도는 Leaflet이 담당)
+  const anchors = {
+    dongkhoi: {x:58, y:36, label:'🏛️ 동커이·오페라', lx:63, ly:29},
+    benthan:  {x:44, y:50, label:'🏮 벤탄·부이비엔', lx:7,  ly:55},
+    thaodien: {x:74, y:24, label:'🌿 타오디엔',      lx:66, ly:14},
+    district3:{x:47, y:23, label:'🌇 3군·빈탄',      lx:8,  ly:14},
+    phumyhung:{x:48, y:80, label:'🌉 푸미흥·메콩',   lx:64, ly:84}
+  };
+  const offsets = [[-9,-5],[0,-6.5],[9,-5],[-10,1],[0,0],[10,1],[-9,7],[0,8],[9,7]];
+  const idxInRegion = {};
+  const pins = list.map(s => {
+    const a = anchors[s.region] || {x:50,y:50};
+    const i = idxInRegion[s.region] = (idxInRegion[s.region] === undefined ? 0 : idxInRegion[s.region] + 1);
+    const o = offsets[i % offsets.length];
+    const x = a.x + o[0], y = a.y + o[1];
+    const c = CATS[s.category];
+    return `<button class="fb-pin" data-spot="${s.id}" style="left:${x}%; top:${y}%;" onclick="selectMapSpot('${s.id}')" aria-label="${esc(s.name)}">
+      <span class="pin pin-${s.region}"><span>${c.emoji}</span></span></button>`;
+  }).join('');
+  const labels = Object.values(anchors).map(a =>
+    `<span class="fb-label" style="left:${a.lx}%; top:${a.ly}%">${a.label}</span>`).join('');
+  el.innerHTML = `<div class="fbmap">
+    <svg class="fb-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="100" height="100" fill="#E9E2CF"/>
+      <path d="M70,0 C68,14 74,26 80,38 C86,52 88,66 84,80 C82,88 78,95 74,100 L100,100 L100,0 Z" fill="#CFE2E8"/>
+      <path d="M0,28 L60,28 M0,46 L66,46 M0,64 L82,64 M0,82 L82,82" stroke="#E0D6BE" stroke-width="1" fill="none"/>
+      <circle cx="74" cy="24" r="8" fill="#DCE7CF"/>
+      <circle cx="48" cy="80" r="8" fill="#D8E7C8"/>
+    </svg>
+    <div class="map-legend">간이 약도 · 핀을 누르면 스팟 카드</div>
+    ${labels}
+    ${pins}
+  </div>`;
+}
+
+/* =====================================================================
+   [11] 준비물/숙소 (Marketplace) — 제휴 슬롯
+   ===================================================================== */
+function affUrl(kind, key){
+  if (kind === 'agoda') return (AFFILIATE_LINKS.agoda || {})[key] || '';
+  if (kind === 'coupang') return (AFFILIATE_LINKS.coupang || {})[key] || '';
+  if (kind === 'naverShopping') return (AFFILIATE_LINKS.naverShopping || {})[key] || '';
+  if (kind === 'naverTravel') return (AFFILIATE_LINKS.naverTravel || {})[key] || '';
+  return '';
+}
+function openAff(kind, key){
+  const url = affUrl(kind, key);
+  const label = kind === 'agoda' ? '아고다' : kind === 'coupang' ? '쿠팡 파트너스' : kind === 'naverTravel' ? '네이버 여행 커넥트' : '네이버 쇼핑 커넥트';
+  if (!url){
+    toast(`${label} 제휴 링크는 아직 준비 중이에요.`, 2400);
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
+}
+function affBtn(kind, key, label, cls){
+  const url = affUrl(kind, key);
+  if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
+  return `<button class="aff-btn ${cls} slot" onclick="openAff('${kind}','${key}')" title="제휴 링크 준비 중">${label}</button>`;
+}
+function renderMarket(){
+  // 준비물 (쿠팡 / 네이버 쇼핑)
+  document.getElementById('goodsList').innerHTML = GOODS.map(g => `
+    <div class="good">
+      <div class="ico">${g.icon}</div>
+      <div class="txt"><b>${esc(g.title)}</b><small>${esc(g.desc)}</small></div>
+      <div class="btns">
+        ${affBtn('coupang', g.key, '쿠팡에서 보기', 'coupang')}
+        ${affBtn('naverShopping', g.key, '네이버 보기', 'naver')}
+      </div>
+    </div>`).join('');
+
+  // 투어 (네이버 여행 커넥트) — 이 도시는 연결 상품 없음
+  const tourList = document.getElementById('tourList');
+  if (tourList) tourList.innerHTML = TOURS.map(t => `
+    <div class="good">
+      <div class="ico">${t.icon}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
+    </div>`).join('');
+
+  // 숙소 (아고다 · 동네별)
+  const stay = REGIONS.filter(r => r.id !== 'all').map(r => {
+    const n = SPOTS.filter(s => s.region === r.id).length;
+    return `<div class="region-aff">
+      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+    </div>`;
+  }).join('');
+  document.getElementById('stayList').innerHTML = stay;
+
+  // 링크 슬롯 상태 표시 (비어 있는 슬롯 개수 — 링크를 넣으면 자동으로 사라짐)
+  const slotCount = s => Array.from(s.querySelectorAll('.aff-btn.slot')).length;
+  document.querySelectorAll('.aff-block').forEach(block => {
+    const n = slotCount(block);
+    if (!n) return;
+    const head = block.querySelector('.aff-head');
+    const note = document.createElement('span');
+    note.className = 'aff-slot-note';
+    note.textContent = `제휴 링크 준비 중 ${n}개`;
+    head.appendChild(note);
+  });
+}
+
+/* =====================================================================
+   [12] 초기화
+   ===================================================================== */
+function init(){
+  renderHome();
+  renderFilterChips();
+  renderSpotList();
+  renderMarket();
+  renderPlan();
+  // ESC로 시트 닫기
+  window.addEventListener('resize', () => {
+    if (state.tab === 'map'){ fitMapHeight(); if (state.leafletReady && state.map) state.map.invalidateSize(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      if (!document.getElementById('askSheet').hidden) closeAsk();
+      else if (!document.getElementById('spotSheet').hidden) closeSpot();
+      else if (!document.getElementById('mapCard').hidden) hideMapCard();
+    }
+  });
+}
+init();
+</script>
+</body>
+</html>
