@@ -164,6 +164,13 @@ img{display:block}
 .disclosure-line{font-size:10.5px; color:var(--muted); line-height:1.55; letter-spacing:-.01em}
 .disclosure-line.travel{margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11px; font-weight:700}
 .disclosure-box{margin:18px 16px 0; padding:12px 14px; border-radius:14px; background:#F4EDE0; border:1px dashed var(--line); font-size:11px; color:#6C756D; line-height:1.6}
+/* ---------- 경제적 이해관계 고지 (상단·제휴 버튼 위) ---------- */
+.top-disclosure{margin:10px 16px 0; padding:8px 12px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:10.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em}
+.top-disclosure p{margin:0}
+.top-disclosure b{font-weight:800}
+.disclosure-above{margin:0 0 8px; padding:6px 9px; border-radius:9px; background:var(--green-soft); color:var(--green); font-size:10.5px; font-weight:700; line-height:1.45; letter-spacing:-.01em}
+.market-top-note,.plan-top-note{margin:10px 16px 0}
+.agoda-banner .aff-above{margin:0 0 10px; font-size:10.5px; font-weight:600; color:rgba(255,255,255,.9); opacity:1}
 .site-foot{padding:20px 16px 26px; text-align:center; color:var(--muted); font-size:10.5px; line-height:1.7}
 .site-foot b{color:var(--green); font-family:'Outfit',sans-serif; font-weight:800}
 
@@ -555,6 +562,11 @@ img{display:block}
 
   <!-- ================= HOME ================= -->
   <section class="view active" id="view-home" aria-label="홈">
+    <!-- ================= 상단 경제적 이해관계 고지 ================= -->
+    <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
+      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
     <div class="hero">
       <div class="eyebrow">BANGKOK LOCAL SPOTS · 2026</div>
       <h1>방콕에서,<br><em>한 번에</em>.</h1>
@@ -615,6 +627,7 @@ img{display:block}
         <span class="tag">AGODA · 제휴</span>
         <b>이 동네 숙소 최저가 보기</b>
         <p>시암·아속·짜오프라야·카오산·아리 — 아고다 방콕에서 숙소 가격을 비교해 보세요.</p>
+        <p class="aff-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
         <div class="row">
           <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
           <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
@@ -633,6 +646,7 @@ img{display:block}
     <div class="disclosure-box">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
       스팟 영업시간·휴무는 2026-12-20 기준 공개 정보(Google Maps)로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
@@ -673,6 +687,7 @@ img{display:block}
       <h1>🗓️ 1분 일정표</h1>
       <p>시간표의 스팟을 누르면 <b>상세 카드</b>가 바로 열리고, <b>📍</b> 버튼을 누르면 <b>지도</b>에서 위치를 찾아줘요. 영업시간은 2026-12-20 기준이니 방문 전 한 번 더 확인하세요.</p>
     </div>
+    <p class="disclosure-above plan-top-note">※ 안내: 본 페이지에는 제휴 링크가 포함되어 있으며, 구매·예약 시 일정액의 수수료를 제공받습니다.</p>
     <div class="plan-list" id="planList"></div>
     <div class="disclosure-box">
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
@@ -689,12 +704,14 @@ img{display:block}
       <h1>방콕 준비물 &amp; 숙소</h1>
       <p>우기 대비 꿀템부터 동네별 숙소 최저가까지 한 번에.</p>
     </div>
+    <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
 
     <section class="aff-block" id="sec-goods">
       <div class="aff-head">
         <span class="aff-src src-both">쿠팡 파트너스 · 네이버 쇼핑 커넥트</span>
         <h2>🧳 방콕 우기·여행 필수템 모음</h2><p>우비 · 방수팩 · 샤워기 필터 · eSIM · 멀티어댑터 · 모기기피제</p>
       </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="goods-list" id="goodsList"></div>
       <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="disclosure-line" style="margin-top:4px">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
@@ -705,8 +722,9 @@ img{display:block}
         <span class="aff-src src-agoda">아고다</span>
         <h2>🏨 방콕 숙소 최저가 보기</h2><p>동네를 고르면 아고다 방콕 최저가로 이동</p>
       </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="region-aff-list" id="stayList"></div>
-      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <div class="disclosure-box">
@@ -2167,8 +2185,9 @@ function openSpot(id){
 
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 방콕픽 숙소 최저가</p>
+        <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
         <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 방콕픽 숙소 최저가 보기 (아고다)</a>
-        <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
     </div>`;

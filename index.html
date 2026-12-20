@@ -182,6 +182,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 .pkg-more{margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.6}
 .pkg-more a{color:var(--green2); font-weight:800; text-decoration:underline; text-underline-offset:2px}
 .pkg-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); font-size:11.5px; font-weight:700; color:var(--green); line-height:1.55}
+/* ---------- 경제적 이해관계 고지 (상단·제휴 버튼 위) ---------- */
+.top-disclosure{margin:14px var(--pad) 0; padding:9px 13px; border-radius:12px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em}
+.top-disclosure p{margin:0}
+.top-disclosure b{font-weight:800}
+.disclosure-above{margin:0 0 10px; padding:8px 11px; border-radius:10px; background:var(--green-soft); color:var(--green); font-size:11.5px; font-weight:700; line-height:1.45; letter-spacing:-.01em}
 
 /* ---------- channels ---------- */
 .channel-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
@@ -342,6 +347,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
       </figure>
     </section>
 
+    <!-- ================= 상단 경제적 이해관계 고지 ================= -->
+    <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
+      <p>※ 안내: 본 페이지와 도시 픽 페이지에는 <b>네이버 여행 커넥트·아고다 파트너스·쿠팡 파트너스·네이버 쇼핑 커넥트</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
     <!-- ================= CITY QUICK JUMP ================= -->
     <nav class="city-quick" aria-label="도시 픽 바로가기">
       <a class="cq-chip" href="https://miravue-trip.github.io/danangpick/"><span class="flag" aria-hidden="true">🇻🇳</span>다낭픽</a>
@@ -447,6 +457,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
         <span class="sec-note">네이버 여행 커넥트 · 아고다 · 쿠팡 파트너스</span>
       </div>
 
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="pkg-grid">
 
         <a class="pkg-card" href="https://naver.me/GuCqd9Aj" target="_blank" rel="noopener noreferrer sponsored" aria-label="모두투어 · 다낭/바나힐/호이안 3박5일, 387,030원부터 — 네이버 여행 커넥트에서 새 창으로 열기">
