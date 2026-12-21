@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXHQWWTM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="google-site-verification" content="YLN09nPYsSJw_p8YfX13RJrtQQTX9uwP7cqkWAaSpEg">
 <meta name="naver-site-verification" content="73f34cbbe907300f1611ed1e5d69114612adb21e" />
 <meta charset="utf-8">
@@ -139,8 +145,8 @@ img{display:block}
 }
 .btn-hero.primary{background:var(--green); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.24)}
 .btn-hero.ghost{background:#fff; color:var(--green); border:1px solid var(--line)}
-.hero-visual{margin:16px 16px 0; border-radius:24px; overflow:hidden; position:relative; height:196px; box-shadow:var(--shadow)}
-.hero-visual img{width:100%; height:100%; object-fit:cover}
+.hero-visual{margin:16px 16px 0; border-radius:24px; overflow:hidden; position:relative; aspect-ratio:16/9; height:auto; box-shadow:var(--shadow)}
+.hero-visual img{width:100%; height:100%; object-fit:cover; object-position:center}
 .hero-visual .veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,25,20,0) 35%, rgba(20,25,20,.62) 100%)}
 .hero-visual .cap{position:absolute; left:14px; right:14px; bottom:12px; color:#fff; display:flex; align-items:flex-end; justify-content:space-between; gap:8px}
 .hero-visual .cap b{font-size:14px; font-weight:800; letter-spacing:-.02em; display:block}
@@ -421,6 +427,22 @@ img{display:block}
 .tab.active .tab-label{font-weight:900}
 .tab .tab-dot{width:4px; height:4px; border-radius:50%; background:var(--coral); opacity:0; margin-top:-1px}
 .tab.active .tab-dot{opacity:1}
+/* ---------- 하단 바 강조: 준비물/숙소(혜택) 탭 + 숙소·준비물 CTA ---------- */
+.tabbar .tab{position:relative}
+.tab.tab-market{color:var(--coral-deep); font-weight:900}
+.tab.tab-market svg{stroke:var(--coral-deep); stroke-width:2.3}
+.tab.tab-market .tab-label{font-size:10.5px; font-weight:900}
+.tab.tab-market::before{content:'혜택'; position:absolute; top:1px; left:calc(50% + 6px); background:var(--coral); color:#fff; font-size:8px; font-weight:800; line-height:1.55; padding:0 4px; border-radius:999px; letter-spacing:0}
+.tab.tab-market.active{color:var(--coral-deep)}
+.tab.tab-market.active svg{stroke:var(--coral-deep)}
+.btn-hero.market{background:var(--coral); color:#fff; box-shadow:0 6px 16px rgba(215,95,54,.28); font-weight:900}
+.market-cta{width:100%; display:flex; align-items:center; gap:12px; text-align:left; padding:14px 16px; border-radius:18px; border:none; background:linear-gradient(120deg,var(--coral),#F08A5D); color:#fff; box-shadow:0 8px 20px rgba(215,95,54,.28); cursor:pointer}
+.market-cta-ico{width:42px; height:42px; flex:none; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(255,255,255,.24); font-size:21px}
+.market-cta-txt{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0}
+.market-cta-txt b{font-size:14.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.market-cta-txt small{font-size:11px; opacity:.93; font-weight:600; line-height:1.4}
+.market-cta-arrow{font-size:18px; font-weight:900; flex:none}
+
 
 /* ---------- overlays / sheets ---------- */
 .overlay{
@@ -619,8 +641,7 @@ img{display:block}
   <div class="hub-sticky">
   <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
     <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
-    <a href="https://miravue-trip.github.io/danangpick/"><span class="flag" aria-hidden="true">🇻🇳</span>다낭</a>
-    <a href="https://miravue-trip.github.io/hochiminhpick/"><span class="flag" aria-hidden="true">🇻🇳</span>호치민</a>
+    <a href="https://miravue-trip.github.io/vietnampick/"><span class="flag" aria-hidden="true">🇻🇳</span>베트남</a>
     <a href="https://miravue-trip.github.io/bangkokpick/"><span class="flag" aria-hidden="true">🇹🇭</span>방콕</a>
     <a href="https://miravue-trip.github.io/taipeipick/" aria-current="page"><span class="flag" aria-hidden="true">🇹🇼</span>타이베이</a>
     <a href="https://miravue-trip.github.io/japanpick/"><span class="flag" aria-hidden="true">🇯🇵</span>일본</a>
@@ -645,7 +666,7 @@ img{display:block}
   <section class="view active" id="view-home" aria-label="홈">
     <!-- ================= 상단 경제적 이해관계 고지 ================= -->
     <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
-      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
+      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑·여행 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
     </div>
 
     <div class="hero">
@@ -655,6 +676,7 @@ img{display:block}
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
         <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
+        <button class="btn-hero market" onclick="switchTab('market')">🧳 숙소·준비물·할인 혜택 보기 →</button>
       </div>
     </div>
 
@@ -704,6 +726,14 @@ img{display:block}
     </section>
 
     <section class="section">
+      <button class="market-cta" type="button" onclick="switchTab('market')">
+        <span class="market-cta-ico" aria-hidden="true">🧳</span>
+        <span class="market-cta-txt"><b>숙소·준비물·할인 혜택 보기</b><small>아고다 동네별 숙소 최저가 · 쿠팡·네이버 준비물·패키지 모음</small></span>
+        <span class="market-cta-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="section">
       <div class="agoda-banner">
         <span class="tag">AGODA · 제휴</span>
         <b>이 동네 숙소 최저가 보기</b>
@@ -727,6 +757,7 @@ img{display:block}
     <div class="disclosure-box">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.<br>
       숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
       스팟 영업시간·휴무는 2026-12-20 기준 공개 정보(Google Maps)로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
@@ -813,28 +844,22 @@ img{display:block}
       <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
-    <!-- 추가 캐시백 팁 · 샵백(ShopBack) 초대코드 (아고다 제휴 링크와 별개) -->
-    <section class="aff-block sb-block" id="sec-shopback" aria-label="샵백 추가 캐시백 팁">
+    <section class="aff-block" id="sec-tours">
       <div class="aff-head">
-        <span class="aff-src src-shopback">💡 추가 캐시백 팁 · 샵백 ShopBack</span>
-        <h2>💡 첫 샵백(ShopBack) 가입 시 5,000원 보너스</h2>
+        <span class="aff-src src-naver">네이버 여행 커넥트</span>
+        <h2>✈️ 타이베이·대만 인기 패키지 4종</h2><p>모두투어 · 하나투어 · 노랑풍선 | 3박4일~3박5일 · 56만~111만원대</p>
       </div>
-      <p class="sb-desc">아고다·트립닷컴·익스피디아 등을 직접 예약할 때 샵백을 경유하면 추가 캐시백을 받을 수 있어요. (※ 위 아고다 최저가 버튼과 중복 적립은 되지 않으니, 다른 예약처 이용 시 참고하세요!)</p>
-      <div class="sb-code-row">
-        <div class="sb-code-box"><span class="lbl">초대 코드</span><b id="shopbackCode">0mJjQq</b></div>
-        <div class="sb-btns">
-          <button class="sb-copy" type="button" onclick="copyShopbackCode()">코드 복사</button>
-          <a class="sb-go" href="https://www.shopback.co.kr/referred-signup-bonus?raf=0mJjQq" target="_blank" rel="noopener noreferrer" aria-label="샵백 가입 페이지 새 창으로 열기 (초대코드 0mJjQq 자동 적용)">샵백 바로가기 <span class="arr" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <p class="sb-cond">샵백 바로가기 링크로 가입하면 초대코드 0mJjQq가 자동 적용돼요 · 가입 후 180일 이내 적립 캐시백 ₩5,000 승인 완료 시 지급</p>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="goods-list" id="tourList"></div>
+      <p class="disclosure-line travel">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
+
 
     <div class="disclosure-box">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.<br>
       숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
-      샵백(ShopBack) 초대코드 안내는 샵백 친구 초대 프로그램에 따른 것으로, 가입·적립 조건은 샵백 앱 안내를 확인하세요.<br>
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
@@ -860,7 +885,7 @@ img{display:block}
       <svg viewBox="0 0 24 24"><path d="M12 21.5s7-5.6 7-11.2a7 7 0 1 0-14 0c0 5.6 7 11.2 7 11.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
       <span class="tab-label">지도</span><span class="tab-dot"></span>
     </button>
-    <button class="tab" data-tab="market" onclick="switchTab('market')" role="tab">
+    <button class="tab tab-market" data-tab="market" onclick="switchTab('market')" role="tab">
       <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1.1 11.5h-15.2z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>
       <span class="tab-label">준비물/숙소</span><span class="tab-dot"></span>
     </button>
@@ -920,8 +945,13 @@ const AFFILIATE_LINKS = {
     medicine: "https://naver.me/Gy3BNjLt"
   },
 
-  // ── 4) 네이버 여행 커넥트 (이 도시는 아직 연결된 상품 없음) ──────────────
-  naverTravel: {}
+  // ── 4) 네이버 여행 커넥트 (인기 패키지 4종) ──────────────
+  naverTravel: {
+    "tpe-noshop101": "https://naver.me/xRgYk4Lt",
+    "tpe-danshui": "https://naver.me/5fdQCwqX",
+    "tpe-uraiya": "https://naver.me/GmpixkGB",
+    "tpe-cheongju": "https://naver.me/xvCmNagQ"
+  }
 };
 
 /* =====================================================================
@@ -1885,8 +1915,13 @@ const GOODS = [
   }
 ];
 
-/* 네이버 여행 커넥트 패키지 (이 도시는 연결 상품 없음) */
-const TOURS = [];
+/* 네이버 여행 커넥트 패키지 4종 */
+const TOURS = [
+  {key:'tpe-noshop101', icon:'🏙️', title:'모두투어 · 노쇼핑/101전망대 대만·단수이·예류·스펀·지우펀 4일', price:'824,403원~', desc:'3박4일 · 노쇼핑 · 101전망대·단수이·예류·스펀·지우펀'},
+  {key:'tpe-danshui', icon:'🥭', title:'모두투어 · 타이베이/단수이 4일 101빌딩·망고빙수·예스진지', price:'561,630원~', desc:'3박4일 · 101빌딩·망고빙수·예스진지'},
+  {key:'tpe-uraiya', icon:'🏮', title:'하나투어 · NO쇼핑 타이베이/예스진지/우라이 3박5일 시내호텔', price:'834,103원~', desc:'3박5일 · NO쇼핑 · 예스진지·우라이 · 시내호텔'},
+  {key:'tpe-cheongju', icon:'🍜', title:'노랑풍선 · 청주출발 대만 4일 먹방TOPPICK 노팁노옵션노쇼핑', price:'1,115,403원~', desc:'3박4일 · 청주출발 · 먹방TOPPICK · 노팁·노옵션·노쇼핑'}
+];
 
 /* =====================================================================
    [3] 상태 & 유틸
@@ -1992,6 +2027,7 @@ function pickCardHTML(s){
    ===================================================================== */
 function switchTab(tab){
   state.tab = tab;
+  try{ if (history.replaceState) history.replaceState(null, '', '#' + tab); else location.hash = tab; }catch(e){}
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const v = document.getElementById('view-' + tab);
   if (v) v.classList.add('active');
@@ -2405,10 +2441,6 @@ async function copyKakao(id){
   const ok = await copyText(id);
   toast(ok ? '카카오톡 ID를 복사했어요: ' + id : '복사가 안 됐어요 — ID를 직접 입력해 주세요', 2200);
 }
-async function copyShopbackCode(){
-  const ok = await copyText('0mJjQq');
-  toast(ok ? '초대코드 0mJjQq 복사됐어요!' : '복사가 안 됐어요 — 초대코드 0mJjQq 를 직접 입력해 주세요', 2400);
-}
 
 /* =====================================================================
    [10] 지도 (Leaflet + 오프라인 폴백)
@@ -2585,7 +2617,7 @@ function renderMarket(){
       </div>
     </div>`).join('');
 
-  // 투어 (네이버 여행 커넥트) — 이 도시는 연결 상품 없음
+  // 투어 (네이버 여행 커넥트)
   const tourList = document.getElementById('tourList');
   if (tourList) tourList.innerHTML = TOURS.map(t => `
     <div class="good">
@@ -2627,6 +2659,11 @@ function init(){
   applyFilterPanel();
   renderMarket();
   renderPlan();
+  // 허브 배너 등에서 #market 등 해시로 진입하면 해당 탭으로 이동
+  if (location.hash){
+    const ht = location.hash.replace('#','');
+    if (document.getElementById('view-' + ht)) switchTab(ht);
+  }
   // ESC로 시트 닫기
   window.addEventListener('resize', () => {
     if (state.tab === 'map'){ fitMapHeight(); if (state.leafletReady && state.map) state.map.invalidateSize(); }
