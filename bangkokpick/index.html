@@ -2647,6 +2647,64 @@ function renderMarket(){
 }
 
 /* =====================================================================
+   [11-B] 픽 링크 관리 미니앱 등록분 불러오기
+   — ../packages.json · ../goods.json 에서 이 나라(country) 항목만 읽어
+     마켓 탭의 패키지/쇼핑 목록 끝에 카드로 덧붙입니다. (기존 내장 목록 유지)
+   ===================================================================== */
+const PICK_COUNTRY = 'bangkok';
+async function loadPickExtras(){
+  const tourBox = document.getElementById('tourList');
+  const goodsBox = document.getElementById('goodsList');
+  // 1) 패키지 — packages.json (이미 있는 링크는 중복으로 넣지 않음)
+  try {
+    const res = await fetch('../packages.json?v=' + Date.now(), {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.packages) ? data.packages : []);
+    if (tourBox){
+      const seen = new Set();
+      tourBox.querySelectorAll('a[href]').forEach(a => seen.add((a.getAttribute('href') || '').trim().toLowerCase()));
+      const live = arr.filter(p => p && p.title && p.href && p.country === PICK_COUNTRY && !seen.has(String(p.href).trim().toLowerCase()));
+      if (live.length) tourBox.insertAdjacentHTML('beforeend', live.map(p => {
+        const tags = Array.isArray(p.tags) ? p.tags : [];
+        const sub = [p.agency].concat(tags).filter(Boolean).join(' · ');
+        return '<div class="good pick-extra">'
+          + '<div class="ico">✈️</div>'
+          + '<div class="txt"><b>' + esc(p.title) + '</b>'
+          + (p.price ? '<span class="tour-price">' + esc(p.price) + '원~</span>' : '')
+          + '<small>' + esc(p.desc || sub) + '</small></div>'
+          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">패키지 보기</a></div>'
+          + '</div>';
+      }).join(''));
+    }
+  } catch(e) {}
+  // 2) 쇼핑 — goods.json
+  try {
+    const res = await fetch('../goods.json?v=' + Date.now(), {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.goods) ? data.goods : []);
+    if (goodsBox){
+      const seen = new Set();
+      goodsBox.querySelectorAll('a[href]').forEach(a => seen.add((a.getAttribute('href') || '').trim().toLowerCase()));
+      const live = arr.filter(g => g && g.title && g.href && g.country === PICK_COUNTRY && !seen.has(String(g.href).trim().toLowerCase()));
+      if (live.length) goodsBox.insertAdjacentHTML('beforeend', live.map(g => {
+        const tags = Array.isArray(g.tags) ? g.tags : [];
+        const title = (g.brand ? g.brand + ' · ' : '') + g.title;
+        const sub = g.desc || tags.join(' · ');
+        return '<div class="good pick-extra">'
+          + '<div class="ico">🛍️</div>'
+          + '<div class="txt"><b>' + esc(title) + '</b>'
+          + (g.price ? '<span class="tour-price">' + esc(g.price) + '원</span>' : '')
+          + '<small>' + esc(sub) + '</small></div>'
+          + '<div class="btns"><a class="aff-btn naver" href="' + esc(g.href) + '" target="_blank" rel="noopener noreferrer sponsored">상품 보기</a></div>'
+          + '</div>';
+      }).join(''));
+    }
+  } catch(e) {}
+}
+
+/* =====================================================================
    [12] 초기화
    ===================================================================== */
 function init(){
@@ -2655,6 +2713,7 @@ function init(){
   renderSpotList();
   applyFilterPanel();
   renderMarket();
+  loadPickExtras();
   renderPlan();
   // 허브 배너 등에서 #market 등 해시로 진입하면 해당 탭으로 이동
   if (location.hash){
