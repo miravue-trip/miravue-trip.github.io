@@ -268,23 +268,5 @@
       "노팁·노옵션"
     ],
     "title": "노랑풍선 · 청주출발 대만 4일 먹방TOPPICK 노팁노옵션노쇼핑"
-  },
-  {
-    "added_at": "2026-12-21T21:45:13+09:00",
-    "agency": "테스트여행사",
-    "aria": "테스트여행사 · 테스트 · 오사카 3일 (자동 테스트), 123,450원부터 — 제휴 링크 새 창으로 열기",
-    "badge": "2박3일",
-    "country": "japan",
-    "desc": "2박3일 · 테스트 · 원복예정",
-    "href": "https://example.com/pick-link-manager-test-pkg",
-    "id": "pkg-532176e9",
-    "price": "123,450",
-    "source": "pick-link-manager",
-    "tags": [
-      "2박3일",
-      "테스트",
-      "원복예정"
-    ],
-    "title": "테스트 · 오사카 3일 (자동 테스트)"
   }
 ]
