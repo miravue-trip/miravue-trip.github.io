@@ -631,6 +631,126 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   .hub-nav a{transition:none}
 }
+
+/* ============================================================
+   PC 와이드 레이아웃 (≥768px) — 메인 허브(1080px 셸)와 동일한 폭
+   모바일(≤767px) 규칙은 위쪽 원본 그대로 유지된다.
+   ============================================================ */
+@media (min-width: 768px){
+  :root{--shell-w:1080px; --pad-d:28px}
+  #app{max-width:var(--shell-w)}
+  .topbar{padding:12px var(--pad-d) 10px}
+  .brand-sub{max-width:none}
+  .hub-nav{padding:0 var(--pad-d); gap:6px}
+  .hub-nav a{padding:6px 13px; font-size:12.5px}
+
+  /* ---------- 홈 ---------- */
+  .top-disclosure{margin:14px var(--pad-d) 0; padding:9px 13px; font-size:11px}
+  .hero{padding:26px 0 4px var(--pad-d)}
+  .hero h1{font-size:clamp(34px,3.6vw,46px); margin:10px 0 10px}
+  .hero p.sub{font-size:14px; line-height:1.65; max-width:470px}
+  .hero-actions{gap:9px; margin-top:18px}
+  .btn-hero{padding:12px 16px; font-size:13px}
+  .hero-visual{margin:26px var(--pad-d) 0 var(--pad-d); border-radius:26px}
+  .section{padding:30px var(--pad-d) 0}
+  .sec-head{margin-bottom:14px; gap:12px}
+  .sec-head h2{font-size:clamp(20px,2.2vw,25px)}
+  .sec-head p{font-size:12.5px}
+  .sec-more{font-size:12.5px}
+
+  .pick-scroll{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0; padding:2px 0 10px; overflow:visible}
+  .pick-card{flex:none; width:auto; transition:transform .16s ease, box-shadow .16s ease}
+  .pick-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+  .pick-thumb{height:150px}
+  .pick-title{font-size:15px}
+  .pick-desc{font-size:12px}
+
+  .region-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .region-tile.wide{grid-column:auto}
+  .region-tile{transition:transform .16s ease, box-shadow .16s ease}
+  .region-tile:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+  #areaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #areaGrid .region-tile{padding:20px 22px}
+  #areaGrid .region-tile .emoji{font-size:30px; margin-bottom:10px}
+  #areaGrid .region-tile b{font-size:18px}
+  #areaGrid .region-tile small{font-size:12px}
+
+  .sit-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .sit-btn{transition:transform .16s ease, box-shadow .16s ease}
+  .sit-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+
+  .plan-teaser{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .plan-tease{transition:transform .16s ease, box-shadow .16s ease}
+  .plan-tease:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+
+  .market-cta{padding:18px 20px; border-radius:20px}
+  .market-cta:hover{box-shadow:0 10px 24px rgba(215,95,54,.34)}
+
+  .agoda-banner{margin:0 var(--pad-d); padding:20px 22px; border-radius:22px}
+  .agoda-banner b{font-size:18px}
+  .agoda-banner p{font-size:12.5px}
+  .agoda-banner button,.agoda-banner a.go{padding:11px 15px; font-size:12.5px}
+
+  .mood-strip{grid-template-columns:1fr 1fr; gap:14px}
+  .mood-strip figure{height:240px; border-radius:20px}
+  .mood-strip figcaption{left:14px; bottom:12px; font-size:12px}
+
+  .disclosure-box{margin:18px var(--pad-d) 0; padding:13px 16px; font-size:11.5px}
+  .site-foot{padding:20px var(--pad-d) 26px; font-size:11px}
+
+  /* ---------- 스팟 목록 ---------- */
+  .filter-label{padding:6px var(--pad-d) 2px}
+  .chips{padding:4px var(--pad-d) 8px}
+  .result-bar{padding:6px var(--pad-d) 8px}
+  .filter-panel.collapsed .result-bar{padding:8px var(--pad-d) 8px}
+  .spot-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:14px var(--pad-d) 12px; align-items:start}
+  .spot-list .empty-state,.spot-list .near-head{grid-column:1 / -1}
+  .spot-card{transition:transform .16s ease, box-shadow .16s ease}
+  .spot-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+  .spot-card:active{transform:none}
+  .spot-title{font-size:18px}
+  .spot-desc{font-size:13px; -webkit-line-clamp:3}
+
+  /* ---------- 지도 ---------- */
+  .map-toolbar .chips{padding:6px var(--pad-d) 8px}
+
+  /* ---------- 1분 일정표 ---------- */
+  .plan-head{padding:26px var(--pad-d) 4px}
+  .plan-head h1{font-size:32px}
+  .plan-head p{font-size:13.5px; max-width:820px}
+  .plan-top-note,.market-top-note{margin:10px var(--pad-d) 0}
+  .plan-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:16px var(--pad-d) 0; align-items:start}
+  .plan-title{font-size:19px}
+  .pick-title,.spot-title,.plan-title,.plan-tease b,.region-tile b{word-break:keep-all}
+
+  /* ---------- 준비물·숙소 ---------- */
+  .market-head{padding:26px var(--pad-d) 4px}
+  .market-head h1{font-size:30px}
+  .market-head p{font-size:13.5px}
+  .aff-block{margin:18px var(--pad-d) 0; padding:20px 20px 18px; border-radius:24px}
+  .aff-head h2{font-size:18px}
+  .aff-head p{font-size:12px}
+  .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
+  .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+
+  /* ---------- 상세 시트 ---------- */
+  .sheet{max-width:560px}
+  .detail-body{padding:18px 20px 24px}
+}
+
+/* ≥900px: 홈 히어로 2열 (메인 허브와 같은 구성) */
+@media (min-width: 900px){
+  #view-home.active{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); column-gap:26px; align-items:start}
+  #view-home.active > *{grid-column:1 / -1}
+  #view-home.active > .hero{grid-column:1; align-self:center; padding-top:30px}
+  #view-home.active > .hero-visual{grid-column:2; align-self:center; margin:30px var(--pad-d) 0 0}
+}
+
+/* ≥1024px: 카드 3열 */
+@media (min-width: 1024px){
+  .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
