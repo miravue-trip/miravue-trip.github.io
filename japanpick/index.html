@@ -411,12 +411,21 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
-/* ---------- 일본 추천 숙소 (도시 탭 · 네이버 여행 커넥트) ---------- */
-.hotel-tabs{display:flex; gap:6px; margin:0 0 10px; padding:4px; background:var(--cream); border:1px solid var(--line2); border-radius:14px; overflow-x:auto; scrollbar-width:none}
-.hotel-tabs::-webkit-scrollbar{display:none}
-.hotel-tab{flex:1 0 auto; min-width:84px; min-height:38px; padding:8px 12px; border:none; border-radius:11px; background:transparent; color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:background .18s, color .18s, box-shadow .18s}
-.hotel-tab[aria-selected="true"]{background:#fff; color:var(--green); box-shadow:var(--shadow-sm)}
-.hotel-tab:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+/* ---------- 일본 추천 숙소 (도시 필터 · 네이버 여행 커넥트) ---------- */
+.stay-chips{display:flex; gap:6px; margin:0 0 10px; padding:2px 0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.stay-chips::-webkit-scrollbar{display:none}
+.stay-chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; min-height:34px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#FFFDF9; color:var(--ink2); font-family:inherit; font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; transition:background .18s, color .18s, border-color .18s, box-shadow .18s}
+.stay-chip.active{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px rgba(31,77,58,.22)}
+.stay-chip:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+.hotel-city-label{display:none; margin:2px 0 6px; font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:var(--green)}
+#sec-hotels.is-all .hotel-city-label{display:block}
+.hotel-panel + .hotel-panel{margin-top:12px}
+.hotel-empty{margin:2px 0 4px; padding:16px 12px; border-radius:14px; background:#FBF7EF; border:1px dashed var(--line); text-align:center; font-size:12px; font-weight:700; color:var(--ink2); letter-spacing:-.01em; line-height:1.5}
+.stay-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.stay-nudge-t{min-width:0}
+.stay-nudge b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.stay-nudge small{display:block; margin-top:2px; font-size:10.5px; font-weight:600; opacity:.88; line-height:1.4}
+.stay-nudge button{flex:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:var(--coral); color:#fff; font-family:inherit; font-size:11.5px; font-weight:800; padding:8px 11px; white-space:nowrap; letter-spacing:-.01em}
 .hotel-list{display:flex; gap:10px; margin:0 -2px; padding:2px 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
 .hotel-list::-webkit-scrollbar{display:none}
 .hotel-card{flex:0 0 164px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FFFDF9; border:1px solid var(--line2); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:var(--shadow-sm); transition:transform .16s ease, box-shadow .16s ease}
@@ -646,7 +655,7 @@ img{display:block}
 .hub-nav a .flag{font-size:12.5px; line-height:1}
 .hub-nav a:hover{background:rgba(250,244,234,.16); opacity:1}
 .hub-nav a[aria-current="page"]{background:var(--ivory); color:var(--green); opacity:1; box-shadow:0 2px 8px rgba(0,0,0,.22)}
-#sec-stay, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
+#sec-stay, #sec-hotels, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
 @media (max-width:359px){
   .hub-nav{padding:0 8px; gap:4px}
   .hub-nav a{padding:6px 9px; font-size:11.5px}
@@ -756,6 +765,9 @@ img{display:block}
   .aff-head p{font-size:12px}
   .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
   .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .stay-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
+  .stay-nudge b{font-size:14px}
+  .stay-nudge small{font-size:11px}
   .hotel-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; overflow:visible}
   .hotel-card{flex:none}
   .hotel-name{font-size:13.5px}
@@ -938,6 +950,10 @@ img{display:block}
         <div class="chips" id="sitChips"></div>
       </div>
     </div>
+    <div class="stay-nudge" id="stayNudge" hidden>
+      <div class="stay-nudge-t"><b id="stayNudgeTitle"></b><small id="stayNudgeSub"></small></div>
+      <button type="button" id="stayNudgeBtn" onclick="goCityStay()">숙소 보기 →</button>
+    </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
       <b>JapanPick · 일본픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
@@ -990,27 +1006,15 @@ img{display:block}
       <p class="disclosure-line" style="margin-top:4px">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
     </section>
 
-    <section class="aff-block" id="sec-stay">
-      <div class="aff-head">
-        <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 일본 숙소 최저가 보기</h2><p>권역을 고르면 아고다 도쿄·오사카·교토·후쿠오카·삿포로·오키나와 최저가로 이동</p>
-      </div>
-      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-      <div class="region-aff-list" id="stayList"></div>
-      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
-    </section>
-
     <section class="aff-block" id="sec-hotels">
       <div class="aff-head">
         <span class="aff-src src-naver">네이버 여행 커넥트</span>
-        <h2>🏨 일본 추천 숙소</h2><p>도쿄 · 오사카 — 도시를 골라 추천 호텔 최저가를 확인하세요</p>
+        <h2>🏨 일본 추천 숙소</h2><p>도쿄 · 오사카 추천 호텔 최저가 — 다른 도시도 준비되는 대로 추가돼요</p>
       </div>
       <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
-      <div class="hotel-tabs" role="tablist" aria-label="도시별 추천 숙소">
-        <button class="hotel-tab active" id="hotelTab-tokyo" type="button" role="tab" aria-selected="true" aria-controls="hotelPanel-tokyo" data-city="tokyo" onclick="switchHotelCity('tokyo')">🗼 도쿄</button>
-        <button class="hotel-tab" id="hotelTab-osaka" type="button" role="tab" aria-selected="false" aria-controls="hotelPanel-osaka" data-city="osaka" onclick="switchHotelCity('osaka')">🏯 오사카</button>
-      </div>
-      <div class="hotel-panel" id="hotelPanel-tokyo" role="tabpanel" aria-labelledby="hotelTab-tokyo">
+      <div class="stay-chips" id="hotelCityFilter" role="tablist" aria-label="도시별 추천 숙소"></div>
+      <div class="hotel-panel" id="hotelPanel-tokyo" data-city="tokyo">
+      <b class="hotel-city-label">🗼 도쿄</b>
       <div class="hotel-list">
         <a class="hotel-card" href="https://naver.me/5PWEvZCt" target="_blank" rel="sponsored noopener noreferrer">
           <div class="hotel-photo">
@@ -1074,7 +1078,8 @@ img{display:block}
         </a>
       </div>
       </div>
-      <div class="hotel-panel" id="hotelPanel-osaka" role="tabpanel" aria-labelledby="hotelTab-osaka" hidden>
+      <div class="hotel-panel" id="hotelPanel-osaka" data-city="osaka">
+      <b class="hotel-city-label">🐙 오사카</b>
       <div class="hotel-list">
         <a class="hotel-card" href="https://naver.me/xvCmOL0A" target="_blank" rel="sponsored noopener noreferrer">
           <div class="hotel-photo">
@@ -1138,8 +1143,20 @@ img{display:block}
         </a>
       </div>
       </div>
-      <p class="disclosure-line" style="margin-top:6px">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
+      <p class="hotel-empty" id="hotelCityEmpty" hidden>준비 중이에요 — 아래 동네 최저가에서 확인해 보세요</p>
+      <p class="disclosure-line" id="hotelCityFootnote" style="margin-top:6px">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
       <p class="disclosure-line travel">이 섹션은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="aff-block" id="sec-stay">
+      <div class="aff-head">
+        <span class="aff-src src-agoda">아고다</span>
+        <h2>🏨 일본 숙소 최저가 보기</h2><p>도시를 고르면 동네별 아고다 최저가로 이동 · 도쿄·오사카·교토·후쿠오카·삿포로·오키나와</p>
+      </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="stay-chips" id="stayCityFilter" role="tablist" aria-label="도시별 동네 숙소"></div>
+      <div class="region-aff-list" id="stayList"></div>
+      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-tours">
@@ -2692,6 +2709,7 @@ const TOURS = [
 const state = {
   tab:'home',
   region:'all',
+  stayCity:'all',
   category:'all',
   situations:new Set(),
   filterOpen:true,
@@ -2789,6 +2807,7 @@ function pickCardHTML(s){
    [5] 탭 전환 & 홈
    ===================================================================== */
 function switchTab(tab){
+  const prev = state.tab;
   state.tab = tab;
   try{ if (history.replaceState) history.replaceState(null, '', '#' + tab); else location.hash = tab; }catch(e){}
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -2801,16 +2820,91 @@ function switchTab(tab){
   });
   window.scrollTo({top:0, behavior:'instant'});
   if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+  // 스팟 탭에서 고른 도시가 있으면 준비물/숙소 탭의 도시 필터에 그대로 적용
+  if (tab === 'market'){
+    if (prev === 'spots') setStayCity(cityFromRegion(state.region));
+    else applyStayCity();
+  }
 }
-function switchHotelCity(city){
-  document.querySelectorAll('#sec-hotels .hotel-tab').forEach(tab => {
-    const on = tab.dataset.city === city;
-    tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    tab.classList.toggle('active', on);
+/* =====================================================================
+   [5-B] 도시 필터 (일본 추천 숙소 · 동네별 최저가 공통)
+   ===================================================================== */
+const STAY_CITIES = [
+  {id:'all', name:'전체', emoji:'✨'},
+  {id:'tokyo', name:'도쿄', emoji:'🗼'},
+  {id:'osaka', name:'오사카', emoji:'🐙'},
+  {id:'kyoto', name:'교토', emoji:'⛩️'},
+  {id:'fukuoka', name:'후쿠오카', emoji:'🍜'},
+  {id:'sapporo', name:'삿포로', emoji:'❄️'},
+  {id:'okinawa', name:'오키나와', emoji:'🏝️'}
+];
+const STAY_CITY_MAP = Object.fromEntries(STAY_CITIES.map(c => [c.id, c]));
+const REGION_CITY = {shibuya:'tokyo', tokyo:'tokyo', osaka:'osaka', kyoto:'kyoto', fukuoka:'fukuoka', sapporo:'sapporo', okinawa:'okinawa'};
+function cityFromRegion(region){ return (region && REGION_CITY[region]) || 'all'; }
+function renderStayCityFilters(){
+  const html = STAY_CITIES.map(c => {
+    const on = c.id === state.stayCity;
+    return `<button class="stay-chip${on ? ' active' : ''}" type="button" role="tab" aria-selected="${on ? 'true' : 'false'}" data-city="${c.id}" onclick="setStayCity('${c.id}')">${c.emoji} ${c.name}</button>`;
+  }).join('');
+  document.querySelectorAll('#hotelCityFilter, #stayCityFilter').forEach(el => { el.innerHTML = html; });
+}
+function setStayCity(city){
+  state.stayCity = STAY_CITY_MAP[city] ? city : 'all';
+  document.querySelectorAll('#hotelCityFilter .stay-chip, #stayCityFilter .stay-chip').forEach(ch => {
+    const on = ch.dataset.city === state.stayCity;
+    ch.classList.toggle('active', on);
+    ch.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  document.querySelectorAll('#sec-hotels .hotel-panel').forEach(panel => {
-    panel.hidden = panel.id !== 'hotelPanel-' + city;
+  applyStayCity();
+}
+function applyStayCity(){
+  const city = STAY_CITY_MAP[state.stayCity] ? state.stayCity : 'all';
+  // 1) 일본 추천 숙소(네이버 여행 커넥트) — 도시별 패널 표시/숨김
+  const sec = document.getElementById('sec-hotels');
+  if (sec){
+    let any = false;
+    sec.querySelectorAll('.hotel-panel').forEach(panel => {
+      const on = city === 'all' || panel.dataset.city === city;
+      panel.hidden = !on;
+      if (on) any = true;
+    });
+    const empty = document.getElementById('hotelCityEmpty');
+    if (empty) empty.hidden = any;
+    const foot = document.getElementById('hotelCityFootnote');
+    if (foot) foot.hidden = !any;
+    sec.classList.toggle('is-all', city === 'all');
+  }
+  // 2) 동네별 최저가(아고다) — 도시에 속한 동네 행만 표시
+  document.querySelectorAll('#stayList .region-aff').forEach(row => {
+    row.hidden = !(city === 'all' || row.dataset.city === city);
   });
+}
+function cityHotelSummary(city){
+  const panel = document.getElementById('hotelPanel-' + city);
+  if (!panel) return null;
+  const cards = [...panel.querySelectorAll('.hotel-card')];
+  if (!cards.length) return null;
+  const names = cards.slice(0, 3).map(c => c.querySelector('.hotel-name').textContent.trim());
+  const prices = cards.map(c => parseInt((c.querySelector('.hotel-price').textContent.match(/[\d,]+/) || ['0'])[0].replace(/,/g, ''), 10)).filter(n => n > 0);
+  const min = prices.length ? Math.min(...prices).toLocaleString('ko-KR') + '원~' : '';
+  return {sub: names.join(' · ') + (cards.length > 3 ? ` 외 ${cards.length - 3}곳` : '') + (min ? ' · ' + min : '')};
+}
+function updateStayNudge(){
+  const n = document.getElementById('stayNudge');
+  if (!n) return;
+  const city = cityFromRegion(state.region);
+  if (city === 'all'){ n.hidden = true; return; }
+  const c = STAY_CITY_MAP[city];
+  const sum = cityHotelSummary(city);
+  document.getElementById('stayNudgeTitle').textContent = sum ? `🏨 ${c.name} 추천 숙소` : `🏨 ${c.name} 동네 숙소 최저가`;
+  document.getElementById('stayNudgeSub').textContent = sum ? sum.sub : '추천 숙소 카드는 준비 중 · 동네별 최저가에서 확인해 보세요';
+  n.hidden = false;
+}
+function goCityStay(){
+  const city = cityFromRegion(state.region);
+  state.stayCity = city;
+  switchTab('market');
+  scrollToId('sec-hotels');
 }
 function fitMapHeight(){
   const tb = document.querySelector('.map-toolbar');
@@ -2954,6 +3048,7 @@ function filterSummaryPrefix(){
 }
 function renderSpotList(){
   const list = filteredSpots();
+  updateStayNudge();
   const rc = document.getElementById('resultCount');
   const el = document.getElementById('spotList');
   if (!list.length){
@@ -3401,15 +3496,17 @@ function renderMarket(){
       <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
     </div>`).join('');
 
-  // 숙소 (아고다 · 동네별)
+  // 숙소 (아고다 · 동네별 — 도시 필터용 data-city 포함)
   const stay = REGIONS.filter(r => r.id !== 'all').map(r => {
     const n = SPOTS.filter(s => s.region === r.id).length;
-    return `<div class="region-aff">
+    return `<div class="region-aff" data-city="${REGION_CITY[r.id] || 'all'}">
       <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
       ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
     </div>`;
   }).join('');
   document.getElementById('stayList').innerHTML = stay;
+  renderStayCityFilters();
+  applyStayCity();
 
   // 링크 슬롯 상태 표시 (비어 있는 슬롯 개수 — 링크를 넣으면 자동으로 사라짐)
   const slotCount = s => Array.from(s.querySelectorAll('.aff-btn.slot')).length;
