@@ -815,14 +815,6 @@ img{display:block}
     </div>
 
     <section class="section">
-      <div class="sec-head">
-        <div><h2>오늘의 픽</h2><p>편집장이 고른 방콕 5개 동네 로컬 스팟</p></div>
-        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
-      </div>
-      <div class="pick-scroll" id="pickScroll"></div>
-    </section>
-
-    <section class="section">
       <div class="sec-head"><div><h2>동네로 찾기</h2><p>시암부터 아리까지, 동네별 로컬 스팟</p></div></div>
       <div class="region-grid" id="regionGrid"></div>
     </section>
@@ -848,6 +840,14 @@ img{display:block}
         <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
       </div>
       <div class="plan-teaser" id="planTeaser"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div><h2>오늘의 픽</h2><p>편집장이 고른 방콕 5개 동네 로컬 스팟</p></div>
+        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
+      </div>
+      <div class="pick-scroll" id="pickScroll"></div>
     </section>
 
     <section class="section">
@@ -2511,7 +2511,7 @@ function openSpot(id){
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 방콕픽 숙소 최저가</p>
         <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 방콕픽 숙소 최저가 보기 (아고다)</a>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>

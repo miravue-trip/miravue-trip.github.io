@@ -862,14 +862,6 @@ img{display:block}
     </div>
 
     <section class="section">
-      <div class="sec-head">
-        <div><h2>오늘의 픽</h2><p>편집장이 고른 베트남 5개 도시 로컬 스팟</p></div>
-        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
-      </div>
-      <div class="pick-scroll" id="pickScroll"></div>
-    </section>
-
-    <section class="section">
       <div class="sec-head"><div><h2>지역으로 찾기</h2><p>다낭·호이안 35 · 호치민 20 · 하노이 15 · 나트랑 15 · 푸꾸옥 15 — 다섯 도시를 한 페이지에서</p></div></div>
       <div class="region-grid" id="areaGrid"></div>
     </section>
@@ -900,6 +892,14 @@ img{display:block}
         <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
       </div>
       <div class="plan-teaser" id="planTeaser"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div><h2>오늘의 픽</h2><p>편집장이 고른 베트남 5개 도시 로컬 스팟</p></div>
+        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
+      </div>
+      <div class="pick-scroll" id="pickScroll"></div>
     </section>
 
     <section class="section">
@@ -5803,7 +5803,7 @@ function renderHome(){
     const wide = (i === areaList.length - 1 && areaList.length % 2 === 1) ? ' wide' : '';
     return `<button class="region-tile ${a.cls}${wide}" onclick="goSpots({area:'${a.id}'})">
       <span class="emoji">${a.emoji}</span>
-      <span class="rt-txt"><b>${a.name}</b><small>${a.en} · ${n} spots</small></span>
+      <span class="rt-txt"><b>${a.name}</b><small>${a.en}</small></span>
       <span class="count">${n} spots</span>
     </button>`;
   }).join('');
@@ -6123,7 +6123,7 @@ function openSpot(id){
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} 숙소 최저가</p>
         <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기 (아고다)</a>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${s.checkedBy && s.checkedBy !== '현지 체크 대기' ? esc(s.checkedBy) : '영업시간·브레이크타임은 Google Maps 정보 기준'} · 방문 전 구글맵·Zalo로 영업 여부를 다시 확인해 주세요.</p>
