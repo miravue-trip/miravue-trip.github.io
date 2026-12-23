@@ -411,9 +411,10 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
-/* ---------- 도쿄·오사카 숙소 Best 5 (네이버 여행 커넥트) ---------- */
-.hotel-tabs{display:flex; gap:6px; margin:0 0 10px; padding:4px; background:var(--cream); border:1px solid var(--line2); border-radius:14px}
-.hotel-tab{flex:1 1 0; min-height:38px; padding:8px 10px; border:none; border-radius:11px; background:transparent; color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:background .18s, color .18s, box-shadow .18s}
+/* ---------- 일본 추천 숙소 (도시 탭 · 네이버 여행 커넥트) ---------- */
+.hotel-tabs{display:flex; gap:6px; margin:0 0 10px; padding:4px; background:var(--cream); border:1px solid var(--line2); border-radius:14px; overflow-x:auto; scrollbar-width:none}
+.hotel-tabs::-webkit-scrollbar{display:none}
+.hotel-tab{flex:1 0 auto; min-width:84px; min-height:38px; padding:8px 12px; border:none; border-radius:11px; background:transparent; color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:background .18s, color .18s, box-shadow .18s}
 .hotel-tab[aria-selected="true"]{background:#fff; color:var(--green); box-shadow:var(--shadow-sm)}
 .hotel-tab:focus-visible{outline:2px solid var(--green); outline-offset:2px}
 .hotel-list{display:flex; gap:10px; margin:0 -2px; padding:2px 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
@@ -780,7 +781,7 @@ img{display:block}
   .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-/* ≥1024px: 도쿄 숙소 Best 5 — 5열 가로 배치 */
+/* ≥1024px: 일본 추천 숙소 — 5열 가로 배치 */
 @media (min-width: 1024px){
   .hotel-list{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
@@ -1002,12 +1003,12 @@ img{display:block}
     <section class="aff-block" id="sec-hotels">
       <div class="aff-head">
         <span class="aff-src src-naver">네이버 여행 커넥트</span>
-        <h2>🏨 도쿄·오사카 숙소 Best 5</h2><p>4성급 위주 · 평점 8.3~9.1 · 도시별 추천 호텔 5곳 최저가 비교</p>
+        <h2>🏨 일본 추천 숙소</h2><p>도쿄 · 오사카 — 도시를 골라 추천 호텔 최저가를 확인하세요</p>
       </div>
       <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
-      <div class="hotel-tabs" role="tablist" aria-label="도시별 숙소 Best 5">
-        <button class="hotel-tab active" id="hotelTab-tokyo" type="button" role="tab" aria-selected="true" aria-controls="hotelPanel-tokyo" onclick="switchHotelCity('tokyo')">🗼 도쿄 5곳</button>
-        <button class="hotel-tab" id="hotelTab-osaka" type="button" role="tab" aria-selected="false" aria-controls="hotelPanel-osaka" onclick="switchHotelCity('osaka')">🏯 오사카 5곳</button>
+      <div class="hotel-tabs" role="tablist" aria-label="도시별 추천 숙소">
+        <button class="hotel-tab active" id="hotelTab-tokyo" type="button" role="tab" aria-selected="true" aria-controls="hotelPanel-tokyo" data-city="tokyo" onclick="switchHotelCity('tokyo')">🗼 도쿄</button>
+        <button class="hotel-tab" id="hotelTab-osaka" type="button" role="tab" aria-selected="false" aria-controls="hotelPanel-osaka" data-city="osaka" onclick="switchHotelCity('osaka')">🏯 오사카</button>
       </div>
       <div class="hotel-panel" id="hotelPanel-tokyo" role="tabpanel" aria-labelledby="hotelTab-tokyo">
       <div class="hotel-list">
@@ -2802,14 +2803,13 @@ function switchTab(tab){
   if (tab === 'map'){ fitMapHeight(); ensureMap(); }
 }
 function switchHotelCity(city){
-  ['tokyo','osaka'].forEach(c => {
-    const tab = document.getElementById('hotelTab-' + c);
-    const panel = document.getElementById('hotelPanel-' + c);
-    if (!tab || !panel) return;
-    const on = c === city;
+  document.querySelectorAll('#sec-hotels .hotel-tab').forEach(tab => {
+    const on = tab.dataset.city === city;
     tab.setAttribute('aria-selected', on ? 'true' : 'false');
     tab.classList.toggle('active', on);
-    panel.hidden = !on;
+  });
+  document.querySelectorAll('#sec-hotels .hotel-panel').forEach(panel => {
+    panel.hidden = panel.id !== 'hotelPanel-' + city;
   });
 }
 function fitMapHeight(){
