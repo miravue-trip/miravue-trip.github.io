@@ -853,8 +853,7 @@ img{display:block}
       <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 영업시간·브레이크타임·가능 언어를 한눈에 보고, 일본어 문장·전화로 한 줄 문의까지.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
-        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
-        <button class="btn-hero market" onclick="switchTab('market')">🧳 숙소·준비물·할인 혜택 보기 →</button>
+        <button class="btn-hero market" onclick="switchTab('market')">🧳 추천 숙소·준비물 보기 →</button>
       </div>
     </div>
 
@@ -904,22 +903,14 @@ img{display:block}
     </section>
 
     <section class="section">
-      <button class="market-cta" type="button" onclick="switchTab('market')">
-        <span class="market-cta-ico" aria-hidden="true">🧳</span>
-        <span class="market-cta-txt"><b>숙소·준비물·할인 혜택 보기</b><small>아고다 동네별 숙소 최저가 · 쿠팡·네이버 준비물·패키지 모음</small></span>
-        <span class="market-cta-arrow" aria-hidden="true">→</span>
-      </button>
-    </section>
-
-    <section class="section">
       <div class="agoda-banner">
-        <span class="tag">AGODA · 제휴</span>
-        <b>이 동네 숙소 최저가 보기</b>
-        <p>시부야·신주쿠·아사쿠사·긴자·도쿄역·오사카·교토·후쿠오카·삿포로·오키나와 — 아고다 일본 숙소 가격을 비교해 보세요.</p>
+        <span class="tag">AGODA · 쿠팡 · 네이버 제휴</span>
+        <b>숙소 최저가 · 준비물 한 번에</b>
+        <p>시부야·신주쿠·아사쿠사·긴자·도쿄역·오사카·교토·후쿠오카·삿포로·오키나와 — 아고다 일본 숙소 가격을 비교하고, 쿠팡·네이버 준비물과 패키지도 ‘준비물/숙소’ 탭에서 한 번에 보세요.</p>
         <p class="aff-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
         <div class="row">
-          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
-          <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=5085" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
+          <button class="alt" onclick="switchTab('market')">숙소·준비물 전체 보기 →</button>
         </div>
       </div>
     </section>
@@ -1004,7 +995,7 @@ img{display:block}
     <div class="market-head">
       <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
       <h1>일본 준비물 &amp; 숙소</h1>
-      <p>우천·장마 대비 꿀템부터 동네별 숙소 최저가까지 한 번에.</p>
+      <p>우천·장마 대비 꿀템부터 도시별 숙소 최저가까지 한 번에.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
 
@@ -1221,7 +1212,7 @@ img{display:block}
         </a>
       </div>
       </div>
-      <p class="hotel-empty" id="hotelCityEmpty" hidden>준비 중이에요 — 아래 동네 최저가에서 확인해 보세요</p>
+      <p class="hotel-empty" id="hotelCityEmpty" hidden>준비 중이에요 — 아래 도시별 최저가에서 확인해 보세요</p>
       <p class="disclosure-line" id="hotelCityFootnote" style="margin-top:6px">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
       <p class="disclosure-line travel">이 섹션은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
@@ -1229,10 +1220,10 @@ img{display:block}
     <section class="aff-block" id="sec-stay">
       <div class="aff-head">
         <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 일본 숙소 최저가 보기</h2><p>도시를 고르면 동네별 아고다 최저가로 이동 · 도쿄·오사카·교토·후쿠오카·삿포로·오키나와</p>
+        <h2>🏨 일본 숙소 최저가 보기</h2><p>도시를 고르면 아고다 최저가로 이동 · 도쿄·오사카·교토·후쿠오카·삿포로·오키나와</p>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-      <div class="stay-chips" id="stayCityFilter" role="tablist" aria-label="도시별 동네 숙소"></div>
+      <div class="stay-chips" id="stayCityFilter" role="tablist" aria-label="도시별 숙소"></div>
       <div class="region-aff-list" id="stayList"></div>
       <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
@@ -1311,13 +1302,12 @@ img{display:block}
    ===================================================================== */
 const AFFILIATE_LINKS = {
   "agoda": {
-    "shibuya": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085",
-    "tokyo": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=5085",
-    "osaka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9590",
-    "kyoto": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1784",
-    "fukuoka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16527",
-    "sapporo": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3435",
-    "okinawa": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=717899"
+    "tokyo": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=5085",
+    "osaka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9590",
+    "kyoto": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=1784",
+    "fukuoka": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16527",
+    "sapporo": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3435",
+    "okinawa": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=717899"
   },
   "coupang": {
     "raincoat": "https://link.coupang.com/a/jDyWPN6p64",
@@ -2987,7 +2977,7 @@ function applyStayCity(){
     if (foot) foot.hidden = !any;
     sec.classList.toggle('is-all', city === 'all');
   }
-  // 2) 동네별 최저가(아고다) — 도시에 속한 동네 행만 표시
+  // 2) 도시별 최저가(아고다) — 선택한 도시 행만 표시
   document.querySelectorAll('#stayList .region-aff').forEach(row => {
     row.hidden = !(city === 'all' || row.dataset.city === city);
   });
@@ -3009,8 +2999,8 @@ function updateStayNudge(){
   if (city === 'all'){ n.hidden = true; return; }
   const c = STAY_CITY_MAP[city];
   const sum = cityHotelSummary(city);
-  document.getElementById('stayNudgeTitle').textContent = sum ? `🏨 ${c.name} 추천 숙소` : `🏨 ${c.name} 동네 숙소 최저가`;
-  document.getElementById('stayNudgeSub').textContent = sum ? sum.sub : '추천 숙소 카드는 준비 중 · 동네별 최저가에서 확인해 보세요';
+  document.getElementById('stayNudgeTitle').textContent = sum ? `🏨 ${c.name} 추천 숙소` : `🏨 ${c.name} 숙소 최저가`;
+  document.getElementById('stayNudgeSub').textContent = sum ? sum.sub : '추천 숙소 카드는 준비 중 · 도시별 최저가에서 확인해 보세요';
   n.hidden = false;
 }
 function goCityStay(){
@@ -3299,7 +3289,7 @@ function openSpot(id){
   const s = spotById(id); if (!s) return;
   state.currentSpot = id;
   const r = REGION_MAP[s.region], c = CATS[s.category];
-  const isAgg = !!AFFILIATE_LINKS.agoda[s.region];
+  const cityKey = REGION_CITY[s.region] || 'tokyo';
   const panel = document.getElementById('spotSheetPanel');
   panel.innerHTML = `
     <div class="detail-hero">
@@ -3337,7 +3327,7 @@ function openSpot(id){
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 일본픽 숙소 최저가</p>
         <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', cityKey))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
@@ -3609,12 +3599,13 @@ function renderMarket(){
       <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
     </div>`).join('');
 
-  // 숙소 (아고다 · 동네별 — 도시 필터용 data-city 포함)
-  const stay = REGIONS.filter(r => r.id !== 'all').map(r => {
-    const n = SPOTS.filter(s => s.region === r.id).length;
-    return `<div class="region-aff" data-city="${REGION_CITY[r.id] || 'all'}">
-      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
-      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+  // 숙소 (아고다 · 도시별 1버튼 — 도시 필터용 data-city 포함)
+  const stay = STAY_CITIES.filter(c => c.id !== 'all').map(c => {
+    const regs = REGIONS.filter(r => r.id !== 'all' && REGION_CITY[r.id] === c.id).map(r => r.short || r.name);
+    const n = SPOTS.filter(s => REGION_CITY[s.region] === c.id).length;
+    return `<div class="region-aff" data-city="${c.id}">
+      <div class="l"><span class="e">${c.emoji}</span><span>${c.name}<small>${regs.join(' · ')} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', c.id, '최저가 보기', 'agoda')}
     </div>`;
   }).join('');
   document.getElementById('stayList').innerHTML = stay;

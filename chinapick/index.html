@@ -852,8 +852,7 @@ img{display:block}
       <p class="sub">현지 대표 스팟 + 실전 체크 — 상하이 · 칭다오 · 베이징 · 장가계 · 샤먼 30곳. 영업시간·가는 법·지도/결제 팁을 한눈에 보고, 고덕지도(Amap)로 바로 찾아가요.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
-        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
-        <button class="btn-hero market" onclick="switchTab('market')">🧳 준비물·여행 혜택 보기 →</button>
+        <button class="btn-hero market" onclick="switchTab('market')">🧳 추천 숙소·준비물 보기 →</button>
       </div>
     </div>
 
@@ -1106,27 +1105,27 @@ const AFFILIATE_LINKS = {
   // ── 1) 아고다 파트너스 (도시 공식 city 코드 · 2026-12-24 아고다 검색에서 실제 확인) ──
   //    상하이 3987 · 칭다오 12411 · 베이징 1569 · 장가계 79797 · 샤먼 4191
   agoda: {
-    shanghai: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
-    qingdao: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
-    beijing: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
-    zhangjiajie: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
-    xiamen: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
-    "sh-bund": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
-    "sh-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
-    "sh-puxi": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
-    "sh-french": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
-    "qd-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
-    "qd-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
-    "qd-beer": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
-    "bj-center": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
-    "bj-west": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
-    "bj-greatwall": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
-    "zj-city": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
-    "zj-park": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
-    "zj-east": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
-    "xm-island": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
-    "xm-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
-    "xm-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191"
+    shanghai: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3987",
+    qingdao: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=12411",
+    beijing: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=1569",
+    zhangjiajie: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=79797",
+    xiamen: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=4191",
+    "sh-bund": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3987",
+    "sh-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3987",
+    "sh-puxi": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3987",
+    "sh-french": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=3987",
+    "qd-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=12411",
+    "qd-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=12411",
+    "qd-beer": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=12411",
+    "bj-center": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=1569",
+    "bj-west": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=1569",
+    "bj-greatwall": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=1569",
+    "zj-city": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=79797",
+    "zj-park": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=79797",
+    "zj-east": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=79797",
+    "xm-island": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=4191",
+    "xm-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=4191",
+    "xm-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=4191"
   },
 
   // ── 2) 쿠팡 파트너스 (공용 여행 준비물 — 검증된 단축 링크 재사용) ──────────
@@ -2229,7 +2228,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "",
+    "photoNote": "Wikimedia Commons · 江上清风1961 · CC BY 3.0",
     "editor": false,
     "verifiedAt": "2026-12-23",
     "localTip": "",
@@ -2248,7 +2247,7 @@ const SPOTS = [
     "desc": "계곡을 따라 봉우리 그림이 이어지는 구간. 관광 열차를 타고 오르내리거나 걸어서 둘러본다.",
     "hours": "매일 07:30–17:30",
     "tip": "고덕지도 '十里画廊' · 관광 열차 왕복권은 현장 구매",
-    "photo": ""
+    "photo": "photos/shili-gallery.jpg"
   },
   {
     "badge": "Verified",

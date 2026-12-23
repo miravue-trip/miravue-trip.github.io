@@ -828,8 +828,7 @@ img{display:block}
       <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 방콕 20곳 · 파타야 · 치앙마이 · 푸켓 21곳, 태국 4개 도시 41곳. 영업시간·브레이크타임·가능 언어를 한눈에 보고, LINE·전화로 한 줄 문의까지.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
-        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
-        <button class="btn-hero market" onclick="switchTab('market')">🧳 숙소·준비물·할인 혜택 보기 →</button>
+        <button class="btn-hero market" onclick="switchTab('market')">🧳 추천 숙소·준비물 보기 →</button>
       </div>
     </div>
 
@@ -884,22 +883,14 @@ img{display:block}
     </section>
 
     <section class="section">
-      <button class="market-cta" type="button" onclick="switchTab('market')">
-        <span class="market-cta-ico" aria-hidden="true">🧳</span>
-        <span class="market-cta-txt"><b>숙소·준비물·할인 혜택 보기</b><small>아고다 동네별 숙소 최저가 · 쿠팡·네이버 준비물·패키지 모음</small></span>
-        <span class="market-cta-arrow" aria-hidden="true">→</span>
-      </button>
-    </section>
-
-    <section class="section">
       <div class="agoda-banner">
-        <span class="tag">AGODA · 제휴</span>
-        <b>이 동네 숙소 최저가 보기</b>
-        <p>시암·아속·짜오프라야·카오산·아리 — 아고다 방콕에서 숙소 가격을 비교하고, 파타야·치앙마이·푸켓은 '동네별로 고르기'에서 골라 보세요.</p>
+        <span class="tag">AGODA · 쿠팡 · 네이버 제휴</span>
+        <b>숙소 최저가 · 준비물 한 번에</b>
+        <p>시암·아속·짜오프라야·카오산·아리 — 아고다 방콕 숙소 가격을 비교하고, 파타야·치앙마이·푸켓 숙소와 쿠팡·네이버 준비물은 ‘준비물/숙소’ 탭에서 골라 보세요.</p>
         <p class="aff-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
         <div class="row">
-          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
-          <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
+          <button class="alt" onclick="switchTab('market')">숙소·준비물 전체 보기 →</button>
         </div>
       </div>
     </section>
@@ -1085,26 +1076,26 @@ const AFFILIATE_LINKS = {
   // ── 1) 아고다 파트너스 (도시 공식 city 코드 · 지역별 버튼은 도시 검색으로 이동) ──
   //    방콕 9395 · 파타야 8584 · 치앙마이 7401 · 푸켓 16056 (2026-12-24 아고다 검색에서 실제 확인)
   agoda: {
-    bangkok: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    pattaya: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=8584",
-    chiangmai: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=7401",
-    phuket: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16056",
-    siam: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    asok: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    river: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    kaosan: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    ari: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=9395",
-    "pattaya-naklua": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=8584",
-    "pattaya-central": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=8584",
-    "pattaya-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=8584",
-    "cm-doi": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=7401",
-    "cm-oldcity": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=7401",
-    "cm-nimman": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=7401",
-    "cm-market": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=7401",
-    "ph-patong": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16056",
-    "ph-oldtown": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16056",
-    "ph-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16056",
-    "ph-cape": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16056"
+    bangkok: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    pattaya: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=8584",
+    chiangmai: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=7401",
+    phuket: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16056",
+    siam: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    asok: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    river: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    kaosan: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    ari: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=9395",
+    "pattaya-naklua": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=8584",
+    "pattaya-central": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=8584",
+    "pattaya-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=8584",
+    "cm-doi": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=7401",
+    "cm-oldcity": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=7401",
+    "cm-nimman": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=7401",
+    "cm-market": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=7401",
+    "ph-patong": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16056",
+    "ph-oldtown": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16056",
+    "ph-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16056",
+    "ph-cape": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16056"
   },
 
   // ── 2) 쿠팡 파트너스 (공용 여행 준비물 — 검증된 단축 링크 재사용) ──────────
@@ -2257,7 +2248,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "",
+    "photoNote": "Wikimedia Commons · Anthony Hayes · CC BY-SA 3.0 (영상 프레임)",
     "editor": false,
     "verifiedAt": "2026-12-23",
     "localTip": "",
@@ -2267,7 +2258,7 @@ const SPOTS = [
     "address": "Thepprasit Rd, Pattaya City, Bang Lamung, Chon Buri",
     "desc": "텝쁘라싯 도로변의 대형 야시장. 꼬치·해산물·과일·옷까지 노점이 길게 늘어서고, 주말 저녁에 가장 붐빈다.",
     "hours": "매일 17:00–23:00",
-    "photo": ""
+    "photo": "photos/thepprasit-night-market.jpg"
   },
   {
     "id": "nong-nooch-garden",

@@ -424,7 +424,7 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
-/* 동네별 숙소 최저가 — 도시 필터 칩 */
+/* 도시별 숙소 최저가 — 도시 필터 칩 */
 .stay-area-chips{padding:0 0 10px; gap:7px}
 .stay-area-chips .chip{font-size:11.5px; padding:6px 11px; background:#FFFDF9}
 .stay-area-chips .chip.active{background:#3C4E9A; border-color:#3C4E9A; color:#fff; box-shadow:0 4px 12px rgba(60,78,154,.25)}
@@ -858,8 +858,7 @@ img{display:block}
       <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 다낭·호이안 35곳 + 호치민 20곳 + 하노이·나트랑·푸꾸옥 45곳, 베트남 100곳. 영업시간·브레이크타임·가능 언어를 한눈에 보고, Zalo·메신저로 한 줄 문의까지.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
-        <button class="btn-hero ghost" onclick="switchTab('map')">🗺️ 지도로 보기</button>
-        <button class="btn-hero market" onclick="switchTab('market')">🧳 숙소·준비물·할인 혜택 보기 →</button>
+        <button class="btn-hero market" onclick="switchTab('market')">🧳 추천 숙소·준비물 보기 →</button>
       </div>
     </div>
 
@@ -914,22 +913,14 @@ img{display:block}
     </section>
 
     <section class="section">
-      <button class="market-cta" type="button" onclick="switchTab('market')">
-        <span class="market-cta-ico" aria-hidden="true">🧳</span>
-        <span class="market-cta-txt"><b>숙소·준비물·할인 혜택 보기</b><small>아고다 동네별 숙소 최저가 · 쿠팡·네이버 준비물·패키지 모음</small></span>
-        <span class="market-cta-arrow" aria-hidden="true">→</span>
-      </button>
-    </section>
-
-    <section class="section">
       <div class="agoda-banner">
-        <span class="tag">AGODA · 제휴</span>
-        <b>이 동네 숙소 최저가 보기</b>
-        <p>미케비치·한시장·안트엉·선짜·호이안·동커이·벤탄·타오디엔·푸미흥, 하노이 올드쿼터·서호, 나트랑 쩐푸 해변, 푸꾸옥 즈엉동·롱비치·선셋타운·그랜드월드 — 아고다 베트남 숙소 가격을 비교해 보세요.</p>
+        <span class="tag">AGODA · 쿠팡 · 네이버 제휴</span>
+        <b>숙소 최저가 · 준비물 한 번에</b>
+        <p>미케비치·한시장·안트엉·선짜·호이안·동커이·벤탄·타오디엔·푸미흥, 하노이 올드쿼터·서호, 나트랑 쩐푸 해변, 푸꾸옥 즈엉동·롱비치·선셋타운·그랜드월드 — 아고다 베트남 숙소 가격을 비교하고, 쿠팡·네이버 준비물과 패키지도 ‘준비물/숙소’ 탭에서 한 번에 보세요.</p>
         <p class="aff-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
         <div class="row">
-          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16440" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
-          <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16440" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
+          <button class="alt" onclick="switchTab('market')">숙소·준비물 전체 보기 →</button>
         </div>
       </div>
     </section>
@@ -1017,7 +1008,7 @@ img{display:block}
     <div class="market-head">
       <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
       <h1>베트남 준비물 &amp; 숙소</h1>
-      <p>베트남 추천 숙소부터 우기 대비 꿀템, 동네별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 동네별 숙소 링크도 추가했습니다.</p>
+      <p>베트남 추천 숙소부터 우기 대비 꿀템, 도시별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 도시별 숙소 링크도 추가했습니다.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
 
@@ -1184,7 +1175,7 @@ img{display:block}
     <section class="aff-block" id="sec-stay">
       <div class="aff-head">
         <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 이 동네 숙소 최저가 보기</h2><p id="stayHeadSub">동네를 고르면 아고다 최저가로 이동</p>
+        <h2>🏨 도시별 숙소 최저가 보기</h2><p id="stayHeadSub">도시를 고르면 아고다 최저가로 이동</p>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="chips stay-area-chips" id="stayAreaChips" role="group" aria-label="도시 필터"></div>
@@ -1265,34 +1256,16 @@ img{display:block}
    ★ 대가성 문구는 페이지 하단·각 제휴 영역에 이미 들어가 있습니다.
    ===================================================================== */
 const AFFILIATE_LINKS = {
-  // ── 1) 아고다 파트너스 (동네별 숙소 최저가) ─────────────────────────
-  // 예: https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946553&hl=ko-kr&city=16440
+  // ── 1) 아고다 파트너스 (도시별 숙소 최저가) ─────────────────────────
+  // 예: https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16440
   agoda: {
-    default: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16440",                                           // 다낭 전체 (Text Links 도구 생성)
-    mykhe:   "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=142798&pcs=5",                                    // 미케 비치 (My Khe Beach)
-    hancity: "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&hotelArea=94169&city=16440&pcs=5",                     // 하이쩌우 (Han Market·시내)
-    anthuong:"https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=24357&pcs=5",                                      // 박미안 비치 = 안트엉 (Bac My An Beach)
-    sontra:  "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=1519063&pcs=5",                                    // 선짜 야시장 (Son Tra Night Market)
-    hoian:   "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16552",                                           // 호이안
-    // ── 호치민 5개 동네 (city=13170) ──
-    dongkhoi:  "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
-    benthan:   "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
-    thaodien:  "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
-    district3: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
-    phumyhung: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=13170",
-    // ── 하노이 3개 동네 (city=2758) ──
-    "hn-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2758",
-    "hn-badinh": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2758",
-    "hn-tayho": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2758",
-    // ── 나트랑 3개 동네 (city=2679) ──
-    "nt-beach": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2679",
-    "nt-north": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2679",
-    "nt-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=2679",
-    // ── 푸꾸옥 4개 동네 (city=17188) ──
-    "pq-duongdong": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=17188",
-    "pq-center": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=17188",
-    "pq-south": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=17188",
-    "pq-north": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=17188"
+    // 도시별 숙소 검색 1개씩 — 아고다 파트너스 도시 코드 (cid=1982373 · miravue-trip.github.io 전용)
+    danang:   "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16440",  // 다낭
+    hoian:    "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=16552",  // 호이안
+    hcm:      "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=13170",  // 호치민
+    hanoi:    "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=2758",   // 하노이
+    nhatrang: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=2679",   // 나트랑
+    phuquoc:  "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1982373&hl=ko-kr&city=17188"   // 푸꾸옥
   },
 
   // ── 2) 쿠팡 파트너스 (다낭 우기·여행 필수템) ────────────────────────
@@ -1577,6 +1550,18 @@ const AREAS = [
   }
 ];
 const AREA_MAP = Object.fromEntries(AREAS.map(a => [a.id, a]));
+
+/* 아고다 도시별 숙소 검색 — 도시 1개당 버튼 1개 (동네별 중복 버튼 제거) */
+const AGODA_CITIES = [
+  { id:'danang',   area:'danang',   name:'다낭',   en:'Da Nang',     emoji:'🏖️', sub:'미케비치·한시장·안트엉·선짜' },
+  { id:'hoian',    area:'danang',   name:'호이안', en:'Hoi An',      emoji:'🏯', sub:'올드타운·안방 비치' },
+  { id:'hcm',      area:'hcm',      name:'호치민', en:'Ho Chi Minh', emoji:'🌆', sub:'동커이·벤탄·타오디엔·푸미흥' },
+  { id:'hanoi',    area:'hanoi',    name:'하노이', en:'Hanoi',       emoji:'🏛️', sub:'올드쿼터·서호' },
+  { id:'nhatrang', area:'nhatrang', name:'나트랑', en:'Nha Trang',   emoji:'🏖️', sub:'쩐푸 해변' },
+  { id:'phuquoc',  area:'phuquoc',  name:'푸꾸옥', en:'Phu Quoc',    emoji:'🌅', sub:'즈엉동·롱비치·선셋타운' }
+];
+const AGODA_CITY_MAP = Object.fromEntries(AGODA_CITIES.map(c => [c.id, c]));
+const REGION_TO_CITY = {mykhe:'danang', hancity:'danang', anthuong:'danang', sontra:'danang', hoian:'hoian', dongkhoi:'hcm', benthan:'hcm', thaodien:'hcm', district3:'hcm', phumyhung:'hcm', 'hn-old':'hanoi', 'hn-badinh':'hanoi', 'hn-tayho':'hanoi', 'nt-beach':'nhatrang', 'nt-north':'nhatrang', 'nt-south':'nhatrang', 'pq-duongdong':'phuquoc', 'pq-center':'phuquoc', 'pq-south':'phuquoc', 'pq-north':'phuquoc'};
 
 const CATS = {
   Restaurant:{emoji:'🍜', cls:'cat-rest'},
@@ -6096,7 +6081,7 @@ function openSpot(id){
   const s = spotById(id); if (!s) return;
   state.currentSpot = id;
   const r = REGION_MAP[s.region], c = CATS[s.category];
-  const isAgg = !!AFFILIATE_LINKS.agoda[s.region];
+  const cityKey = REGION_TO_CITY[s.region] || 'danang';
   const panel = document.getElementById('spotSheetPanel');
   panel.innerHTML = `
     <div class="detail-hero">
@@ -6134,7 +6119,7 @@ function openSpot(id){
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} 숙소 최저가</p>
         <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', cityKey))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${s.checkedBy && s.checkedBy !== '현지 체크 대기' ? esc(s.checkedBy) : '영업시간·브레이크타임은 Google Maps 정보 기준'} · 방문 전 구글맵·Zalo로 영업 여부를 다시 확인해 주세요.</p>
@@ -6469,20 +6454,20 @@ function setStayArea(id){
   renderStayList();
 }
 function renderStayList(){
-  const rows = REGIONS.filter(r => r.id !== 'all' && (state.stayArea === 'all' || r.area === state.stayArea));
-  const stay = rows.map(r => {
-    const n = SPOTS.filter(s => s.region === r.id).length;
+  const cities = AGODA_CITIES.filter(c => state.stayArea === 'all' || c.area === state.stayArea);
+  const stay = cities.map(c => {
+    const n = SPOTS.filter(s => REGION_TO_CITY[s.region] === c.id).length;
     return `<div class="region-aff">
-      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
-      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+      <div class="l"><span class="e">${c.emoji}</span><span>${c.name}<small>${c.en} · ${c.sub} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', c.id, '최저가 보기', 'agoda')}
     </div>`;
   }).join('');
   const list = document.getElementById('stayList');
-  if (list) list.innerHTML = stay || `<div class="stay-empty">이 도시의 동네별 숙소 링크는 준비 중이에요.</div>`;
+  if (list) list.innerHTML = stay || `<div class="stay-empty">이 도시의 숙소 링크는 준비 중이에요.</div>`;
   const sub = document.getElementById('stayHeadSub');
   if (sub) sub.textContent = state.stayArea === 'all'
-    ? `전체 도시 ${rows.length}개 동네 · 동네를 고르면 아고다 최저가로 이동`
-    : `${AREA_MAP[state.stayArea].name} ${rows.length}개 동네만 표시 · 동네를 고르면 아고다 최저가로 이동`;
+    ? `전체 ${cities.length}개 도시 · 도시를 고르면 아고다 최저가로 이동`
+    : `${AREA_MAP[state.stayArea].name} ${cities.length}개 도시만 표시 · 도시를 고르면 아고다 최저가로 이동`;
   // 베트남 추천 숙소 카드 — 도시 필터(data-area)로 같은 state.stayArea에 연동
   const cards = Array.from(document.querySelectorAll('#hotelList .nth-card'));
   let shown = 0;
