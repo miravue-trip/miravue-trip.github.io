@@ -309,6 +309,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 .footer-brand .brand-mark{width:28px; height:28px; border-radius:9px}
 .footer p{margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--muted)}
 .footer p.copy{margin-top:3px}
+/* ---------- 오류·정보 수정 제보 버튼 ---------- */
+.report-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding:9px 16px; border-radius:999px; border:1px solid var(--green); background:#fff; color:var(--green); font-size:12px; font-weight:700; line-height:1.2; text-decoration:none; letter-spacing:-.01em; box-shadow:0 2px 8px rgba(31,77,58,.08); transition:background .15s ease, color .15s ease, transform .15s ease}
+.report-btn:hover,.report-btn:focus-visible{background:var(--green); color:#fff; transform:translateY(-1px)}
+.report-btn:active{transform:none}
+.footer .report-btn{margin-top:14px}
 
 /* ---------- hub nav (도시 픽 전환) ---------- */
 :root{--hub-nav-h:46px}
@@ -642,6 +647,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
     </span>
     <p>베트남·방콕·타이베이·일본 여행 픽과 전 도시 인기 여행 패키지·준비물을 한곳에.</p>
     <p class="copy">© 2026 Miravue · 외부 링크는 새 창에서 열리며, 패키지 예약은 네이버 여행 커넥트에서 진행됩니다.</p>
+    <a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
   </footer>
 
 </div>
