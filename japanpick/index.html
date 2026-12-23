@@ -411,6 +411,27 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
+/* ---------- 도쿄·오사카 숙소 Best 5 (네이버 여행 커넥트) ---------- */
+.hotel-tabs{display:flex; gap:6px; margin:0 0 10px; padding:4px; background:var(--cream); border:1px solid var(--line2); border-radius:14px}
+.hotel-tab{flex:1 1 0; min-height:38px; padding:8px 10px; border:none; border-radius:11px; background:transparent; color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:background .18s, color .18s, box-shadow .18s}
+.hotel-tab[aria-selected="true"]{background:#fff; color:var(--green); box-shadow:var(--shadow-sm)}
+.hotel-tab:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+.hotel-list{display:flex; gap:10px; margin:0 -2px; padding:2px 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.hotel-list::-webkit-scrollbar{display:none}
+.hotel-card{flex:0 0 164px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FFFDF9; border:1px solid var(--line2); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:var(--shadow-sm); transition:transform .16s ease, box-shadow .16s ease}
+.hotel-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.hotel-card:active{transform:scale(.98)}
+.hotel-photo{position:relative; aspect-ratio:1/1; background:var(--cream); overflow:hidden}
+.hotel-photo img{width:100%; height:100%; object-fit:cover; transition:transform .25s ease}
+.hotel-card:hover .hotel-photo img{transform:scale(1.04)}
+.hotel-rank{position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; justify-content:center; min-width:23px; height:23px; padding:0 6px; border-radius:8px; background:rgba(31,77,58,.92); color:#fff; font-family:'Outfit',sans-serif; font-size:11.5px; font-weight:800; line-height:1; box-shadow:0 2px 6px rgba(20,30,20,.25)}
+.hotel-card:first-child .hotel-rank{background:var(--coral)}
+.hotel-body{display:flex; flex-direction:column; flex:1; padding:9px 10px 10px}
+.hotel-name{display:block; margin:0 0 3px; font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); word-break:keep-all}
+.hotel-meta{display:block; margin:0 0 2px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
+.hotel-meta .star{color:var(--gold)}
+.hotel-price{display:block; margin:0 0 7px; font-family:'Outfit','Noto Sans KR',sans-serif; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--coral-deep); line-height:1.2}
+.hotel-cta{display:inline-flex; align-items:center; justify-content:center; gap:3px; margin-top:auto; padding:6px 8px; border-radius:10px; background:var(--green); color:#fff; font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
 
 /* ---------- bottom nav ---------- */
 .tabbar{
@@ -734,6 +755,12 @@ img{display:block}
   .aff-head p{font-size:12px}
   .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
   .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .hotel-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; overflow:visible}
+  .hotel-card{flex:none}
+  .hotel-name{font-size:13.5px}
+  .hotel-meta{font-size:11px}
+  .hotel-price{font-size:16px}
+  .hotel-cta{font-size:11.5px}
 
   /* ---------- 상세 시트 ---------- */
   .sheet{max-width:560px}
@@ -752,6 +779,10 @@ img{display:block}
 @media (min-width: 1024px){
   .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* ≥1024px: 도쿄 숙소 Best 5 — 5열 가로 배치 */
+@media (min-width: 1024px){
+  .hotel-list{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -966,6 +997,148 @@ img{display:block}
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="region-aff-list" id="stayList"></div>
       <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="aff-block" id="sec-hotels">
+      <div class="aff-head">
+        <span class="aff-src src-naver">네이버 여행 커넥트</span>
+        <h2>🏨 도쿄·오사카 숙소 Best 5</h2><p>4성급 위주 · 평점 8.3~9.1 · 도시별 추천 호텔 5곳 최저가 비교</p>
+      </div>
+      <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
+      <div class="hotel-tabs" role="tablist" aria-label="도시별 숙소 Best 5">
+        <button class="hotel-tab active" id="hotelTab-tokyo" type="button" role="tab" aria-selected="true" aria-controls="hotelPanel-tokyo" onclick="switchHotelCity('tokyo')">🗼 도쿄 5곳</button>
+        <button class="hotel-tab" id="hotelTab-osaka" type="button" role="tab" aria-selected="false" aria-controls="hotelPanel-osaka" onclick="switchHotelCity('osaka')">🏯 오사카 5곳</button>
+      </div>
+      <div class="hotel-panel" id="hotelPanel-tokyo" role="tabpanel" aria-labelledby="hotelTab-tokyo">
+      <div class="hotel-list">
+        <a class="hotel-card" href="https://naver.me/5PWEvZCt" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/tokyo-sunshine-city-prince-hotel.jpg" alt="썬샤인 시티 프린스 호텔 야경" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">1</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">썬샤인 시티 프린스 호텔</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.6 / 10</span>
+            <span class="hotel-price">98,726원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/G5kGUIvC" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/tokyo-tobu-hotel-levant.jpg" alt="토부 호텔 레반트 도쿄 객실" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">2</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">토부 호텔 레반트 도쿄</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>9.0 / 10</span>
+            <span class="hotel-price">150,757원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/FP8Ecu9h" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/tokyo-hotel-montre-ginza.jpg" alt="호텔 몬토레 긴자 객실" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">3</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">호텔 몬토레 긴자</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.5 / 10</span>
+            <span class="hotel-price">165,433원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/IDkLXbwk" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/tokyo-hotel-villa-fontaine-grand-shioodome.jpg" alt="호텔 빌라 폰테인 그랜드 도쿄 - 시오도메 외관" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">4</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">호텔 빌라 폰테인 그랜드 도쿄 - 시오도메</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.6 / 10</span>
+            <span class="hotel-price">154,760원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/F8lk3BrG" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/tokyo-hotel-gracery-ginza.jpg" alt="호텔 그레이서리 긴자 외관" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">5</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">호텔 그레이서리 긴자</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.3 / 10</span>
+            <span class="hotel-price">134,748원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+      </div>
+      </div>
+      <div class="hotel-panel" id="hotelPanel-osaka" role="tabpanel" aria-labelledby="hotelTab-osaka" hidden>
+      <div class="hotel-list">
+        <a class="hotel-card" href="https://naver.me/xvCmOL0A" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/osaka-hotel-hankyu-respire.jpg" alt="호텔한큐레스파이어오사카 외관" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">1</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">호텔한큐레스파이어오사카</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.8 / 10</span>
+            <span class="hotel-price">156,094원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/xfbqfR5O" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/osaka-koko-hotel-namba-sennichimae.jpg" alt="KOKO 호텔 오사카 난바 센니치마에 객실" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">2</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">KOKO 호텔 오사카 난바 센니치마에</b>
+            <span class="hotel-meta">3성급 · <span class="star">★</span>8.6 / 10</span>
+            <span class="hotel-price">85,385원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/x7eN4rgD" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/osaka-apa-hotel-resort-namba-ekimae-tower.jpg" alt="APA 호텔 &amp; 리조트 오사카 난바 역앞 타워 야경" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">3</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">APA 호텔 &amp; 리조트 오사카 난바 역앞 타워</b>
+            <span class="hotel-meta">3성급 · <span class="star">★</span>8.3 / 10</span>
+            <span class="hotel-price">68,041원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/xxorQA4Q" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/osaka-dormy-inn-premium-namba.jpg" alt="도미 인 프리미엄 난바 내추럴 핫 스프링 로비" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">4</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">도미 인 프리미엄 난바 내추럴 핫 스프링</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.6 / 10</span>
+            <span class="hotel-price">97,392원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/xiLl95IG" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="hotels/osaka-hotel-vischio.jpg" alt="호텔 비슈치오 오사카 외관" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">5</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">호텔 비슈치오 오사카</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>9.1 / 10</span>
+            <span class="hotel-price">106,731원~</span>
+            <span class="hotel-cta">최저가 보기 →</span>
+          </div>
+        </a>
+      </div>
+      </div>
+      <p class="disclosure-line" style="margin-top:6px">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
+      <p class="disclosure-line travel">이 섹션은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-tours">
@@ -2627,6 +2800,17 @@ function switchTab(tab){
   });
   window.scrollTo({top:0, behavior:'instant'});
   if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+}
+function switchHotelCity(city){
+  ['tokyo','osaka'].forEach(c => {
+    const tab = document.getElementById('hotelTab-' + c);
+    const panel = document.getElementById('hotelPanel-' + c);
+    if (!tab || !panel) return;
+    const on = c === city;
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.classList.toggle('active', on);
+    panel.hidden = !on;
+  });
 }
 function fitMapHeight(){
   const tb = document.querySelector('.map-toolbar');
