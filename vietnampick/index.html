@@ -422,7 +422,12 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
-/* ---------- 나트랑 숙소 Best 5 (네이버 여행 커넥트) ---------- */
+/* 동네별 숙소 최저가 — 도시 필터 칩 */
+.stay-area-chips{padding:0 0 10px; gap:7px}
+.stay-area-chips .chip{font-size:11.5px; padding:6px 11px; background:#FFFDF9}
+.stay-area-chips .chip.active{background:#3C4E9A; border-color:#3C4E9A; color:#fff; box-shadow:0 4px 12px rgba(60,78,154,.25)}
+.stay-empty{padding:14px 12px; border-radius:14px; background:#FBF7EF; border:1px dashed var(--line); font-size:12px; font-weight:700; color:var(--muted); text-align:center}
+/* ---------- 베트남 추천 숙소 (네이버 여행 커넥트) ---------- */
 .nth-block{border-color:#CFE3D6; background:linear-gradient(180deg,#F4FAF6 0%,#FFFFFF 42%)}
 .nth-list{display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px; margin:0 -2px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
 .nth-list::-webkit-scrollbar{display:none}
@@ -770,6 +775,7 @@ img{display:block}
   .aff-head p{font-size:12px}
   .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
   .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .stay-area-chips{padding:0 0 10px}
   .nth-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; overflow:visible; padding:0; margin:0}
   .nth-card{max-width:none; min-width:0}
   .nth-name{font-size:13.5px}
@@ -957,7 +963,7 @@ img{display:block}
       </div>
     </div>
     <div class="nt-nudge" id="ntStayNudge" hidden>
-      <div class="nt-nudge-t"><b>🏨 나트랑 숙소 Best 5</b><small>아미아나 · 하바나 · 멜리아 빈펄 · 하얏트 · 더 아남 — 최저 64,038원~</small></div>
+      <div class="nt-nudge-t"><b>🏨 나트랑 추천 숙소</b><small>아미아나 · 하바나 · 멜리아 빈펄 · 하얏트 · 더 아남 — 최저 64,038원~</small></div>
       <button type="button" onclick="goNtHotels()">숙소 보기 →</button>
     </div>
     <div class="spot-list" id="spotList"></div>
@@ -998,18 +1004,19 @@ img{display:block}
     <div class="market-head">
       <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
       <h1>베트남 준비물 &amp; 숙소</h1>
-      <p>나트랑 숙소 Best 5부터 우기 대비 꿀템, 동네별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 동네별 숙소 링크도 추가했습니다.</p>
+      <p>베트남 추천 숙소부터 우기 대비 꿀템, 동네별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 동네별 숙소 링크도 추가했습니다.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
 
     <section class="aff-block nth-block" id="sec-nt-hotels">
       <div class="aff-head">
         <span class="aff-src src-naver">네이버 여행 커넥트</span>
-        <h2>🏨 나트랑 숙소 Best 5</h2><p>아미아나 리조트 · 하바나 · 멜리아 빈펄 깜라인 · 하얏트 리젠시 · 더 아남 깜란 | 5성급 · 최저 64,038원~</p>
+        <h2>🏨 베트남 추천 숙소</h2><p id="hotelHeadSub">나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 64,038원~</p>
       </div>
       <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
-      <div class="nth-list">
-        <article class="nth-card">
+      <div class="chips stay-area-chips" id="hotelAreaChips" role="group" aria-label="추천 숙소 도시 필터"></div>
+      <div class="nth-list" id="hotelList">
+        <article class="nth-card" data-area="nhatrang">
           <div class="nth-photo"><img src="hotels/nhatrang-amiana.jpg" alt="아미아나 리조트 나트랑 객실" width="800" height="600"></div>
           <div class="nth-body">
             <h3 class="nth-name">아미아나 리조트 나트랑</h3>
@@ -1018,7 +1025,7 @@ img{display:block}
             <a class="nth-go" href="https://naver.me/xy7ZSJqM" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
           </div>
         </article>
-        <article class="nth-card">
+        <article class="nth-card" data-area="nhatrang">
           <div class="nth-photo"><img src="hotels/nhatrang-havana.jpg" alt="하바나 나트랑 호텔 인피니티 풀" width="800" height="600"></div>
           <div class="nth-body">
             <h3 class="nth-name">하바나 나트랑 호텔</h3>
@@ -1027,7 +1034,7 @@ img{display:block}
             <a class="nth-go" href="https://naver.me/GgUnK2fi" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
           </div>
         </article>
-        <article class="nth-card">
+        <article class="nth-card" data-area="nhatrang">
           <div class="nth-photo"><img src="hotels/nhatrang-melia-vinpearl.jpg" alt="멜리아 빈펄 깜라인 비치 리조트 빌라와 수영장" width="800" height="600"></div>
           <div class="nth-body">
             <h3 class="nth-name">멜리아 빈펄 깜라인 비치 리조트</h3>
@@ -1036,7 +1043,7 @@ img{display:block}
             <a class="nth-go" href="https://naver.me/xcgGVWil" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
           </div>
         </article>
-        <article class="nth-card">
+        <article class="nth-card" data-area="nhatrang">
           <div class="nth-photo"><img src="hotels/nhatrang-hyatt.jpg" alt="하얏트 리젠시 나트랑 레이크뷰 객실" width="800" height="600"></div>
           <div class="nth-body">
             <h3 class="nth-name">하얏트 리젠시 나트랑</h3>
@@ -1045,7 +1052,7 @@ img{display:block}
             <a class="nth-go" href="https://naver.me/G3vETKIE" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
           </div>
         </article>
-        <article class="nth-card">
+        <article class="nth-card" data-area="nhatrang">
           <div class="nth-photo"><img src="hotels/nhatrang-anam.jpg" alt="더 아남 깜란 비치 레스토랑" width="800" height="600"></div>
           <div class="nth-body">
             <h3 class="nth-name">더 아남 깜란</h3>
@@ -1054,7 +1061,98 @@ img{display:block}
             <a class="nth-go" href="https://naver.me/xxorQpR2" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
           </div>
         </article>
+        <article class="nth-card" data-area="danang">
+          <div class="nth-photo"><img src="hotels/danang-melia-riverfront.jpg" alt="멜리아 빈펄 다낭 리버프런트 리버뷰 수영장" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">멜리아 빈펄 다낭 리버프런트</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.0 / 10</span></div>
+            <p class="nth-price">86,719원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/Fc6Jl5Sh" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="danang">
+          <div class="nth-photo"><img src="hotels/danang-shilla-monogram.jpg" alt="신라 모노그램 다낭 오션뷰 객실" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">신라 모노그램 다낭</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.1 / 10</span></div>
+            <p class="nth-price">136,082원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/5Ne2SMUI" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="danang">
+          <div class="nth-photo"><img src="hotels/danang-purama.jpg" alt="푸라마 리조트 다낭 로비 라운지" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">푸라마 리조트 다낭</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.0 / 10</span></div>
+            <p class="nth-price">152,091원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/G1p3CmSr" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="danang">
+          <div class="nth-photo"><img src="hotels/danang-hilton.jpg" alt="힐튼 다낭 로비 라운지" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">힐튼 다낭</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.0 / 10</span></div>
+            <p class="nth-price">105,397원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/5qLFdcWZ" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="danang">
+          <div class="nth-photo"><img src="hotels/danang-hyatt-regency.jpg" alt="하얏트 리젠시 다낭 리조트 앤드 스파 비치와 수영장" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">하얏트 리젠시 다낭 리조트 앤드 스파</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.8 / 10</span></div>
+            <p class="nth-price">204,122원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/xRgYS2Gc" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="phuquoc">
+          <div class="nth-photo"><img src="hotels/phuquoc-premier-emerald.jpg" alt="프리미어 레지던스 푸꾸옥 에메랄드 베이 욕실과 침실" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">프리미어 레지던스 푸꾸옥 에메랄드 베이 매니지드 바이 아코르</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.3 / 10</span></div>
+            <p class="nth-price">194,784원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/xSBhVB9O" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="phuquoc">
+          <div class="nth-photo"><img src="hotels/phuquoc-bestwestern-sonasea.jpg" alt="베스트 웨스턴 프리미어 소나씨 푸꾸옥 거실" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">베스트 웨스턴 프리미어 소나씨 푸꾸옥</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.6 / 10</span></div>
+            <p class="nth-price">177,440원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/5K6iE6rh" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="phuquoc">
+          <div class="nth-photo"><img src="hotels/phuquoc-crowne-plaza-starbay.jpg" alt="크라운 플라자 푸꾸옥 스타베이 호텔 전경" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">크라운 플라자 푸꾸옥 스타베이 바이 IHG</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.3 / 10</span></div>
+            <p class="nth-price">256,154원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/GUT29TQH" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="phuquoc">
+          <div class="nth-photo"><img src="hotels/phuquoc-novotel.jpg" alt="노보텔 푸 꾸옥 리조트 항공 전경" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">노보텔 푸 꾸옥 리조트</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.8 / 10</span></div>
+            <p class="nth-price">184,110원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/GzdAKdh5" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card" data-area="phuquoc">
+          <div class="nth-photo"><img src="hotels/phuquoc-vinpearl.jpg" alt="빈펄 리조트 &amp; 스파 푸꾸옥 로비 라운지" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">빈펄 리조트 &amp; 스파 푸꾸옥</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.8 / 10</span></div>
+            <p class="nth-price">258,822원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/FyACVAv1" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
       </div>
+      <div class="stay-empty" id="hotelEmpty" hidden>이 도시의 추천 숙소는 준비 중이에요. 다른 도시를 골라 보세요.</div>
       <p class="nth-note">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
       <p class="disclosure-line travel">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
@@ -1073,9 +1171,10 @@ img{display:block}
     <section class="aff-block" id="sec-stay">
       <div class="aff-head">
         <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 이 동네 숙소 최저가 보기</h2><p>동네를 고르면 아고다 최저가로 이동</p>
+        <h2>🏨 이 동네 숙소 최저가 보기</h2><p id="stayHeadSub">동네를 고르면 아고다 최저가로 이동</p>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="chips stay-area-chips" id="stayAreaChips" role="group" aria-label="도시 필터"></div>
       <div class="region-aff-list" id="stayList"></div>
       <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
@@ -5548,6 +5647,7 @@ const state = {
   category:'all',
   situations:new Set(),
   filterOpen:true,
+  stayArea:'all',
   mapArea:'all',
   mapRegion:'all',
   currentSpot:null,
@@ -5644,6 +5744,11 @@ function pickCardHTML(s){
    ===================================================================== */
 function switchTab(tab){
   state.tab = tab;
+  // 스팟 탭에서 보고 있던 도시를 '이 동네 숙소 최저가 보기' 필터에도 자동 연동 (전체면 전체)
+  if (tab === 'market'){
+    state.stayArea = (state.area && AREA_MAP[state.area]) ? state.area : 'all';
+    if (typeof renderStayChips === 'function'){ renderStayChips(); renderStayList(); }
+  }
   try{ if (history.replaceState) history.replaceState(null, '', '#' + tab); else location.hash = tab; }catch(e){}
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const v = document.getElementById('view-' + tab);
@@ -6312,15 +6417,9 @@ function renderMarket(){
       <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
     </div>`).join('');
 
-  // 숙소 (아고다 · 동네별)
-  const stay = REGIONS.filter(r => r.id !== 'all').map(r => {
-    const n = SPOTS.filter(s => s.region === r.id).length;
-    return `<div class="region-aff">
-      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
-      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
-    </div>`;
-  }).join('');
-  document.getElementById('stayList').innerHTML = stay;
+  // 숙소 (아고다 · 동네별) — 도시 필터(state.stayArea) 적용
+  renderStayChips();
+  renderStayList();
 
   // 링크 슬롯 상태 표시 (비어 있는 슬롯 개수 — 링크를 넣으면 자동으로 사라짐)
   const slotCount = s => Array.from(s.querySelectorAll('.aff-btn.slot')).length;
@@ -6333,6 +6432,56 @@ function renderMarket(){
     note.textContent = `제휴 링크 준비 중 ${n}개`;
     head.appendChild(note);
   });
+}
+
+/* 숙소 동네 목록 — 도시 필터 칩(전체 · 다낭·호이안 · 호치민 · 하노이 · 나트랑 · 푸꾸옥) */
+function renderStayChips(){
+  const html = AREAS.map(a =>
+    `<button type="button" class="chip ${state.stayArea === a.id ? 'active' : ''}" aria-pressed="${state.stayArea === a.id}" onclick="setStayArea('${a.id}')">${a.emoji} ${a.name}</button>`
+  ).join('');
+  ['stayAreaChips', 'hotelAreaChips'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+}
+function setStayArea(id){
+  state.stayArea = (id && AREA_MAP[id]) ? id : 'all';
+  renderStayChips();
+  renderStayList();
+}
+function renderStayList(){
+  const rows = REGIONS.filter(r => r.id !== 'all' && (state.stayArea === 'all' || r.area === state.stayArea));
+  const stay = rows.map(r => {
+    const n = SPOTS.filter(s => s.region === r.id).length;
+    return `<div class="region-aff">
+      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${r.en} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+    </div>`;
+  }).join('');
+  const list = document.getElementById('stayList');
+  if (list) list.innerHTML = stay || `<div class="stay-empty">이 도시의 동네별 숙소 링크는 준비 중이에요.</div>`;
+  const sub = document.getElementById('stayHeadSub');
+  if (sub) sub.textContent = state.stayArea === 'all'
+    ? `전체 도시 ${rows.length}개 동네 · 동네를 고르면 아고다 최저가로 이동`
+    : `${AREA_MAP[state.stayArea].name} ${rows.length}개 동네만 표시 · 동네를 고르면 아고다 최저가로 이동`;
+  // 베트남 추천 숙소 카드 — 도시 필터(data-area)로 같은 state.stayArea에 연동
+  const cards = Array.from(document.querySelectorAll('#hotelList .nth-card'));
+  let shown = 0;
+  cards.forEach(c => {
+    const on = (state.stayArea === 'all' || c.dataset.area === state.stayArea);
+    c.hidden = !on;
+    if (on) shown++;
+  });
+  const hList = document.getElementById('hotelList');
+  if (hList) hList.hidden = (shown === 0);
+  const hEmpty = document.getElementById('hotelEmpty');
+  if (hEmpty) hEmpty.hidden = (shown > 0);
+  const hSub = document.getElementById('hotelHeadSub');
+  if (hSub) hSub.textContent = state.stayArea === 'all'
+    ? `전체 ${shown}곳 · 나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 64,038원~`
+    : (shown
+        ? `${AREA_MAP[state.stayArea].name} 추천 숙소 ${shown}곳 · 최저가 보기 | 5성급`
+        : `${AREA_MAP[state.stayArea].name} 추천 숙소 · 준비 중 | 5성급`);
 }
 
 /* =====================================================================
