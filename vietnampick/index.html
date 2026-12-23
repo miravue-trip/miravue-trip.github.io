@@ -422,6 +422,28 @@ img{display:block}
 .region-aff .l .e{font-size:19px}
 .region-aff small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
 .aff-note{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55}
+/* ---------- 나트랑 숙소 Best 5 (네이버 여행 커넥트) ---------- */
+.nth-block{border-color:#CFE3D6; background:linear-gradient(180deg,#F4FAF6 0%,#FFFFFF 42%)}
+.nth-list{display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px; margin:0 -2px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.nth-list::-webkit-scrollbar{display:none}
+.nth-card{flex:0 0 66%; min-width:178px; max-width:236px; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line2); border-radius:16px; overflow:hidden; scroll-snap-align:start; box-shadow:0 4px 14px rgba(31,77,58,.07)}
+.nth-photo{position:relative; aspect-ratio:4/3; background:var(--cream); overflow:hidden}
+.nth-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.nth-body{padding:10px 10px 11px; display:flex; flex-direction:column; gap:5px; flex:1}
+.nth-name{margin:0; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink); word-break:keep-all}
+.nth-meta{display:flex; align-items:center; flex-wrap:wrap; gap:4px; font-size:10px; font-weight:800; color:var(--muted)}
+.nth-class{background:var(--green-soft); color:var(--green); padding:2px 6px; border-radius:7px}
+.nth-star{background:#FFF3DC; color:#A9640D; padding:2px 6px; border-radius:7px}
+.nth-price{margin-top:auto; font-size:14px; font-weight:900; color:var(--coral-deep); letter-spacing:-.02em; line-height:1.25}
+.nth-price small{font-size:10px; color:var(--muted); font-weight:600; margin-left:2px; letter-spacing:0}
+.nth-go{display:flex; align-items:center; justify-content:center; gap:4px; padding:8px 8px; border-radius:10px; background:var(--green); color:#fff; font-size:11.5px; font-weight:800; text-decoration:none; letter-spacing:-.01em; line-height:1.2}
+.nth-go:active{transform:scale(.98)}
+.nth-note{margin:10px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted); font-weight:600}
+.nt-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.nt-nudge .nt-nudge-t{min-width:0}
+.nt-nudge b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.nt-nudge small{display:block; margin-top:2px; font-size:10.5px; font-weight:600; opacity:.88; line-height:1.4}
+.nt-nudge button{flex:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:var(--coral); color:#fff; font-size:11.5px; font-weight:800; padding:8px 11px; white-space:nowrap; letter-spacing:-.01em}
 
 /* ---------- bottom nav ---------- */
 .tabbar{
@@ -635,7 +657,7 @@ img{display:block}
 .hub-nav a .flag{font-size:12.5px; line-height:1}
 .hub-nav a:hover{background:rgba(250,244,234,.16); opacity:1}
 .hub-nav a[aria-current="page"]{background:var(--ivory); color:var(--green); opacity:1; box-shadow:0 2px 8px rgba(0,0,0,.22)}
-#sec-stay, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
+#sec-stay, #sec-nt-hotels, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
 @media (max-width:359px){
   .hub-nav{padding:0 8px; gap:4px}
   .hub-nav a{padding:6px 9px; font-size:11.5px}
@@ -748,6 +770,12 @@ img{display:block}
   .aff-head p{font-size:12px}
   .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
   .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .nth-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; overflow:visible; padding:0; margin:0}
+  .nth-card{max-width:none; min-width:0}
+  .nth-name{font-size:13.5px}
+  .nt-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
+  .nt-nudge b{font-size:14px}
+  .nt-nudge small{font-size:11px}
 
   /* ---------- 상세 시트 ---------- */
   .sheet{max-width:560px}
@@ -766,6 +794,7 @@ img{display:block}
 @media (min-width: 1024px){
   .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nth-list{grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
 }
 </style>
 </head>
@@ -927,6 +956,10 @@ img{display:block}
         <div class="chips" id="sitChips"></div>
       </div>
     </div>
+    <div class="nt-nudge" id="ntStayNudge" hidden>
+      <div class="nt-nudge-t"><b>🏨 나트랑 숙소 Best 5</b><small>아미아나 · 하바나 · 멜리아 빈펄 · 하얏트 · 더 아남 — 최저 64,038원~</small></div>
+      <button type="button" onclick="goNtHotels()">숙소 보기 →</button>
+    </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
       <b>VietnamPick · 베트남픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
@@ -965,9 +998,66 @@ img{display:block}
     <div class="market-head">
       <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
       <h1>베트남 준비물 &amp; 숙소</h1>
-      <p>우기 대비 꿀템부터 동네별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 동네별 숙소 링크도 추가했습니다.</p>
+      <p>나트랑 숙소 Best 5부터 우기 대비 꿀템, 동네별 숙소 최저가, 다낭·호이안 인기 패키지까지 한 번에. 하노이·나트랑·푸꾸옥 동네별 숙소 링크도 추가했습니다.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+
+    <section class="aff-block nth-block" id="sec-nt-hotels">
+      <div class="aff-head">
+        <span class="aff-src src-naver">네이버 여행 커넥트</span>
+        <h2>🏨 나트랑 숙소 Best 5</h2><p>아미아나 리조트 · 하바나 · 멜리아 빈펄 깜라인 · 하얏트 리젠시 · 더 아남 깜란 | 5성급 · 최저 64,038원~</p>
+      </div>
+      <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
+      <div class="nth-list">
+        <article class="nth-card">
+          <div class="nth-photo"><img src="hotels/nhatrang-amiana.jpg" alt="아미아나 리조트 나트랑 객실" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">아미아나 리조트 나트랑</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.3 / 10</span></div>
+            <p class="nth-price">230,805원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/xy7ZSJqM" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card">
+          <div class="nth-photo"><img src="hotels/nhatrang-havana.jpg" alt="하바나 나트랑 호텔 인피니티 풀" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">하바나 나트랑 호텔</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.1 / 10</span></div>
+            <p class="nth-price">64,038원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/GgUnK2fi" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card">
+          <div class="nth-photo"><img src="hotels/nhatrang-melia-vinpearl.jpg" alt="멜리아 빈펄 깜라인 비치 리조트 빌라와 수영장" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">멜리아 빈펄 깜라인 비치 리조트</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.1 / 10</span></div>
+            <p class="nth-price">200,120원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/xcgGVWil" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card">
+          <div class="nth-photo"><img src="hotels/nhatrang-hyatt.jpg" alt="하얏트 리젠시 나트랑 레이크뷰 객실" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">하얏트 리젠시 나트랑</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 8.8 / 10</span></div>
+            <p class="nth-price">156,094원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/G3vETKIE" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+        <article class="nth-card">
+          <div class="nth-photo"><img src="hotels/nhatrang-anam.jpg" alt="더 아남 깜란 비치 레스토랑" width="800" height="600"></div>
+          <div class="nth-body">
+            <h3 class="nth-name">더 아남 깜란</h3>
+            <div class="nth-meta"><span class="nth-class">5성급</span><span class="nth-star">★ 9.3 / 10</span></div>
+            <p class="nth-price">202,788원~<small>1박 최저가</small></p>
+            <a class="nth-go" href="https://naver.me/xxorQpR2" target="_blank" rel="sponsored noopener noreferrer">최저가 보기 ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="nth-note">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-23) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
+      <p class="disclosure-line travel">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
 
     <section class="aff-block" id="sec-goods">
       <div class="aff-head">
@@ -5582,6 +5672,10 @@ function scrollToId(id){
     if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
   }, 60);
 }
+function goNtHotels(){
+  switchTab('market');
+  scrollToId('sec-nt-hotels');
+}
 
 function renderHome(){
   // 오늘의 픽 (editor)
@@ -5736,6 +5830,8 @@ function filterSummaryPrefix(){
 }
 function renderSpotList(){
   const list = filteredSpots();
+  const nudge = document.getElementById('ntStayNudge');
+  if (nudge) nudge.hidden = !(state.area === 'nhatrang' || state.region === 'nt-beach' || state.region === 'nt-north' || state.region === 'nt-south');
   const rc = document.getElementById('resultCount');
   const el = document.getElementById('spotList');
   if (!list.length){
