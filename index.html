@@ -264,6 +264,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 .pkg-page-btn:active:not(:disabled){transform:scale(.97)}
 .pkg-page-btn:disabled{opacity:.35; cursor:default; box-shadow:none}
 .pkg-page-status{min-width:52px; text-align:center; font-family:'Outfit','Noto Sans KR',sans-serif; font-size:13px; font-weight:800; letter-spacing:.03em; color:var(--ink2)}
+.pkg-empty-cn{grid-column:1/-1; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:20px 18px; border:1px dashed var(--line); border-radius:var(--radius); background:var(--paper); box-shadow:var(--shadow-sm)}
+.pkg-empty-cn .pkg-empty-ico{font-size:34px; line-height:1; flex:none}
+.pkg-empty-cn .pkg-empty-txt{flex:1; min-width:180px}
+.pkg-empty-cn b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; color:var(--ink)}
+.pkg-empty-cn p{margin:5px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink2); font-weight:600}
+.pkg-empty-btn{flex:none; display:inline-flex; align-items:center; gap:6px; padding:11px 15px; border-radius:12px; background:var(--green); color:#fff; font-size:12.5px; font-weight:800; text-decoration:none; box-shadow:0 6px 16px rgba(31,77,58,.22); white-space:nowrap}
+.pkg-empty-btn:hover{background:var(--green2)}
 .pkg-chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
 .pkg-chip{display:inline-flex; align-items:center; gap:4px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink2); font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; box-shadow:var(--shadow-sm); transition:background .18s, color .18s, border-color .18s}
 .pkg-chip:hover{border-color:var(--coral); color:var(--coral-deep)}
@@ -564,8 +571,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
 
         <!-- 중국픽 LIVE · 5개 도시 -->
         <article class="city-card live">
-          <div class="city-media soon-media china" aria-hidden="true">
-            <span class="soon-emoji">🏮</span>
+          <div class="city-media">
+            <img src="chinapick/photos/the-bund.jpg" alt="상하이 와이탄 야경 (중국 여행 픽)" loading="lazy">
             <span class="badge live-badge"><i aria-hidden="true"></i>LIVE</span>
           </div>
           <div class="city-body">
@@ -599,6 +606,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
         <button class="pkg-chip" type="button" data-country="vietnam"><span class="flag" aria-hidden="true">🇻🇳</span> 베트남</button>
         <button class="pkg-chip" type="button" data-country="bangkok"><span class="flag" aria-hidden="true">🇹🇭</span> 태국</button>
         <button class="pkg-chip" type="button" data-country="taipei"><span class="flag" aria-hidden="true">🇹🇼</span> 대만</button>
+        <button class="pkg-chip" type="button" data-country="china"><span class="flag" aria-hidden="true">🇨🇳</span> 중국</button>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="pkg-grid" id="pkgGrid"></div>
@@ -623,7 +631,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
           <a class="mb-link" href="https://miravue-trip.github.io/vietnampick/#market"><span class="mb-flag" aria-hidden="true">🇻🇳</span><span class="mb-txt"><b>베트남</b><small>다낭·호이안·호치민 숙소·준비물 →</small></span></a>
           <a class="mb-link" href="https://miravue-trip.github.io/bangkokpick/#market"><span class="mb-flag" aria-hidden="true">🇹🇭</span><span class="mb-txt"><b>태국</b><small>방콕·파타야·치앙마이·푸켓 숙소·준비물 →</small></span></a>
           <a class="mb-link" href="https://miravue-trip.github.io/taipeipick/#market"><span class="mb-flag" aria-hidden="true">🇹🇼</span><span class="mb-txt"><b>대만</b><small>타이베이 숙소·준비물 →</small></span></a>
-          <a class="mb-link" href="https://miravue-trip.github.io/chinapick/#market"><span class="mb-flag" aria-hidden="true">🇨🇳</span><span class="mb-txt"><b>중국</b><small>상하이·칭다오·베이징·장가계·샤먼 준비물 →</small></span></a>
+          <a class="mb-link" href="https://miravue-trip.github.io/chinapick/#market"><span class="mb-flag" aria-hidden="true">🇨🇳</span><span class="mb-txt"><b>중국</b><small>상하이·칭다오·베이징·장가계·샤먼 숙소·준비물 →</small></span></a>
         </div>
       </div>
     </section>
@@ -914,11 +922,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral); outline-off
     const start = (page - 1) * PAGE_SIZE;
     grid.innerHTML = list.length
       ? list.slice(start, start + PAGE_SIZE).map(cardHTML).join('')
-      : '<p class="pkg-note" style="grid-column:1/-1">등록된 패키지가 없어요. 곧 새 패키지를 올릴게요.</p>';
+      : (country === 'china'
+        ? '<div class="pkg-empty-cn">'
+          + '<span class="pkg-empty-ico" aria-hidden="true">🇨🇳</span>'
+          + '<div class="pkg-empty-txt"><b>중국 여행 패키지는 준비 중이에요</b>'
+          + '<p>위 중국픽에서 5개 도시 스팟·지도·결제 팁을 먼저 보실 수 있어요.</p></div>'
+          + '<a class="pkg-empty-btn" href="https://miravue-trip.github.io/chinapick/">중국픽 열기 <span aria-hidden="true">→</span></a>'
+          + '</div>'
+        : '<p class="pkg-note" style="grid-column:1/-1">등록된 패키지가 없어요. 곧 새 패키지를 올릴게요.</p>');
     status.textContent = page + " / " + total;
     prevBtn.disabled = page <= 1;
     nextBtn.disabled = page >= total;
-    pager.hidden = false;
+    pager.hidden = !list.length;
     pager.dataset.page = String(page);
     pager.dataset.total = String(total);
     pager.dataset.country = country;

@@ -832,7 +832,7 @@ img{display:block}
       </div>
       <div>
         <div class="brand-name">ChinaPick<span class="dot">.</span></div>
-        <div class="brand-sub">상하이 · 칭다오 · 베이징 · 장가계 · 샤먼 30곳</div>
+        <div class="brand-sub">중국 5개 도시 실전 가이드</div>
       </div>
     </div>
     <button class="top-pill" onclick="switchTab('map')" aria-label="지도 열기"><span class="flag">📍</span> 중국 5개 도시</button>
@@ -843,7 +843,7 @@ img{display:block}
   <section class="view active" id="view-home" aria-label="홈">
     <!-- ================= 상단 경제적 이해관계 고지 ================= -->
     <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
-      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트</b> 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받습니다.</p>
+      <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 구매·예약 시 일정액의 수수료를 제공받습니다.</p>
     </div>
 
     <div class="hero">
@@ -932,7 +932,7 @@ img{display:block}
     <section class="section">
       <button class="market-cta" type="button" onclick="switchTab('market')">
         <span class="market-cta-ico" aria-hidden="true">🧳</span>
-        <span class="market-cta-txt"><b>준비물·여행 혜택 보기</b><small>쿠팡·네이버 쇼핑 준비물 모음 · 도시별 숙소 링크는 순차 추가</small></span>
+        <span class="market-cta-txt"><b>준비물·여행 혜택 보기</b><small>쿠팡·네이버 쇼핑 준비물 모음 · 아고다 도시별 숙소 최저가</small></span>
         <span class="market-cta-arrow" aria-hidden="true">→</span>
       </button>
     </section>
@@ -940,6 +940,7 @@ img{display:block}
     <div class="disclosure-box">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.<br>
+      숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.<br>
       스팟 영업시간·휴무·입장료는 2026-12-23 기준 공개 정보로 정리했습니다. 방문 전 고덕지도·구글맵으로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
@@ -1024,7 +1025,7 @@ img{display:block}
     <section class="aff-block" id="sec-stay">
       <div class="aff-head">
         <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 중국 숙소 최저가 보기 (준비 중)</h2><p id="stayHeadSub">도시를 고르면 동네별 숙소 목록으로 이동</p>
+        <h2>🏨 중국 숙소 최저가 보기</h2><p id="stayHeadSub">도시를 고르면 아고다 최저가로 이동</p>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="chips stay-area-chips" id="stayAreaChips" role="group" aria-label="도시 필터"></div>
@@ -1102,8 +1103,31 @@ img{display:block}
    ★ 대가성 문구는 페이지 하단·각 제휴 영역에 이미 들어가 있습니다.
    ===================================================================== */
 const AFFILIATE_LINKS = {
-  // ── 1) 아고다 파트너스 — 중국 도시 링크는 추후 추가 (현재 슬롯만 표시) ──
-  agoda: {},
+  // ── 1) 아고다 파트너스 (도시 공식 city 코드 · 2026-12-24 아고다 검색에서 실제 확인) ──
+  //    상하이 3987 · 칭다오 12411 · 베이징 1569 · 장가계 79797 · 샤먼 4191
+  agoda: {
+    shanghai: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
+    qingdao: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
+    beijing: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
+    zhangjiajie: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
+    xiamen: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
+    "sh-bund": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
+    "sh-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
+    "sh-puxi": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
+    "sh-french": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=3987",
+    "qd-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
+    "qd-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
+    "qd-beer": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=12411",
+    "bj-center": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
+    "bj-west": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
+    "bj-greatwall": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=1569",
+    "zj-city": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
+    "zj-park": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
+    "zj-east": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=79797",
+    "xm-island": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
+    "xm-old": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191",
+    "xm-coast": "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=4191"
+  },
 
   // ── 2) 쿠팡 파트너스 (공용 여행 준비물 — 검증된 단축 링크 재사용) ──────────
   coupang: {
@@ -3236,6 +3260,12 @@ function openSpot(id){
         <button class="btn-outline" onclick="goMapSpot('${s.id}')">🗺️ 중국픽 지도에서 보기</button>
       </div>
 
+      ${isAgg ? `<div class="aff-slot">
+        <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} · 중국픽 숙소 최저가</p>
+        <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', s.region))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기</a>
+        <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+      </div>` : ''}
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 고덕지도·구글맵으로 영업 여부를 다시 확인해 주세요.</p>
     </div>`;
   const overlay = document.getElementById('spotSheet');
@@ -3562,20 +3592,21 @@ function setStayArea(id){
   renderStayList();
 }
 function renderStayList(){
-  const rows = REGIONS.filter(r => r.id !== 'all' && (state.stayArea === 'all' || r.area === state.stayArea));
-  const stay = rows.map(r => {
-    const n = SPOTS.filter(s => s.region === r.id).length;
+  // 도시별 아고다 링크는 도시 단위(city ID)라서 동네별 중복 버튼 없이 도시 1개씩만 보여 줍니다.
+  const areas = AREAS.filter(a => a.id !== 'all' && (state.stayArea === 'all' || state.stayArea === a.id));
+  const stay = areas.map(a => {
+    const n = SPOTS.filter(s => s.area === a.id).length;
     return `<div class="region-aff">
-      <div class="l"><span class="e">${r.emoji}</span><span>${r.name}<small>${AREA_MAP[r.area].name} · ${r.en} · 스팟 ${n}곳</small></span></div>
-      ${affBtn('agoda', r.id, '최저가 보기', 'agoda')}
+      <div class="l"><span class="e">${a.emoji}</span><span>${a.name}<small>${a.en} · 스팟 ${n}곳</small></span></div>
+      ${affBtn('agoda', a.id, '최저가 보기', 'agoda')}
     </div>`;
   }).join('');
   const list = document.getElementById('stayList');
-  if (list) list.innerHTML = stay || `<div class="stay-empty">이 도시의 동네별 숙소 링크는 준비 중이에요.</div>`;
+  if (list) list.innerHTML = stay || `<div class="stay-empty">이 도시의 숙소 링크는 준비 중이에요.</div>`;
   const sub = document.getElementById('stayHeadSub');
   if (sub) sub.textContent = state.stayArea === 'all'
-    ? `전체 도시 ${rows.length}개 동네 · 동네를 고르면 아고다 최저가로 이동`
-    : `${AREA_MAP[state.stayArea].name} ${rows.length}개 동네 · 숙소 제휴 링크는 준비 중이에요`;
+    ? `상하이·칭다오·베이징·장가계·샤먼 ${areas.length}개 도시 · 도시를 고르면 아고다 최저가로 이동`
+    : `${AREA_MAP[state.stayArea].name} · 아고다 최저가로 이동`;
 }
 
 /* =====================================================================
