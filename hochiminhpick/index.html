@@ -624,6 +624,9 @@ img{display:block}
   color:var(--ivory); text-decoration:none; opacity:.84; transition:background .18s, opacity .18s, color .18s;
 }
 .hub-nav a .flag{font-size:12.5px; line-height:1}
+.hub-nav a .cc{font-family:'Outfit','Noto Sans KR',sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.03em; line-height:1; padding:2px 3px; border-radius:5px; background:rgba(250,244,234,.16)}
+.hub-nav a .nav-soon{font-size:9px; font-weight:800; line-height:1; padding:2px 5px; border-radius:999px; background:#E9744A; color:#fff; margin-left:1px}
+.hub-nav a[aria-current="page"] .cc{background:rgba(31,77,58,.12)}
 .hub-nav a:hover{background:rgba(250,244,234,.16); opacity:1}
 .hub-nav a[aria-current="page"]{background:var(--ivory); color:var(--green); opacity:1; box-shadow:0 2px 8px rgba(0,0,0,.22)}
 #sec-stay, .plan-card[id]{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
@@ -755,6 +758,13 @@ img{display:block}
   .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+@media (max-width:480px){
+  .hub-nav{padding:0 6px; gap:3px}
+  .hub-nav a{padding:5px 7px; font-size:10.5px; gap:3px}
+  .hub-nav a .cc{font-size:8px; padding:1px 2px}
+  .hub-nav a .nav-soon{font-size:8px; padding:1px 3px}
+}
 </style>
 </head>
 <body>
@@ -764,10 +774,11 @@ img{display:block}
   <div class="hub-sticky">
   <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
     <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
-    <a href="https://miravue-trip.github.io/vietnampick/" aria-current="page"><span class="flag" aria-hidden="true">🇻🇳</span>베트남</a>
-    <a href="https://miravue-trip.github.io/bangkokpick/"><span class="flag" aria-hidden="true">🇹🇭</span>방콕</a>
-    <a href="https://miravue-trip.github.io/taipeipick/"><span class="flag" aria-hidden="true">🇹🇼</span>타이베이</a>
-    <a href="https://miravue-trip.github.io/japanpick/"><span class="flag" aria-hidden="true">🇯🇵</span>일본</a>
+    <a href="https://miravue-trip.github.io/japanpick/"><span class="cc">JP</span>일본</a>
+    <a href="https://miravue-trip.github.io/vietnampick/" aria-current="page"><span class="cc">VN</span>베트남</a>
+    <a href="https://miravue-trip.github.io/bangkokpick/"><span class="cc">TH</span>태국</a>
+    <a href="https://miravue-trip.github.io/taipeipick/"><span class="cc">TW</span>대만</a>
+    <a href="https://miravue-trip.github.io/chinapick/"><span class="cc">CN</span>중국<span class="nav-soon">준비중</span></a>
   </nav>
   <script>(function(){var n=document.querySelector('.hub-nav');if(!n)return;var a=n.querySelector('[aria-current="page"]');if(a)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2);})();</script>
   <!-- ================= TOP BAR ================= -->
