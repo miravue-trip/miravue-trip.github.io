@@ -156,6 +156,29 @@ img{display:block}
 
 .pick-scroll{display:flex; gap:12px; overflow-x:auto; margin:0 -16px; padding:2px 16px 10px; scroll-snap-type:x mandatory; scrollbar-width:none}
 .pick-scroll::-webkit-scrollbar{display:none}
+
+/* ===== 오늘의 픽 — KST 날짜 시드 자동 회전 · 도시/동네 필터 + 1줄 날씨 바 ===== */
+.pick-scope{font-weight:800; color:var(--coral-deep)}
+.pick-filter{display:flex; gap:6px; margin:0 -16px 8px; padding:0 16px 2px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.pick-filter::-webkit-scrollbar{display:none}
+.pick-filter[hidden]{display:none}
+.pick-filter .chip{padding:6px 11px; font-size:11.5px; background:#FFFDF9; flex:none}
+.pick-filter .chip.active{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px rgba(31,77,58,.22)}
+.pick-today{position:absolute; left:10px; bottom:10px; z-index:2; background:rgba(255,253,249,.94); color:var(--green); font-size:9.5px; font-weight:800; padding:3px 7px; border-radius:999px; letter-spacing:-.01em}
+.wx-bar{display:flex; align-items:center; gap:9px; margin:10px 16px 0; padding:9px 12px; background:#fff; border:1px solid var(--line2); border-radius:16px; box-shadow:var(--shadow-sm); min-height:44px}
+.wx-bar[hidden]{display:none}
+.wx-city{flex:none; background:var(--green-soft); color:var(--green); font-size:11px; font-weight:800; padding:5px 9px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em}
+.wx-now{flex:none; font-size:15px; font-weight:900; color:var(--ink); letter-spacing:-.02em; white-space:nowrap}
+.wx-range{margin-left:auto; font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; letter-spacing:-.01em; text-align:right}
+@media (max-width:520px){
+  .wx-bar{gap:8px; padding:8px 10px}
+  .wx-city{font-size:10px; padding:5px 8px}
+  .wx-now{font-size:14px}
+  .wx-range{font-size:10px}
+}
+@media (max-width:359px){
+  .wx-range .wx-lbl{display:none}
+}
 .pick-card{
   flex:0 0 214px; scroll-snap-align:start; background:#fff; border:1px solid var(--line2);
   border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); cursor:pointer; position:relative;
@@ -847,6 +870,8 @@ img{display:block}
 .tabbar .tab.tab-market.active::after{content:""; position:absolute; inset:3px 5px; border:1.5px solid var(--lp-coral); border-radius:14px; pointer-events:none}
 @media (min-width:768px){
   .lp-quickbar{margin:14px var(--pad-d) 0; max-width:520px}
+  .wx-bar{margin:14px var(--pad-d) 0; max-width:520px}
+  .pick-filter{margin:0 0 10px; padding:0 0 2px}
   .lp-quick{font-size:16px; min-height:54px}
   .lp-stay-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
   .lp-stay-grid.single{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -896,6 +921,13 @@ img{display:block}
     <!-- ================= 상단 경제적 이해관계 고지 ================= -->
     <div class="top-disclosure" role="note" aria-label="경제적 이해관계 고지">
       <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑·여행 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <!-- ================= 현재 도시 날씨 (Open-Meteo · 1줄) ================= -->
+    <div class="wx-bar" id="wxBar" hidden role="note" aria-live="polite" aria-label="현재 도시 날씨">
+      <span class="wx-city" id="wxCity"></span>
+      <span class="wx-now" id="wxNow"></span>
+      <span class="wx-range" id="wxRange"></span>
     </div>
 
     <!-- ================= 최저가 숙소 · 필수 준비물 바로가기 ================= -->
@@ -962,9 +994,10 @@ img{display:block}
 
     <section class="section">
       <div class="sec-head">
-        <div><h2>오늘의 픽</h2><p>편집장이 고른 일본 6개 권역 로컬 스팟</p></div>
-        <button class="sec-more" onclick="goSpots({})">전체 보기 →</button>
+        <div><h2>오늘의 픽<span class="pick-scope" id="pickScope"></span></h2><p id="pickSub">편집장이 고른 일본 6개 권역 로컬 스팟</p></div>
+        <button class="sec-more" onclick="goSpotsFromPick()">전체 보기 →</button>
       </div>
+      <div class="pick-filter" id="pickCityChips" role="group" aria-label="오늘의 픽 권역 필터"></div>
       <div class="pick-scroll" id="pickScroll"></div>
     </section>
 
@@ -2951,6 +2984,7 @@ function pickCardHTML(s){
   return `<article class="pick-card" onclick="openSpot('${s.id}')">
     <div class="pick-thumb">${coverHTML(s)}
       <div class="thumb-top">${badgeHTML(s.badge)}${likeBtnHTML(s)}</div>
+      <span class="pick-today">오늘의 픽</span>
     </div>
     <div class="pick-body">
       <div class="pick-meta">${c.emoji} ${s.category} · ${r.name}</div>
@@ -2958,6 +2992,188 @@ function pickCardHTML(s){
       <p class="pick-desc">${esc(s.desc)}</p>
     </div>
   </article>`;
+}
+
+
+/* =====================================================================
+   [5-C] 오늘의 픽 — KST 날짜 시드 자동 회전 (DB 없음 · 매일 00:00 KST 교체)
+   ===================================================================== */
+const PICK_COUNT = 5;
+const PICK_FILTER = {area:'all', region:'all'};
+function kstTodayStr(d){
+  const dt = d || new Date();
+  try{ return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(dt); }
+  catch(e){ return new Date(dt.getTime() + 9*3600000).toISOString().slice(0,10); }
+}
+function pickHash(str){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function pickRng(seed){
+  let a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t = t + Math.imul(t ^ (t >>> 7), t | 61) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(list, rng){
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+const PICK_SUB_BASE = (document.getElementById('pickSub') || {}).textContent || '';
+function renderTodayPicks(){
+  const wrap = document.getElementById('pickScroll');
+  if (!wrap) return;
+  const picks = todayPicks();
+  wrap.innerHTML = picks.map(pickCardHTML).join('');
+  const md = kstTodayStr().split('-');
+  const sub = document.getElementById('pickSub');
+  if (sub) sub.textContent = parseInt(md[1],10) + '월 ' + parseInt(md[2],10) + '일 자동 교체 · ' + PICK_SUB_BASE;
+  const sc = document.getElementById('pickScope');
+  if (sc){ const label = pickScopeLabel(); sc.textContent = label ? ' · ' + label : ''; }
+  wrap.scrollLeft = 0;
+}
+function msUntilNextKstMidnight(){
+  const now = Date.now();
+  const k = now + 9*3600000;
+  const next = (Math.floor(k / 86400000) + 1) * 86400000 - 9*3600000;
+  return Math.max(1000, next - now + 800);
+}
+function schedulePickMidnight(){
+  clearTimeout(schedulePickMidnight._t);
+  schedulePickMidnight._t = setTimeout(() => { renderTodayPicks(); schedulePickMidnight(); }, msUntilNextKstMidnight());
+}
+function pickPool(){
+  let pool = SPOTS.slice();
+  if (PICK_FILTER.region !== 'all') pool = pool.filter(s => s.region === PICK_FILTER.region);
+  return pool;
+}
+function todayPicks(){
+  const pool = pickPool();
+  const rng = pickRng(pickHash(kstTodayStr() + '|' + PICK_FILTER.region));
+  return seededShuffle(pool, rng).slice(0, Math.min(PICK_COUNT, pool.length));
+}
+function pickScopeLabel(){
+  if (PICK_FILTER.region !== 'all'){ const r = REGION_MAP[PICK_FILTER.region]; return r ? (r.short || r.name) : ''; }
+  return '';
+}
+function renderPickChips(){
+  const aWrap = document.getElementById('pickCityChips');
+  if (!aWrap) return;
+  const regs = REGIONS.filter(r => r.id !== 'all');
+  aWrap.innerHTML = '<button class="chip' + (PICK_FILTER.region === 'all' ? ' active' : '') + '" type="button" onclick="setPickFilter(\'all\')">✨ 전체</button>' +
+    regs.map(r => '<button class="chip' + (PICK_FILTER.region === r.id ? ' active' : '') + '" type="button" onclick="setPickFilter(\'' + r.id + '\')">' + r.emoji + ' ' + (r.short || r.name) + '</button>').join('');
+}
+function setPickFilter(region){
+  PICK_FILTER.region = region || 'all';
+  renderPickChips();
+  renderTodayPicks();
+  wxSetCity(pickWxCity());
+}
+function syncPickFromSpots(){
+  PICK_FILTER.region = state.region || 'all';
+  renderPickChips();
+  renderTodayPicks();
+  wxSetCity(pickWxCity());
+}
+function goSpotsFromPick(){ goSpots({region: PICK_FILTER.region}); }
+function pickWxCity(){
+  if (PICK_FILTER.region !== 'all') return REGION_CITY[PICK_FILTER.region] || WX_DEFAULT;
+  return WX_DEFAULT;
+}
+
+/* =====================================================================
+   [5-D] 현재 도시 날씨 — Open-Meteo 무료 API (나라당 배치 1회 · sessionStorage 15분 캐시)
+   ===================================================================== */
+const WX_CITIES = [
+  {id:'tokyo', name:'도쿄', lat:35.6762, lng:139.6503},
+  {id:'osaka', name:'오사카', lat:34.6937, lng:135.5023},
+  {id:'fukuoka', name:'후쿠오카', lat:33.5902, lng:130.4017},
+  {id:'kyoto', name:'교토', lat:35.0116, lng:135.7681},
+  {id:'sapporo', name:'삿포로', lat:43.0618, lng:141.3545},
+  {id:'okinawa', name:'오키나와', lat:26.2124, lng:127.6809}
+];
+const WX_DEFAULT = 'tokyo';
+const WX_CACHE_KEY = 'japanpick_wx_v1';
+const WX_TTL = 15 * 60 * 1000;
+const WX_CODES = {0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안개',48:'안개',51:'이슬비',53:'이슬비',55:'이슬비',56:'어는 이슬비',57:'어는 이슬비',61:'비',63:'비',65:'강한 비',66:'어는 비',67:'어는 비',71:'눈',73:'눈',75:'강한 눈',77:'눈',80:'소나기',81:'소나기',82:'강한 소나기',85:'눈 소나기',86:'눈 소나기',95:'천둥번개',96:'천둥번개',99:'천둥번개'};
+let wxData = null;
+let wxCity = WX_DEFAULT;
+function wxLabel(code){ return WX_CODES[code] || '흐림'; }
+function wxCityById(id){ return WX_CITIES.find(c => c.id === id) || WX_CITIES[0]; }
+function wxNorm(raw){
+  const out = {};
+  WX_CITIES.forEach((c, i) => {
+    const r = Array.isArray(raw) ? raw[i] : (WX_CITIES.length === 1 ? raw : null);
+    if (!r || !r.current) return;
+    const d = r.daily || {};
+    out[c.id] = {
+      t: Math.round(r.current.temperature_2m),
+      code: r.current.weather_code,
+      min: (d.temperature_2m_min && d.temperature_2m_min[0] != null) ? Math.round(d.temperature_2m_min[0]) : null,
+      max: (d.temperature_2m_max && d.temperature_2m_max[0] != null) ? Math.round(d.temperature_2m_max[0]) : null,
+      pop: (d.precipitation_probability_max && d.precipitation_probability_max[0] != null) ? Math.round(d.precipitation_probability_max[0]) : null
+    };
+  });
+  return out;
+}
+function wxReadCache(){
+  try{
+    const raw = sessionStorage.getItem(WX_CACHE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (!o || !o.data || (Date.now() - o.ts) > WX_TTL) return null;
+    return o.data;
+  }catch(e){ return null; }
+}
+function wxWriteCache(data){
+  try{ sessionStorage.setItem(WX_CACHE_KEY, JSON.stringify({ts: Date.now(), data})); }catch(e){}
+}
+function wxRender(){
+  const bar = document.getElementById('wxBar');
+  if (!bar || !wxData) return;
+  const c = wxCityById(wxCity);
+  const w = wxData[c.id] || wxData[WX_DEFAULT];
+  if (!w){ bar.hidden = true; return; }
+  document.getElementById('wxCity').textContent = c.name + ' 현지';
+  document.getElementById('wxNow').textContent = w.t + '°C · ' + wxLabel(w.code);
+  const mn = w.min === null ? '–' : w.min;
+  const mx = w.max === null ? '–' : w.max;
+  const pp = w.pop === null ? '–' : w.pop;
+  document.getElementById('wxRange').innerHTML = '<span class="wx-lbl">최저 </span>' + mn + '° / <span class="wx-lbl">최고 </span>' + mx + '° · 강수 ' + pp + '%';
+  bar.hidden = false;
+}
+function wxSetCity(id){ wxCity = id || WX_DEFAULT; wxRender(); }
+function loadWeather(){
+  if (wxData){ wxRender(); return; }
+  const cached = wxReadCache();
+  if (cached){ wxData = cached; wxRender(); return; }
+  const lat = WX_CITIES.map(c => c.lat).join(',');
+  const lng = WX_CITIES.map(c => c.lng).join(',');
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lng + '&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=auto&forecast_days=1';
+  try{
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try{ ctl.abort(); }catch(e){} }, 7000) : null;
+    fetch(url, ctl ? {signal: ctl.signal} : {})
+      .then(r => { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(json => {
+        const d = wxNorm(json);
+        if (!Object.keys(d).length) return;
+        wxData = d;
+        wxWriteCache(d);
+        wxRender();
+      })
+      .catch(() => { /* 실패·시간 초과 시 날씨 바는 조용히 숨김 (에러 없음) */ })
+      .then(() => { if (timer) clearTimeout(timer); });
+  }catch(e){}
 }
 
 /* =====================================================================
@@ -3084,9 +3300,11 @@ function scrollToId(id){
 }
 
 function renderHome(){
-  // 오늘의 픽 (editor)
-  const picks = SPOTS.filter(s => s.editor);
-  document.getElementById('pickScroll').innerHTML = picks.map(pickCardHTML).join('');
+  // 오늘의 픽 — KST 날짜 시드로 매일 자정 자동 교체
+  renderPickChips();
+  renderTodayPicks();
+  schedulePickMidnight();
+  loadWeather();
 
   // 동네 타일
   const regions = REGIONS.filter(r => r.id !== 'all');
@@ -3142,7 +3360,7 @@ function filteredSpots(){
   });
 }
 
-function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); afterFilterPick(); renderLowestStay(); }
+function setRegion(id){ state.region = id; renderFilterChips(); renderSpotList(); afterFilterPick(); renderLowestStay(); syncPickFromSpots(); }
 function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); afterFilterPick(); }
 function toggleSituation(key){
   if (state.situations.has(key)) state.situations.delete(key); else state.situations.add(key);
@@ -3169,7 +3387,7 @@ function toggleFilterPanel(force){
 }
 function resetFilters(){
   state.region = 'all'; state.stayCity = 'all'; state.category = 'all'; state.situations.clear();
-  renderFilterChips(); renderSpotList(); renderLowestStay();
+  renderFilterChips(); renderSpotList(); renderLowestStay(); syncPickFromSpots();
 }
 function activeFilterCount(){
   let n = 0;
@@ -3236,6 +3454,7 @@ function goSpots(opts){
   renderFilterChips();
   renderSpotList();
   applyFilterPanel();
+  syncPickFromSpots();
 }
 
 /* =====================================================================
