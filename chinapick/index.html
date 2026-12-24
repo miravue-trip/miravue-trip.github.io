@@ -427,7 +427,6 @@ img{display:block}
 .tab.tab-market{color:var(--coral-deep); font-weight:900}
 .tab.tab-market svg{stroke:var(--coral-deep); stroke-width:2.3}
 .tab.tab-market .tab-label{font-size:10.5px; font-weight:900}
-.tab.tab-market::before{content:'혜택'; position:absolute; top:1px; left:calc(50% + 6px); background:var(--coral); color:#fff; font-size:8px; font-weight:800; line-height:1.55; padding:0 4px; border-radius:999px; letter-spacing:0}
 .tab.tab-market.active{color:var(--coral-deep)}
 .tab.tab-market.active svg{stroke:var(--coral-deep)}
 .btn-hero.market{background:var(--coral); color:#fff; box-shadow:0 6px 16px rgba(215,95,54,.28); font-weight:900}
@@ -813,6 +812,58 @@ img{display:block}
   #areaGrid .region-tile b{font-size:18px}
   #areaGrid .region-tile small{font-size:12px}
 }
+
+/* ============================================================
+   [LP] 최저가 숙소 개편 — 5개 나라 공통
+   상단 바로가기 · 이 지역 최저가 숙소 카드 · 하단 '최저가 숙소' 탭
+   ============================================================ */
+:root{ --lp-coral:#E66A42; --lp-coral-deep:#C9512C; --lp-coral-soft:#FCECE5; }
+.lp-quickbar{display:flex; gap:8px; margin:12px 16px 0}
+.lp-quick{flex:1 1 0; min-width:0; min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:13px 8px; border-radius:16px; font-family:inherit; font-size:15px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
+.lp-quick .arr{font-family:'Outfit','Noto Sans KR',sans-serif; font-weight:800; font-size:16px; line-height:1}
+.lp-quick.primary{flex:1.38 1 0; background:var(--lp-coral); color:#fff; border:1.5px solid var(--lp-coral); box-shadow:0 8px 18px rgba(230,106,66,.32)}
+.lp-quick.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:var(--shadow-sm)}
+.lp-quick:active{transform:scale(.98)}
+.lp-stay-sec{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
+.lp-stay-head{margin-bottom:10px}
+.lp-more{flex:none; border:none; background:none; padding:4px 0; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:var(--lp-coral); white-space:nowrap; cursor:pointer}
+.lp-stay-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.lp-stay-grid.single{grid-template-columns:1fr}
+.lp-card{display:flex; flex-direction:column; min-width:0; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:0 3px 10px rgba(48,36,18,.07); transition:transform .16s ease, box-shadow .16s ease}
+.lp-card:active{transform:scale(.985)}
+.lp-card-photo{position:relative; aspect-ratio:16/10; background:var(--cream); overflow:hidden}
+.lp-card-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.lp-card-tag{position:absolute; left:8px; top:8px; padding:3px 7px; border-radius:999px; font-size:9.5px; font-weight:900; letter-spacing:-.01em; line-height:1.4; color:#fff; background:rgba(31,77,58,.92)}
+.lp-card-tag.agoda{background:rgba(230,106,66,.95)}
+.lp-card-body{padding:9px 10px 11px; display:flex; flex-direction:column; gap:3px; min-width:0}
+.lp-card-name{font-size:13px; font-weight:900; letter-spacing:-.03em; line-height:1.3; min-height:2.6em; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.lp-card-meta{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lp-stay-note{margin:9px 0 0; font-size:10px; font-weight:600; color:#98A29B; letter-spacing:-.01em; line-height:1.5}
+.lp-empty{grid-column:1 / -1; padding:18px 14px; border:1px dashed var(--line); border-radius:16px; background:#fff; text-align:center; font-size:12px; color:var(--muted); font-weight:700}
+#lpMarketGrid{margin-top:4px}
+#lpMarketCmpGrid:not(:empty){margin-top:10px}
+#sec-goods{scroll-margin-top:calc(var(--hub-nav-h) + 69px)}
+.tabbar .tab.tab-market{color:var(--lp-coral-deep); font-weight:900}
+.tabbar .tab.tab-market svg{stroke:var(--lp-coral-deep); stroke-width:2.3}
+.tabbar .tab.tab-market .tab-label{font-size:10.5px; font-weight:900; letter-spacing:-.03em}
+.tabbar .tab.tab-market.active{color:#B8471F}
+.tabbar .tab.tab-market.active svg{stroke:#B8471F}
+.tabbar .tab.tab-market.active::after{content:""; position:absolute; inset:3px 5px; border:1.5px solid var(--lp-coral); border-radius:14px; pointer-events:none}
+@media (min-width:768px){
+  .lp-quickbar{margin:14px var(--pad-d) 0; max-width:520px}
+  .lp-quick{font-size:16px; min-height:54px}
+  .lp-stay-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+  .lp-stay-grid.single{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+  .lp-card-name{font-size:14px}
+  .lp-card-meta{font-size:11px}
+  .lp-more{font-size:13px}
+  .lp-stay-note{font-size:10.5px}
+}
+@media (max-width:360px){
+  .lp-quick{font-size:13px; min-height:48px; padding:12px 6px}
+  .lp-quick .arr{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -851,13 +902,18 @@ img{display:block}
       <p>※ 안내: 본 페이지에는 <b>쿠팡 파트너스, 네이버 쇼핑 커넥트, 아고다 파트너스</b> 제휴 링크가 포함되어 있으며, 구매·예약 시 일정액의 수수료를 제공받습니다.</p>
     </div>
 
+    <!-- ================= 최저가 숙소 · 필수 준비물 바로가기 ================= -->
+    <div class="lp-quickbar" role="navigation" aria-label="최저가 숙소·필수 준비물 바로가기">
+      <button type="button" class="lp-quick primary" onclick="goLowestStay()">최저가 숙소 보기 <span class="arr" aria-hidden="true">→</span></button>
+      <button type="button" class="lp-quick ghost" onclick="goTravelGoods()">필수 준비물 <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+
     <div class="hero">
       <div class="eyebrow">CHINA LOCAL SPOTS · 2026</div>
       <h1>중국에서,<br><em>한 번에</em>.</h1>
       <p class="sub">현지 대표 스팟 + 실전 체크 — 상하이 · 칭다오 · 베이징 · 장가계 · 샤먼 30곳. 영업시간·가는 법·지도/결제 팁을 한눈에 보고, 고덕지도(Amap)로 바로 찾아가요.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
-        <button class="btn-hero market" onclick="switchTab('market')">🧳 추천 숙소·준비물 보기 →</button>
       </div>
     </div>
 
@@ -873,6 +929,16 @@ img{display:block}
     <section class="section">
       <div class="sec-head"><div><h2>지역으로 찾기</h2><p>상하이 · 칭다오 · 베이징 · 장가계 · 샤먼 — 다섯 도시를 한 페이지에서</p></div></div>
       <div class="region-grid" id="areaGrid"></div>
+    </section>
+
+    <!-- ================= 이 지역 최저가 숙소 ================= -->
+    <section class="section lp-stay-sec" id="sec-lowest">
+      <div class="sec-head lp-stay-head">
+        <div><h2>이 지역 최저가 숙소</h2><p id="lpStaySub">여행지별 실제 숙소 최저가</p></div>
+        <button type="button" class="lp-more" onclick="goLowestStay()">전체 보기 →</button>
+      </div>
+      <div class="lp-stay-grid" id="lpStayGrid"></div>
+      <p class="lp-stay-note">※ 일부 링크는 예약·구매 시 수수료를 제공받습니다</p>
     </section>
 
     <section class="section">
@@ -931,14 +997,6 @@ img{display:block}
         </article>
       </div>
       <p class="cn-tips-note">※ 2026-12 기준 공개 정보 기준의 일반 안내입니다. 현지 사정은 달라질 수 있으니 출발 전 다시 확인하세요.</p>
-    </section>
-
-    <section class="section">
-      <button class="market-cta" type="button" onclick="switchTab('market')">
-        <span class="market-cta-ico" aria-hidden="true">🧳</span>
-        <span class="market-cta-txt"><b>준비물·여행 혜택 보기</b><small>쿠팡·네이버 쇼핑 준비물 모음 · 아고다 도시별 숙소 최저가</small></span>
-        <span class="market-cta-arrow" aria-hidden="true">→</span>
-      </button>
     </section>
 
     <div class="disclosure-box">
@@ -1007,13 +1065,25 @@ img{display:block}
   </section>
 
   <!-- ================= MARKET ================= -->
-  <section class="view" id="view-market" aria-label="준비물·숙소">
+  <section class="view" id="view-market" aria-label="최저가 숙소">
     <div class="market-head">
-      <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
-      <h1>중국 준비물 &amp; 숙소</h1>
-      <p>여행 준비물부터 도시별 숙소 링크까지 한 번에.</p>
+      <div class="eyebrow">LOWEST PRICE STAY · 최저가 숙소</div>
+      <h1>중국 최저가 숙소 &amp; 준비물</h1>
+      <p>도시별 최저가 숙소를 먼저 보고, 이어서 여행 준비물과 인기 패키지까지 한 번에.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+
+    <section class="aff-block" id="sec-stay">
+      <div class="aff-head">
+        <span class="aff-src src-agoda">아고다</span>
+        <h2>🏨 중국 숙소 최저가 보기</h2><p id="stayHeadSub">도시를 고르면 아고다 최저가로 이동</p>
+      </div>
+      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+      <div class="chips stay-area-chips" id="stayAreaChips" role="group" aria-label="도시 필터"></div>
+      <div class="lp-stay-grid" id="lpMarketGrid"></div>
+      <div class="region-aff-list" id="stayList"></div>
+      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
 
     <section class="aff-block" id="sec-goods">
       <div class="aff-head">
@@ -1024,17 +1094,6 @@ img{display:block}
       <div class="goods-list" id="goodsList"></div>
       <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="disclosure-line" style="margin-top:4px">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-    </section>
-
-    <section class="aff-block" id="sec-stay">
-      <div class="aff-head">
-        <span class="aff-src src-agoda">아고다</span>
-        <h2>🏨 중국 숙소 최저가 보기</h2><p id="stayHeadSub">도시를 고르면 아고다 최저가로 이동</p>
-      </div>
-      <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
-      <div class="chips stay-area-chips" id="stayAreaChips" role="group" aria-label="도시 필터"></div>
-      <div class="region-aff-list" id="stayList"></div>
-      <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-tours">
@@ -1077,7 +1136,7 @@ img{display:block}
     </button>
     <button class="tab tab-market" data-tab="market" onclick="switchTab('market')" role="tab">
       <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1.1 11.5h-15.2z"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>
-      <span class="tab-label">준비물/숙소</span><span class="tab-dot"></span>
+      <span class="tab-label">최저가 숙소</span><span class="tab-dot"></span>
     </button>
   </nav>
 
@@ -2920,6 +2979,7 @@ function switchTab(tab){
   });
   window.scrollTo({top:0, behavior:'instant'});
   if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+  renderLowestStay();
 }
 function fitMapHeight(){
   const tb = document.querySelector('.map-toolbar');
@@ -3018,8 +3078,8 @@ function filteredSpots(){
   });
 }
 
-function setRegion(id){ state.region = id; if (id !== 'all') state.area = REGION_MAP[id].area; renderFilterChips(); renderSpotList(); afterFilterPick(); }
-function setArea(id){ state.area = id; if (state.region !== 'all' && (id === 'all' || REGION_MAP[state.region].area !== id)) state.region = 'all'; renderFilterChips(); renderSpotList(); afterFilterPick(); }
+function setRegion(id){ state.region = id; if (id !== 'all') state.area = REGION_MAP[id].area; renderFilterChips(); renderSpotList(); afterFilterPick(); renderLowestStay(); }
+function setArea(id){ state.area = id; if (state.region !== 'all' && (id === 'all' || REGION_MAP[state.region].area !== id)) state.region = 'all'; renderFilterChips(); renderSpotList(); afterFilterPick(); renderLowestStay(); }
 function setCategory(c){ state.category = c; renderFilterChips(); renderSpotList(); afterFilterPick(); }
 function toggleSituation(key){
   if (state.situations.has(key)) state.situations.delete(key); else state.situations.add(key);
@@ -3045,8 +3105,8 @@ function toggleFilterPanel(force){
   applyFilterPanel();
 }
 function resetFilters(){
-  state.area = 'all'; state.region = 'all'; state.category = 'all'; state.situations.clear();
-  renderFilterChips(); renderSpotList();
+  state.area = 'all'; state.region = 'all'; state.stayArea = 'all'; state.category = 'all'; state.situations.clear();
+  renderFilterChips(); renderSpotList(); renderLowestStay();
 }
 function activeFilterCount(){
   let n = 0;
@@ -3592,8 +3652,14 @@ function renderStayChips(){
 }
 function setStayArea(id){
   state.stayArea = (id && AREA_MAP[id]) ? id : 'all';
+  if (state.stayArea !== state.area){
+    state.area = state.stayArea;
+    if (state.region !== 'all' && (state.area === 'all' || REGION_MAP[state.region].area !== state.area)) state.region = 'all';
+    renderFilterChips(); renderSpotList();
+  }
   renderStayChips();
   renderStayList();
+  renderLowestStay();
 }
 function renderStayList(){
   // 도시별 아고다 링크는 도시 단위(city ID)라서 동네별 중복 버튼 없이 도시 1개씩만 보여 줍니다.
@@ -3672,6 +3738,65 @@ async function loadPickExtras(){
 }
 
 /* =====================================================================
+   [LP] 최저가 숙소 — 홈 '이 지역 최저가 숙소' 카드 · 도시 필터 연동 · 바로가기
+   ===================================================================== */
+const LP_CITY_ORDER = ['shanghai','qingdao','beijing','zhangjiajie','xiamen'];
+const LP_CMP = {
+  shanghai:    { name:'상하이', photo:'photos/oriental-pearl-tower.jpg', alt:'상하이 오리엔탈 펄 타워', agoda:'shanghai' },
+  qingdao:     { name:'칭다오', photo:'photos/zhanqiao-pier.jpg', alt:'칭다오 잔차오 부두', agoda:'qingdao' },
+  beijing:     { name:'베이징', photo:'photos/forbidden-city.jpg', alt:'베이징 자금성', agoda:'beijing' },
+  zhangjiajie: { name:'장가계', photo:'photos/zhangjiajie-forest-park.jpg', alt:'장가계 국가삼림공원', agoda:'zhangjiajie' },
+  xiamen:      { name:'샤먼', photo:'photos/gulangyu.jpg', alt:'샤먼 구랑위', agoda:'xiamen' }
+};
+function lpCardHTML(o){
+  const hotel = o.kind === 'hotel';
+  return `<a class="lp-card" href="${esc(o.href)}" target="_blank" rel="sponsored noopener noreferrer">`
+    + `<div class="lp-card-photo"><img src="${esc(o.img)}" alt="${esc(o.alt)}" loading="lazy" decoding="async"><span class="lp-card-tag${hotel ? '' : ' agoda'}">${hotel ? '네이버 최저가' : '아고다 비교'}</span></div>`
+    + `<div class="lp-card-body"><b class="lp-card-name">${esc(o.name)}</b><span class="lp-card-meta">${esc(o.meta)}</span></div></a>`;
+}
+function lpFromHotel(h){ return { kind:'hotel', href:h.href, img:h.img, alt:h.alt, name:h.name, meta:h.meta }; }
+function renderLpGrid(id, list){
+  const g = document.getElementById(id);
+  if (!g) return;
+  g.classList.toggle('single', list.length === 1);
+  if (id === 'lpMarketCmpGrid') g.hidden = !list.length;
+  g.innerHTML = list.length ? list.map(lpCardHTML).join('') : '<div class="lp-empty">이 도시의 숙소 정보는 준비 중이에요.</div>';
+}
+function lpContext(){
+  const rg = (state.region && state.region !== 'all') ? REGION_MAP[state.region] : null;
+  if (rg && rg.area) return rg.area;
+  return (state.area && state.area !== 'all') ? state.area : 'all';
+}
+function lpCards(ctx){
+  const ids = ctx === 'all' ? LP_CITY_ORDER : [ctx];
+  return ids.filter(id => LP_CMP[id]).map(id => {
+    const c = LP_CMP[id];
+    return { kind:'cmp', href: affUrl('agoda', c.agoda), img: c.photo, alt: c.alt, name: c.name + ' 숙소 최저가 비교', meta: c.name + ' · 아고다 최저가' };
+  });
+}
+function lpSubText(ctx, list){
+  if (ctx === 'all') return `전체 ${list.length}곳 · 도시별 최저가 숙소`;
+  const nm = (AREA_MAP[ctx] && AREA_MAP[ctx].name) || ctx;
+  return `${nm} 숙소 최저가 비교 · 아고다`;
+}
+function renderLowestStay(){
+  const ctx = lpContext();
+  const list = lpCards(ctx);
+  renderLpGrid('lpStayGrid', list);
+  renderLpGrid('lpMarketGrid', list);
+  const sub = document.getElementById('lpStaySub');
+  if (sub) sub.textContent = lpSubText(ctx, list);
+}
+function goLowestStay(){
+  switchTab('market');
+  scrollToId('sec-stay');
+}
+function goTravelGoods(){
+  switchTab('market');
+  scrollToId('sec-goods');
+}
+
+/* =====================================================================
    [12] 초기화
    ===================================================================== */
 function init(){
@@ -3682,6 +3807,7 @@ function init(){
   renderMarket();
   loadPickExtras();
   renderPlan();
+  renderLowestStay();
   // 허브 배너 등에서 #market 등 해시로 진입하면 해당 탭으로 이동
   if (location.hash){
     const ht = location.hash.replace('#','');
