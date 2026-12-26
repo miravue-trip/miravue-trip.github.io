@@ -1648,6 +1648,7 @@ const SPOTS = [
     "badge": "Verified",
     "likes": 35,
     "noBreak": true,
+    "eveningOnly": true,
     "closed": "연중무휴 (점포별 상이)",
     "rainy": "partial",
     "rainyNote": "골목 식당가 · 비 오면 짧은 동선으로",
@@ -2266,6 +2267,7 @@ const SPOTS = [
     "badge": "Verified",
     "likes": 39,
     "noBreak": true,
+    "eveningOnly": true,
     "closed": "점포별 상이 (일요일 휴무 많음)",
     "rainy": "partial",
     "rainyNote": "강변 포장마차 야외 · 비 오면 가게 안쪽 자리",
@@ -2971,7 +2973,7 @@ function spotCardHTML(s, matchReasons){
       <p class="spot-desc">${esc(s.desc)}</p>
       <div class="tag-row">
         ${(matchReasons || []).map(t => `<span class="mini-tag match">✓ ${esc(t)}</span>`).join('')}
-        ${s.noBreak ? '<span class="mini-tag">⏰ 브레이크타임 없음</span>' : ''}
+        ${isDaytimeNoBreak(s) ? '<span class="mini-tag">⏰ 브레이크타임 없음</span>' : (s.eveningOnly ? '<span class="mini-tag muted">🌙 저녁 영업</span>' : '')}
         ${s.chat ? `<span class="mini-tag coral">💬 ${s.chat} 문의</span>` : (s.phone ? '<span class="mini-tag coral">📞 전화 문의</span>' : '')}
         ${s.rainy === 'no' ? '<span class="mini-tag muted">☔ 야외 스팟</span>' : ''}
       </div>
@@ -3349,12 +3351,23 @@ function renderFilterChips(){
   ).join('');
 }
 
+/* '브레이크타임 없음' 필터·태그는 낮~오후에 연속 영업하는 곳만 통과시킨다.
+   저녁·야간 전용(15시 이후 오픈, 야시장·포장마차 거리 등)은 브레이크타임이 없는 게 아니라 낮에 문을 닫은 곳이라 제외. */
+function isDaytimeNoBreak(s){
+  if (!s || !s.noBreak || s.eveningOnly) return false;
+  const h = String(s.hours || '').trim();
+  if (/^(24시간|상시)/.test(h)) return true;
+  if (/^(매일\s*)?(저녁|야간|밤)/.test(h)) return false;
+  const m = h.match(/(\d{1,2}):(\d{2})/);
+  if (m && (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) >= 15 * 60) return false;
+  return true;
+}
 function filteredSpots(){
   return SPOTS.filter(s => {
     if (state.region !== 'all' && s.region !== state.region) return false;
     if (state.category !== 'all' && s.category !== state.category) return false;
     if (state.situations.has('rainy') && s.rainy !== 'ok') return false;
-    if (state.situations.has('nobreak') && !s.noBreak) return false;
+    if (state.situations.has('nobreak') && !isDaytimeNoBreak(s)) return false;
     if (state.situations.has('chat') && !s.chat && !s.phone) return false;
     return true;
   });
@@ -3406,7 +3419,7 @@ function spotMatchInfo(s){
     score += 3; reasons.push('같은 카테고리 ' + s.category);
   }
   if (state.situations.has('rainy') && s.rainy === 'ok'){ score += 1; reasons.push('비 오는 날 OK'); }
-  if (state.situations.has('nobreak') && s.noBreak){ score += 1; reasons.push('브레이크타임 없음'); }
+  if (state.situations.has('nobreak') && isDaytimeNoBreak(s)){ score += 1; reasons.push('브레이크타임 없음'); }
   if (state.situations.has('chat') && (s.chat || s.phone)){ score += 1; reasons.push(s.chat ? s.chat + ' 문의 가능' : '전화 문의 가능'); }
   return {score, reasons};
 }
@@ -3588,7 +3601,7 @@ function openSpot(id){
       <div class="info-grid">
         <div class="info-row"><span class="k">🌧️ 비 오는 날</span><span class="v">${rainPill(s)}</span></div>
         <div class="info-row"><span class="k">🗣️ 가능 언어</span><span class="v"><span class="lang-chips">${s.langs.map(l => `<span>${esc(l)}</span>`).join('')}</span></span></div>
-        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>브레이크타임 ${s.noBreak ? '없음' : '있음/확인 필요'} · 휴무 ${esc(s.closed)}</small></span></div>
+        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>${s.eveningOnly ? '저녁 영업 전용 · 브레이크타임 없음' : '브레이크타임 ' + (s.noBreak ? '없음' : '있음/확인 필요')} · 휴무 ${esc(s.closed)}</small></span></div>
         <div class="info-row"><span class="k">📍 주소</span><span class="v">${esc(s.address)}</span></div>
         <div class="info-row"><span class="k">💵 가격대</span><span class="v">${esc(s.price)}</span></div>
         <div class="info-row"><span class="k">📝 현지 팁</span><span class="v">${s.localTip ? esc(s.localTip) : '<span class="local-pending">현지 체크 대기 중 — 확인되는 대로 업데이트</span>'}</span></div>
