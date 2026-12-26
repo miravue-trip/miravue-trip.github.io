@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>대만 타이베이 로컬 맛집·야시장·근교 지도 & 1분 일정표</title>
-<meta name="description" content="타이베이·지우펀 여행 로컬 맛집·카페·야시장·관광지 20곳을 지도와 영업시간·브레이크타임·가능 언어까지 한눈에. 시먼딩·중산·신이·융캉제·스린·지우펀 근교 동선, 중정기념당·타이베이101, 비 오는 날 문 여는 곳, 1분 일정표 3코스, 동네별 숙소 최저가까지.">
+<meta name="description" content="타이베이·지우펀 여행 로컬 맛집·카페·야시장·관광지 20곳을 지도와 영업시간·브레이크타임·가능 언어까지 한눈에. 시먼딩·중산·신이·융캉제·스린·지우펀 근교 동선, 중정기념당·타이베이101, 비 오는 날 문 여는 곳, 1분 일정표 5코스, 동네별 숙소 최저가까지.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#FAF4EA">
 <link rel="canonical" href="https://miravue-trip.github.io/taipeipick/">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="Miravue Pick">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="대만 타이베이 로컬 맛집·야시장·근교 지도 &amp; 1분 일정표">
-<meta property="og:description" content="타이베이·지우펀 로컬 맛집·야시장·근교 20곳의 영업시간·브레이크타임, 비 오는 날 문 여는 곳, 1분 일정표 3코스와 숙소 최저가를 지도로 한눈에.">
+<meta property="og:description" content="타이베이·지우펀 로컬 맛집·야시장·근교 20곳의 영업시간·브레이크타임, 비 오는 날 문 여는 곳, 1분 일정표 5코스와 숙소 최저가를 지도로 한눈에.">
 <meta property="og:url" content="https://miravue-trip.github.io/taipeipick/">
 <meta property="og:image" content="https://miravue-trip.github.io/taipeipick/assets/photo_cks.jpg">
 <meta property="og:image:width" content="1000">
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="해질녘 중정기념당 (타이베이 대표 이미지)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="대만 타이베이 로컬 맛집·야시장·근교 지도 &amp; 1분 일정표">
-<meta name="twitter:description" content="타이베이·지우펀 로컬 맛집·야시장·근교 20곳의 영업시간·브레이크타임, 비 오는 날 문 여는 곳, 1분 일정표 3코스와 숙소 최저가를 지도로 한눈에.">
+<meta name="twitter:description" content="타이베이·지우펀 로컬 맛집·야시장·근교 20곳의 영업시간·브레이크타임, 비 오는 날 문 여는 곳, 1분 일정표 5코스와 숙소 최저가를 지도로 한눈에.">
 <meta name="twitter:image" content="https://miravue-trip.github.io/taipeipick/assets/photo_cks.jpg">
 <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
   "name": "대만 타이베이 로컬 맛집·야시장·근교 지도 & 1분 일정표",
   "alternateName": "대만픽 · TaiwanPick (미라뷰 픽)",
   "url": "https://miravue-trip.github.io/taipeipick/",
-  "description": "타이베이·지우펀 여행 로컬 맛집·카페·야시장·관광지 20곳을 지도와 영업시간·브레이크타임·가능 언어까지 한눈에. 시먼딩·중산·신이·융캉제·스린·지우펀 근교 동선, 중정기념당·타이베이101, 비 오는 날 문 여는 곳, 1분 일정표 3코스, 동네별 숙소 최저가까지.",
+  "description": "타이베이·지우펀 여행 로컬 맛집·카페·야시장·관광지 20곳을 지도와 영업시간·브레이크타임·가능 언어까지 한눈에. 시먼딩·중산·신이·융캉제·스린·지우펀 근교 동선, 중정기념당·타이베이101, 비 오는 날 문 여는 곳, 1분 일정표 5코스, 동네별 숙소 최저가까지.",
   "inLanguage": "ko-KR",
   "isPartOf": {
     "@type": "WebSite",
@@ -844,6 +844,33 @@ img{display:block}
   .lp-quick{font-size:13px; min-height:48px; padding:12px 6px}
   .lp-quick .arr{font-size:13px}
 }
+
+/* ============================================================
+   [PD] 1분 일정표 — 도시 × 몇박몇일 선택 필터
+   ============================================================ */
+.plan-filter{margin:10px 16px 0; padding:9px 0 8px; background:#fff; border:1px solid var(--line2); border-radius:18px; box-shadow:var(--shadow-sm)}
+.pf-row{display:flex; align-items:center; gap:6px; padding:2px 0}
+.pf-row[hidden]{display:none}
+.pf-lab{flex:none; width:68px; padding-left:12px; box-sizing:border-box; font-size:10.5px; font-weight:900; letter-spacing:-.01em; color:var(--muted); line-height:1.25; word-break:keep-all}
+.pf-chips{flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; white-space:nowrap; padding:2px 12px 2px 0; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
+.pf-chips::-webkit-scrollbar{display:none}
+.pf-chip{flex:none; display:inline-flex; align-items:center; gap:3px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:#FFFDF9; font-family:inherit; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.15; color:var(--ink2); white-space:nowrap; cursor:pointer; transition:all .15s ease}
+.pf-chip:active{transform:scale(.97)}
+.pf-chip .pf-emoji{font-size:12.5px; line-height:1}
+.pf-chip.city.active{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px rgba(31,77,58,.22)}
+.pf-chip.dur.active{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 4px 12px rgba(233,116,74,.28)}
+.pf-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px 0}
+.pf-count{min-width:0; font-size:11.5px; font-weight:700; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pf-count b{color:var(--coral-deep); font-weight:900}
+.pf-reset{flex:none; border:none; background:none; padding:2px 0; font-family:inherit; font-size:11.5px; font-weight:800; color:var(--green); text-decoration:underline; text-underline-offset:2px; white-space:nowrap}
+.pf-reset[hidden]{display:none}
+.plan-empty{grid-column:1 / -1}
+.plan-empty p{margin:0; font-size:12.5px; line-height:1.6}
+.plan-empty button{display:block; margin:12px auto 0; cursor:pointer}
+@media (min-width: 768px){
+  .plan-filter{margin:14px var(--pad-d) 0}
+  .pf-chips{flex-wrap:wrap; overflow:visible; white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -945,7 +972,7 @@ img{display:block}
 
     <section class="section" id="sec-plan">
       <div class="sec-head">
-        <div><h2>🗓️ 1분 일정표</h2><p>고민 없이 따라가는 코스 3가지 · 시간표를 누르면 상세 카드가 열려요</p></div>
+        <div><h2>🗓️ 1분 일정표</h2><p>고민 없이 따라가는 코스 5가지 · 시간표를 누르면 상세 카드가 열려요</p></div>
         <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
       </div>
       <div class="plan-teaser" id="planTeaser"></div>
@@ -1022,6 +1049,20 @@ img{display:block}
       <p>시간표의 스팟을 누르면 <b>상세 카드</b>가 바로 열리고, <b>📍</b> 버튼을 누르면 <b>지도</b>에서 위치를 찾아줘요. 영업시간은 2026-12-20 기준이니 방문 전 한 번 더 확인하세요.</p>
     </div>
     <p class="disclosure-above plan-top-note">※ 안내: 본 페이지에는 제휴 링크가 포함되어 있으며, 구매·예약 시 일정액의 수수료를 제공받습니다.</p>
+    <div class="plan-filter" id="planFilter">
+      <div class="pf-row" id="planCityRow">
+        <span class="pf-lab">도시</span>
+        <div class="pf-chips" id="planCityChips" role="group" aria-label="도시 선택"></div>
+      </div>
+      <div class="pf-row">
+        <span class="pf-lab">몇박몇일</span>
+        <div class="pf-chips" id="planDurChips" role="group" aria-label="몇박몇일 선택"></div>
+      </div>
+      <div class="pf-foot">
+        <span class="pf-count" id="planCount" aria-live="polite"></span>
+        <button class="pf-reset" id="planReset" type="button" onclick="resetPlanFilter()" hidden>필터 초기화</button>
+      </div>
+    </div>
     <div class="plan-list" id="planList"></div>
     <div class="disclosure-box">
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
@@ -1942,7 +1983,7 @@ const SPOTS = [
 ];
 
 /* =====================================================================
-   [2-B] 1분 일정표 — 코스 3가지
+   [2-B] 1분 일정표 — 코스 5가지 (타이베이)
    각 step의 spot 값은 위 SPOTS의 id와 1:1로 연결됩니다.
    ===================================================================== */
 const ITINERARIES = [
@@ -1952,6 +1993,7 @@ const ITINERARIES = [
     "title": "비 오는 날 실내 코스",
     "sub": "101 전망대→딘타이펑→서점→미술관→우육면까지 젖지 않는 동선",
     "tag": "하루 · 6곳",
+    "duration": "day",
     "region": "all",
     "steps": [
       {
@@ -1987,11 +2029,117 @@ const ITINERARIES = [
     ]
   },
   {
+    "id": "ximen",
+    "emoji": "🏮",
+    "title": "시먼딩·만화 반나절 코스",
+    "sub": "용산사 → 시먼딩 → 서문홍루 → 닝샤 야시장",
+    "tag": "반나절 · 4곳",
+    "duration": "day",
+    "region": "all",
+    "steps": [
+      {
+        "time": "09:30",
+        "spot": "longshan-temple",
+        "note": "아침 참배와 사원 구경"
+      },
+      {
+        "time": "11:30",
+        "spot": "ximending",
+        "note": "시먼딩에서 점심·거리 구경"
+      },
+      {
+        "time": "14:00",
+        "spot": "ximen-red-house",
+        "note": "전시·카페에서 쉬어 가기"
+      },
+      {
+        "time": "17:30",
+        "spot": "ningxia-night-market",
+        "note": "야시장 노점 저녁"
+      }
+    ]
+  },
+  {
+    "id": "taipei-2n3d",
+    "emoji": "🧋",
+    "title": "타이베이 2박3일 핵심 코스",
+    "sub": "도착일 시먼딩 → 도심 전망·야시장 → 지우펀·스펀 → 공항",
+    "tag": "2박 3일 · 12곳",
+    "duration": "2n3d",
+    "region": "all",
+    "steps": [
+      {
+        "day": "DAY 1 · 도착일",
+        "time": "15:30",
+        "spot": "ximending",
+        "note": "숙소 체크인 후 시먼딩 산책"
+      },
+      {
+        "time": "17:00",
+        "spot": "ximen-red-house",
+        "note": "붉은 벽돌 문화공간 구경"
+      },
+      {
+        "time": "19:00",
+        "spot": "ningxia-night-market",
+        "note": "굴 오믈렛으로 첫 저녁"
+      },
+      {
+        "day": "DAY 2 · 도심",
+        "time": "09:00",
+        "spot": "cks-memorial-hall",
+        "note": "중정기념당과 자유광장"
+      },
+      {
+        "time": "11:00",
+        "spot": "din-tai-fung",
+        "note": "소룡포 본점 점심"
+      },
+      {
+        "time": "13:00",
+        "spot": "smoothie-house",
+        "note": "망고 빙수 디저트"
+      },
+      {
+        "time": "14:30",
+        "spot": "taipei-101",
+        "note": "전망대에서 도심 한눈에"
+      },
+      {
+        "time": "17:30",
+        "spot": "raohe-night-market",
+        "note": "라오허제 야시장 저녁"
+      },
+      {
+        "day": "DAY 3 · 지우펀·스펀 → 공항",
+        "time": "09:00",
+        "spot": "shifen-waterfall",
+        "note": "스펀 폭포 산책"
+      },
+      {
+        "time": "10:30",
+        "spot": "shifen-old-street",
+        "note": "선로 위 천등 체험"
+      },
+      {
+        "time": "13:00",
+        "spot": "jiufen-old-street",
+        "note": "지우펀 계단 골목 점심"
+      },
+      {
+        "time": "15:00",
+        "spot": "amei-teahouse",
+        "note": "차와 함께 지우펀 바다 전망"
+      }
+    ]
+  },
+  {
     "id": "first",
     "emoji": "🧭",
     "title": "첫 타이베이 3박4일 핵심 코스",
     "sub": "도착일부터 귀국일까지 — 처음 타이베이라면 이 순서로",
     "tag": "3박 4일 · 15곳",
+    "duration": "3n4d",
     "region": "all",
     "steps": [
       {
@@ -2076,32 +2224,118 @@ const ITINERARIES = [
     ]
   },
   {
-    "id": "ximen",
-    "emoji": "🏮",
-    "title": "시먼딩·만화 반나절 코스",
-    "sub": "용산사 → 시먼딩 → 서문홍루 → 닝샤 야시장",
-    "tag": "반나절 · 4곳",
+    "id": "taipei-4n5d",
+    "emoji": "🚂",
+    "title": "타이베이 4박5일 알찬 코스",
+    "sub": "도심·지우펀·스린·베이터우·융캉 — 20곳을 빠짐없이",
+    "tag": "4박 5일 · 20곳",
+    "duration": "4n5d",
     "region": "all",
     "steps": [
       {
-        "time": "09:30",
-        "spot": "longshan-temple",
-        "note": "아침 참배와 사원 구경"
+        "day": "DAY 1 · 도착일",
+        "time": "15:30",
+        "spot": "ximending",
+        "note": "숙소 체크인 후 시먼딩 산책"
       },
       {
-        "time": "11:30",
-        "spot": "ximending",
-        "note": "시먼딩에서 점심·거리 구경"
+        "time": "16:30",
+        "spot": "ximen-red-house",
+        "note": "붉은 벽돌 문화공간 구경"
+      },
+      {
+        "time": "18:30",
+        "spot": "longshan-temple",
+        "note": "등불 켜진 용산사"
+      },
+      {
+        "time": "19:30",
+        "spot": "ningxia-night-market",
+        "note": "굴 오믈렛으로 첫 저녁"
+      },
+      {
+        "day": "DAY 2 · 도심",
+        "time": "09:00",
+        "spot": "cks-memorial-hall",
+        "note": "중정기념당과 자유광장"
+      },
+      {
+        "time": "11:00",
+        "spot": "din-tai-fung",
+        "note": "소룡포 본점 점심"
+      },
+      {
+        "time": "12:30",
+        "spot": "smoothie-house",
+        "note": "망고 빙수 디저트"
       },
       {
         "time": "14:00",
-        "spot": "ximen-red-house",
-        "note": "전시·카페에서 쉬어 가기"
+        "spot": "taipei-101",
+        "note": "전망대에서 도심 한눈에"
+      },
+      {
+        "time": "16:00",
+        "spot": "eslite-songyan",
+        "note": "복합 서점·쇼핑몰 구경"
+      },
+      {
+        "time": "18:00",
+        "spot": "raohe-night-market",
+        "note": "라오허제 야시장 저녁"
+      },
+      {
+        "day": "DAY 3 · 지우펀·핑시",
+        "time": "09:00",
+        "spot": "shifen-waterfall",
+        "note": "스펀 폭포 산책"
+      },
+      {
+        "time": "10:30",
+        "spot": "shifen-old-street",
+        "note": "선로 위 천등 체험"
+      },
+      {
+        "time": "13:00",
+        "spot": "jiufen-old-street",
+        "note": "지우펀 계단 골목 점심"
+      },
+      {
+        "time": "15:00",
+        "spot": "amei-teahouse",
+        "note": "차와 함께 지우펀 야경"
+      },
+      {
+        "day": "DAY 4 · 스린·베이터우",
+        "time": "09:00",
+        "spot": "national-palace-museum",
+        "note": "국립고궁박물원 (월 휴무)"
+      },
+      {
+        "time": "12:00",
+        "spot": "grand-hotel",
+        "note": "원산 그랜드 호텔 구경·점심"
+      },
+      {
+        "time": "14:00",
+        "spot": "beitou-hot-spring",
+        "note": "베이터우 공중온천 (수 휴무)"
       },
       {
         "time": "17:30",
-        "spot": "ningxia-night-market",
-        "note": "야시장 노점 저녁"
+        "spot": "shilin-night-market",
+        "note": "스린 야시장 저녁"
+      },
+      {
+        "day": "DAY 5 · 중산 → 공항",
+        "time": "09:30",
+        "spot": "tfam",
+        "note": "타이베이 시립 미술관 (월 휴무)"
+      },
+      {
+        "time": "11:30",
+        "spot": "yongkang-beef-noodle",
+        "note": "융캉 우육면 점심 → 공항"
       }
     ]
   }
@@ -2701,11 +2935,94 @@ function planHTML(p){
     <ol class="plan-steps">${steps}</ol>
   </article>`;
 }
+/* ---- 일정표 필터: 도시 × 몇박몇일 ---- */
+const PLAN_DURATIONS = [
+  {id:'day',  label:'반나절/하루'},
+  {id:'1n2d', label:'1박2일'},
+  {id:'2n3d', label:'2박3일'},
+  {id:'3n4d', label:'3박4일'},
+  {id:'4n5d', label:'4박5일'}
+];
+const PLAN_CITY_OPTIONS = [];
+const PLAN_CITY_MAP = Object.fromEntries(PLAN_CITY_OPTIONS.map(c => [c.id, c]));
+const planFilter = { city:'all', dur:'all' };
+function planCityId(p){ return p.area || p.city || 'all'; }
+function planCityName(id){
+  const c = PLAN_CITY_OPTIONS.find(x => x.id === id);
+  return c ? c.name : '';
+}
+function planDurLabel(id){
+  const d = PLAN_DURATIONS.find(x => x.id === id);
+  return d ? d.label : '';
+}
+function planFiltered(){
+  return ITINERARIES.filter(p =>
+    (planFilter.city === 'all' || planCityId(p) === planFilter.city) &&
+    (planFilter.dur === 'all' || p.duration === planFilter.dur)
+  );
+}
+function renderPlanFilterChips(){
+  const cityRow = document.getElementById('planCityRow');
+  const cityBox = document.getElementById('planCityChips');
+  const durBox = document.getElementById('planDurChips');
+  const keepCity = cityBox ? cityBox.scrollLeft : 0;
+  const keepDur = durBox ? durBox.scrollLeft : 0;
+  if (cityRow && cityBox){
+    if (PLAN_CITY_OPTIONS.length > 1){
+      cityRow.hidden = false;
+      cityBox.innerHTML = [{id:'all', emoji:'✨', name:'전체'}].concat(PLAN_CITY_OPTIONS).map(c => {
+        const on = planFilter.city === c.id;
+        return `<button type="button" class="pf-chip city${on ? ' active' : ''}" aria-pressed="${on}" onclick="setPlanCity('${c.id}')"><span class="pf-emoji" aria-hidden="true">${c.emoji || ''}</span>${esc(c.name)}</button>`;
+      }).join('');
+    } else {
+      cityRow.hidden = true;
+    }
+  }
+  if (durBox){
+    const present = PLAN_DURATIONS.filter(d => ITINERARIES.some(p => p.duration === d.id));
+    const allOn = planFilter.dur === 'all';
+    durBox.innerHTML = `<button type="button" class="pf-chip dur${allOn ? ' active' : ''}" aria-pressed="${allOn}" onclick="setPlanDur('all')">전체</button>` +
+      present.map(d => {
+        const on = planFilter.dur === d.id;
+        return `<button type="button" class="pf-chip dur${on ? ' active' : ''}" aria-pressed="${on}" onclick="setPlanDur('${d.id}')">${d.label}</button>`;
+      }).join('');
+  }
+  if (cityBox) cityBox.scrollLeft = keepCity;
+  if (durBox) durBox.scrollLeft = keepDur;
+  requestAnimationFrame(() => {
+    if (cityBox) cityBox.scrollLeft = keepCity;
+    if (durBox) durBox.scrollLeft = keepDur;
+  });
+}
+function setPlanCity(id){ planFilter.city = id; renderPlan(); }
+function setPlanDur(id){ planFilter.dur = id; renderPlan(); }
+function resetPlanFilter(){ planFilter.city = 'all'; planFilter.dur = 'all'; renderPlan(); }
+function openPlan(id){
+  planFilter.city = 'all'; planFilter.dur = 'all';
+  renderPlan();
+  switchTab('plan');
+  scrollToId('plan-' + id);
+}
 function renderPlan(){
+  renderPlanFilterChips();
   const list = document.getElementById('planList');
-  if (list) list.innerHTML = ITINERARIES.map(planHTML).join('');
+  const items = planFiltered();
+  if (list){
+    list.innerHTML = items.length
+      ? items.map(planHTML).join('')
+      : `<div class="empty-state plan-empty"><b>해당 조건의 코스가 없어요.</b><p>다른 도시나 몇박몇일을 골라 보세요.</p><button type="button" onclick="resetPlanFilter()">전체 보기</button></div>`;
+  }
+  const count = document.getElementById('planCount');
+  if (count){
+    const bits = [];
+    if (planFilter.city !== 'all') bits.push(planCityName(planFilter.city));
+    if (planFilter.dur !== 'all') bits.push(planDurLabel(planFilter.dur));
+    count.innerHTML = `코스 <b>${items.length}</b>개` + (bits.length ? ` · ${esc(bits.join(' · '))}` : '');
+  }
+  const reset = document.getElementById('planReset');
+  if (reset) reset.hidden = !(planFilter.city !== 'all' || planFilter.dur !== 'all');
   const teaser = document.getElementById('planTeaser');
-  if (teaser) teaser.innerHTML = ITINERARIES.map(p => `<button class="plan-tease" onclick="switchTab('plan'); scrollToId('plan-${p.id}')">
+  if (teaser) teaser.innerHTML = ITINERARIES.map(p => `<button class="plan-tease" onclick="openPlan('${p.id}')">
       <span class="tl-emoji" aria-hidden="true">${p.emoji}</span>
       <span class="tl-txt"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span>
       <span class="arrow">›</span>
