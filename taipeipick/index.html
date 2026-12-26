@@ -2793,7 +2793,7 @@ function openSpot(id){
       <div class="info-grid">
         <div class="info-row"><span class="k">🌧️ 비 오는 날</span><span class="v">${rainPill(s)}</span></div>
         <div class="info-row"><span class="k">🗣️ 가능 언어</span><span class="v"><span class="lang-chips">${s.langs.map(l => `<span>${esc(l)}</span>`).join('')}</span></span></div>
-        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>${s.eveningOnly ? '저녁 영업 전용 · 브레이크타임 없음' : '브레이크타임 ' + (s.noBreak ? '없음' : '있음/확인 필요')} · 휴무 ${esc(s.closed)}</small></span></div>
+        <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>${s.eveningOnly ? '저녁 영업 전용' : '브레이크타임 ' + (s.noBreak ? '없음' : '있음/확인 필요')} · 휴무 ${esc(s.closed)}</small></span></div>
         <div class="info-row"><span class="k">📍 주소</span><span class="v">${esc(s.address)}</span></div>
         <div class="info-row"><span class="k">💵 가격대</span><span class="v">${esc(s.price)}</span></div>
         <div class="info-row"><span class="k">📝 현지 팁</span><span class="v">${s.localTip ? esc(s.localTip) : '<span class="local-pending">현지 체크 대기 중 — 확인되는 대로 업데이트</span>'}</span></div>
