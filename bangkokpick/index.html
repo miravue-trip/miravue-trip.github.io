@@ -68,7 +68,7 @@
   "mainEntity": {
     "@type": "ItemList",
     "name": "방콕·파타야·치앙마이·푸켓 로컬 관광지·맛집",
-    "numberOfItems": 41
+    "numberOfItems": 43
   }
 }
 </script>
@@ -637,7 +637,7 @@ img{display:block}
   .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
 }
 
-/* ---------- Miravue Pick 허브 내비 (도시 전환) ---------- */
+/* ---------- 루미우기 허브 내비 (도시 전환) ---------- */
 :root{--hub-nav-h:46px}
 .hub-sticky{position:sticky; top:0; z-index:60}
 .hub-sticky .topbar{position:static}
@@ -893,6 +893,41 @@ img{display:block}
   .plan-filter{margin:14px var(--pad-d) 0}
   .pf-chips{flex-wrap:wrap; overflow:visible; white-space:normal}
 }
+
+/* ===== [2026-12-27] 스팟 탭 상단 숙소 배너 · 인라인 제휴 배너 ===== */
+.stay-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.stay-nudge .stay-nudge-t{min-width:0}
+.stay-nudge b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.stay-nudge small{display:block; margin-top:2px; font-size:10.5px; font-weight:600; opacity:.88; line-height:1.4}
+.stay-nudge .ad-tag{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.42); font-size:9.5px; font-weight:700; vertical-align:1px; white-space:nowrap}
+.stay-nudge button{flex:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:var(--coral); color:#fff; font-family:inherit; font-size:11.5px; font-weight:800; padding:8px 11px; white-space:nowrap; letter-spacing:-.01em}
+.spot-inline{grid-column:1 / -1; background:var(--paper,#FFFDF9); border:1px solid var(--line,#EADFCB); border-radius:18px; padding:12px 13px; box-shadow:var(--shadow-sm,0 4px 14px rgba(48,36,18,.06)); margin:2px 0; min-width:0}
+.spot-inline .si-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:9px}
+.spot-inline .si-head b{font-size:13.5px; font-weight:900; letter-spacing:-.02em; color:var(--ink,#1E2B24)}
+.spot-inline .si-ad{font-size:9.5px; font-weight:700; color:var(--muted,#7C877F); border:1px solid var(--line,#EADFCB); border-radius:999px; padding:1px 6px; white-space:nowrap}
+.spot-inline .si-more{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--green,#1F4D3A); text-decoration:none; white-space:nowrap}
+.spot-inline .si-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.spot-inline .si-cards.si-cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spot-inline .si-card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line2,#F2E9DA); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; min-width:0}
+.spot-inline .si-card .si-photo{display:block; aspect-ratio:16/10; background:var(--green-soft,#E3EFE8); overflow:hidden}
+.spot-inline .si-card .si-photo img{width:100%; height:100%; object-fit:cover}
+.spot-inline .si-card .si-body{display:block; padding:7px 8px 8px; min-width:0}
+.spot-inline .si-card b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink,#1E2B24); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.spot-inline .si-card small{display:block; margin-top:3px; font-size:10px; font-weight:800; color:var(--coral-deep,#D75F36); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.spot-inline .si-card.si-card-wide{flex-direction:row; align-items:center; gap:9px; padding:9px 10px}
+.spot-inline .si-card .si-ico{flex:none; font-size:22px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--green-soft,#E3EFE8); border-radius:10px}
+.spot-inline .si-card.si-card-wide .si-body{padding:0}
+.spot-inline .si-note{margin:8px 0 0; font-size:9.5px; line-height:1.45; color:var(--muted,#7C877F); font-weight:500}
+@media (max-width:520px){
+  .stay-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
+  .stay-nudge b{font-size:14px}
+  .stay-nudge small{font-size:11px}
+  .spot-inline{padding:11px 10px; border-radius:16px}
+  .spot-inline .si-cards{gap:6px}
+  .spot-inline .si-card b{font-size:10.5px}
+  .spot-inline .si-card small{font-size:9px}
+  .spot-inline .si-more{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -900,7 +935,7 @@ img{display:block}
 
   <!-- ================= HUB NAV (도시 전환) ================= -->
   <div class="hub-sticky">
-  <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
+  <nav class="hub-nav" aria-label="루미우기 도시 전환">
     <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
     <a href="https://miravue-trip.github.io/japanpick/"><span class="cc">JP</span>일본</a>
     <a href="https://miravue-trip.github.io/vietnampick/"><span class="cc">VN</span>베트남</a>
@@ -916,7 +951,7 @@ img{display:block}
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
       </div>
       <div>
-        <div class="brand-name">ThailandPick<span class="dot">.</span></div>
+        <div class="brand-name">루미우기<span class="dot">.</span></div>
         <div class="brand-sub">태국 4개 도시 로컬 스팟</div>
       </div>
     </div>
@@ -947,7 +982,7 @@ img{display:block}
     <div class="hero">
       <div class="eyebrow">THAILAND LOCAL SPOTS · 2026</div>
       <h1>태국에서,<br><em>한 번에</em>.</h1>
-      <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 방콕 20곳 · 파타야 · 치앙마이 · 푸켓 21곳, 태국 4개 도시 41곳. 영업시간·브레이크타임·가능 언어를 한눈에 보고, LINE·전화로 한 줄 문의까지.</p>
+      <p class="sub">현지 로컬 스팟 + 비 오는 날 체크 — 방콕 20곳 · 파타야 · 치앙마이 · 푸켓 23곳, 태국 4개 도시 43곳. 영업시간·브레이크타임·가능 언어를 한눈에 보고, LINE·전화로 한 줄 문의까지.</p>
       <div class="hero-actions">
         <button class="btn-hero primary" onclick="goSpots({situation:'rainy'})">🌧️ 비 오는 날 OK 스팟</button>
       </div>
@@ -1031,7 +1066,7 @@ img{display:block}
       스팟 영업시간·휴무는 2026-12-23 기준 공개 정보로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>ThailandPick · 태국픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 41곳 + 1분 일정표<br>© 2026 ThailandPick<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 태국 픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 43곳 + 1분 일정표<br>© 2026 루미우기<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1056,9 +1091,13 @@ img{display:block}
         <div class="chips" id="sitChips"></div>
       </div>
     </div>
+    <div class="stay-nudge" id="stayNudge" hidden>
+      <div class="stay-nudge-t"><b id="stayNudgeTitle"></b><small id="stayNudgeSub"></small> <span class="ad-tag">광고·제휴</span></div>
+      <button type="button" id="stayNudgeBtn" onclick="goStayNudge()">숙소 보기 →</button>
+    </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
-      <b>ThailandPick · 태국픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 태국 픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1099,7 +1138,7 @@ img{display:block}
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>ThailandPick · 태국픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 로컬 스팟 + 1분 일정표<br>© 2026 ThailandPick<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 태국 픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 로컬 스팟 + 1분 일정표<br>© 2026 루미우기<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1154,7 +1193,7 @@ img{display:block}
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
-      <b>ThailandPick · 태국픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 41곳 + 1분 일정표<br>© 2026 ThailandPick<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 태국 픽</b><br>태국에서, 한 번에 — 방콕·파타야·치앙마이·푸켓 43곳 + 1분 일정표<br>© 2026 루미우기<br>일부 태국 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -2924,6 +2963,77 @@ const SPOTS = [
     "desc": "푸켓 남단의 일몰 명소. 곶 위 전망대에서 언덕과 바다가 이어지는 석양을 보고, 해 지기 전에 미리 자리를 잡는 게 좋다.",
     "hours": "상시 개방 (일몰 시간대 인기)",
     "photo": "photos/promthep-cape.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 19,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "partial",
+    "rainyNote": "터널·법당은 지붕 아래 · 숲길은 야외",
+    "langs": [
+      "태국어",
+      "영어 안내 일부"
+    ],
+    "price": "20바트 (현장 확인)",
+    "phone": "",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · Hotcatssan · CC BY-SA 4.0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "wat-umong",
+    "name": "Wat Umong Suan Phutthatham",
+    "kr": "왓 우몽 (터널 사원)",
+    "area": "chiangmai",
+    "region": "cm-doi",
+    "category": "Attraction",
+    "lat": 18.7831026,
+    "lng": 98.9525787,
+    "address": "135 Moo 10, Suthep, Mueang Chiang Mai, Chiang Mai 50200",
+    "desc": "도이수텝 가는 길목의 숲 사원. 14세기에 판 벽돌 터널 안에 불상이 모셔져 있고, 터널 위에는 체디와 연못이 있다. 도심에서 차로 약 20분, 입구에서 20바트.",
+    "hours": "매일 08:00–17:00 (터널은 낮 시간대 권장)",
+    "photo": "photos/wat-umong.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 17,
+    "noBreak": true,
+    "closed": "연중무휴",
+    "rainy": "ok",
+    "rainyNote": "2층 전시관 전체 실내 · 비 오는 날 OK",
+    "langs": [
+      "태국어",
+      "영어",
+      "중국어 일부"
+    ],
+    "price": "외국인 성인 200바트 (현장 확인)",
+    "phone": "+66 76 211 224",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · Akeluk · CC BY-SA 4.0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "thai-hua-museum",
+    "name": "Thai Hua Museum",
+    "kr": "타이후아 박물관",
+    "area": "phuket",
+    "region": "ph-oldtown",
+    "category": "Attraction",
+    "lat": 7.8856058,
+    "lng": 98.3868672,
+    "address": "28 Krabi Rd, Talat Nuea, Mueang Phuket, Phuket 83000",
+    "desc": "1934년 지은 시노포르투갈 양식 학교 건물을 박물관으로 쓴 곳. 푸켓으로 건너온 화교의 역사와 정착 과정, 중포 문화를 2층 전시실에서 본다. 올드타운 산책 중 비를 피하기 좋다.",
+    "hours": "매일 09:00–17:00",
+    "photo": "photos/thai-hua-museum.jpg"
   }
 ];
 
@@ -4339,8 +4449,94 @@ function filterSummaryPrefix(){
   SITS.forEach(s => { if (state.situations.has(s.id)) parts.push(s.label); });
   return parts.join(' · ');
 }
+const STAY_NUDGE = {
+  all: { name:'태국', scroll:'sec-stay', agoda:'bangkok', sub:'도시를 고르면 그 도시 추천 숙소가 바뀌어요 · 아고다 실시간 최저가 비교', cards:[] },
+  'bangkok': { name:'방콕', scroll:'sec-stay', agoda:'bangkok', sub:'시암 · 아속·수쿰윗 · 짜오프라야 · 카오산 · 아리 — 아고다 실시간 최저가 비교', cards:[] },
+  'pattaya': { name:'파타야', scroll:'sec-stay', agoda:'pattaya', sub:'나클루아 · 파타야 비치 · 조티엔 — 아고다 실시간 최저가 비교', cards:[] },
+  'chiangmai': { name:'치앙마이', scroll:'sec-stay', agoda:'chiangmai', sub:'도이수텝 · 올드시티 · 님만해민 · 와로롯 — 아고다 실시간 최저가 비교', cards:[] },
+  'phuket': { name:'푸켓', scroll:'sec-stay', agoda:'phuket', sub:'빠통 · 올드타운 · 차롱 · 프롬텝 — 아고다 실시간 최저가 비교', cards:[] }
+};
+
+/* =====================================================================
+   [12] 스팟 탭 상단 숙소 배너 + 인라인 제휴 배너 (도시 연동 · 2026-12-27)
+   ===================================================================== */
+function sbKey(){
+  return (state.area && AREA_MAP[state.area] && STAY_NUDGE[state.area]) ? state.area : 'all';
+}
+function sbCfg(){
+  const key = sbKey();
+  return STAY_NUDGE[key] || STAY_NUDGE.all;
+}
+function updateStayNudge(){
+  const n = document.getElementById('stayNudge');
+  if (!n) return;
+  const cfg = sbCfg();
+  document.getElementById('stayNudgeTitle').textContent = '🏨 ' + cfg.name + ' 추천 숙소';
+  document.getElementById('stayNudgeSub').textContent = cfg.sub;
+  n.hidden = false;
+}
+function goStayNudge(){
+  const cfg = sbCfg();
+  switchTab('market');
+  scrollToId(cfg.scroll);
+}
+function sbCards(cfg){
+  if (cfg.cards && cfg.cards.length) return cfg.cards.slice(0, 3);
+  
+  const key = sbKey();
+  if (key === 'all'){
+    return LP_CITY_ORDER.slice(0, 3).filter(function(id){ return LP_CMP[id]; }).map(function(id){
+      return { name: LP_CMP[id].name + ' 숙소 최저가 비교', href: affUrl('agoda', id), img: LP_CMP[id].photo, alt: LP_CMP[id].alt };
+    });
+  }
+  const rs = REGIONS.filter(function(r){ return r.id !== 'all' && r.area === key; }).slice(0, 3);
+  return rs.map(function(r){
+    const s0 = SPOTS.find(function(s){ return s.region === r.id; }) || {};
+    return { name: r.name + ' 숙소 최저가 비교', href: affUrl('agoda', r.id), img: s0.photo || '', alt: r.name };
+  });
+}
+function stayBannerHTML(){
+  const cfg = sbCfg();
+  const cards = sbCards(cfg).slice(0, 3);
+  const agodaHref = affUrl('agoda', cfg.agoda);
+  return '<div class="spot-inline spot-stay-inline" aria-label="' + esc(cfg.name) + ' 추천 숙소">'
+    + '<div class="si-head"><b>🏨 ' + esc(cfg.name) + ' 추천 숙소</b><span class="si-ad">광고·아고다 제휴</span>'
+    + (agodaHref ? '<a class="si-more" href="' + esc(agodaHref) + '" target="_blank" rel="sponsored noopener noreferrer">실시간 가격 보기 →</a>' : '')
+    + '</div><div class="si-cards">'
+    + cards.map(function(c){
+      return '<a class="si-card" href="' + esc(c.href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-photo">' + (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.alt || c.name) + '" loading="lazy" decoding="async">' : '') + '</span>'
+        + '<span class="si-body"><b>' + esc(c.name) + '</b><small>실시간 가격 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">※ 광고·제휴 · 숙소 링크는 아고다 파트너스·네이버 여행 커넥트 제휴 링크로, 예약 시 일정액의 수수료를 제공받습니다. 가격은 실시간 변동.</p></div>';
+}
+function prepBannerHTML(){
+  const items = ['raincoat', 'adapter'].map(function(k){ return GOODS.find(function(g){ return g.key === k; }); }).filter(Boolean);
+  if (!items.length) return '';
+  return '<div class="spot-inline spot-prep-inline" aria-label="비 오는 날 준비물">'
+    + '<div class="si-head"><b>🧳 비 오는 날 준비물</b><span class="si-ad">광고·쿠팡 파트너스</span></div>'
+    + '<div class="si-cards si-cards-2">'
+    + items.map(function(g){
+      const href = affUrl('coupang', g.key);
+      if (!href) return '';
+      return '<a class="si-card si-card-wide" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-ico" aria-hidden="true">' + (g.icon || '🧳') + '</span>'
+        + '<span class="si-body"><b>' + esc(g.title) + '</b><small>쿠팡에서 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
+}
+function withSpotBanners(cards){
+  const stay = stayBannerHTML(), prep = prepBannerHTML();
+  const out = cards.slice();
+  if (cards.length >= 12){ out.splice(6, 0, stay); out.splice(13, 0, prep); }
+  else if (cards.length >= 6){ out.splice(6, 0, stay); out.push(prep); }
+  else { out.push(stay, prep); }
+  return out.join('');
+}
+
 function renderSpotList(){
   const list = filteredSpots();
+  updateStayNudge();
   const rc = document.getElementById('resultCount');
   const el = document.getElementById('spotList');
   if (!list.length){
@@ -4349,11 +4545,11 @@ function renderSpotList(){
     rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()}${total > 1 ? ' · 조건이 너무 많아요' : ''} ·</span><b>0곳</b>`;
     el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
       + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
-        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '') + stayBannerHTML() + prepBannerHTML();
     return;
   }
   rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()} ·</span><b>${list.length}곳</b>`;
-  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
+  el.innerHTML = withSpotBanners(list.map(s => spotCardHTML(s)));
 }
 
 function goSpots(opts){
@@ -4881,6 +5077,15 @@ function openAff(kind, key){
   }
   window.open(url, '_blank', 'noopener');
 }
+function wonBand(v){
+  // 1원 단위 가격은 10만 원 단위 내림 가격대로 (387,030 → '30만 원대~', 85,000 → '8만 원대~')
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return '';
+  const n = Number(t.replace(/[^0-9.]/g, ''));
+  if (!isFinite(n) || n <= 0 || !/[0-9]/.test(t)) return t; // '무료' 등은 그대로
+  const band = n < 100000 ? (Math.max(1, Math.floor(n / 10000)) + '만 원대') : ((Math.floor(n / 100000) * 10) + '만 원대');
+  return band + '~';
+}
 function affBtn(kind, key, label, cls){
   const url = affUrl(kind, key);
   if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
@@ -4903,8 +5108,8 @@ function renderMarket(){
   if (tourList) tourList.innerHTML = TOURS.map(t => `
     <div class="good">
       <div class="ico">${t.icon}</div>
-      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
-      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(wonBand(t.price))}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '실시간 가격 보기', 'naver')}</div>
     </div>`).join('');
 
   // 숙소 (아고다 · 도시/동네별) — 도시 필터(state.stayArea) 적용
@@ -4988,9 +5193,9 @@ async function loadPickExtras(){
         return '<div class="good pick-extra">'
           + '<div class="ico">✈️</div>'
           + '<div class="txt"><b>' + esc(p.title) + '</b>'
-          + (p.price ? '<span class="tour-price">' + esc(p.price) + '원~</span>' : '')
+          + (p.price ? '<span class="tour-price">' + esc(wonBand(p.price)) + '</span>' : '')
           + '<small>' + esc(p.desc || sub) + '</small></div>'
-          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">패키지 보기</a></div>'
+          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">실시간 가격 보기</a></div>'
           + '</div>';
       }).join(''));
     }

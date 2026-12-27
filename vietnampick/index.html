@@ -677,7 +677,7 @@ img{display:block}
   .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
 }
 
-/* ---------- Miravue Pick 허브 내비 (도시 전환) ---------- */
+/* ---------- 루미우기 허브 내비 (도시 전환) ---------- */
 :root{--hub-nav-h:46px}
 .hub-sticky{position:sticky; top:0; z-index:60}
 .hub-sticky .topbar{position:static}
@@ -929,6 +929,41 @@ img{display:block}
   .plan-filter{margin:14px var(--pad-d) 0}
   .pf-chips{flex-wrap:wrap; overflow:visible; white-space:normal}
 }
+
+/* ===== [2026-12-27] 스팟 탭 상단 숙소 배너 · 인라인 제휴 배너 ===== */
+.stay-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.stay-nudge .stay-nudge-t{min-width:0}
+.stay-nudge b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.stay-nudge small{display:block; margin-top:2px; font-size:10.5px; font-weight:600; opacity:.88; line-height:1.4}
+.stay-nudge .ad-tag{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.42); font-size:9.5px; font-weight:700; vertical-align:1px; white-space:nowrap}
+.stay-nudge button{flex:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:var(--coral); color:#fff; font-family:inherit; font-size:11.5px; font-weight:800; padding:8px 11px; white-space:nowrap; letter-spacing:-.01em}
+.spot-inline{grid-column:1 / -1; background:var(--paper,#FFFDF9); border:1px solid var(--line,#EADFCB); border-radius:18px; padding:12px 13px; box-shadow:var(--shadow-sm,0 4px 14px rgba(48,36,18,.06)); margin:2px 0; min-width:0}
+.spot-inline .si-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:9px}
+.spot-inline .si-head b{font-size:13.5px; font-weight:900; letter-spacing:-.02em; color:var(--ink,#1E2B24)}
+.spot-inline .si-ad{font-size:9.5px; font-weight:700; color:var(--muted,#7C877F); border:1px solid var(--line,#EADFCB); border-radius:999px; padding:1px 6px; white-space:nowrap}
+.spot-inline .si-more{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--green,#1F4D3A); text-decoration:none; white-space:nowrap}
+.spot-inline .si-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.spot-inline .si-cards.si-cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spot-inline .si-card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line2,#F2E9DA); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; min-width:0}
+.spot-inline .si-card .si-photo{display:block; aspect-ratio:16/10; background:var(--green-soft,#E3EFE8); overflow:hidden}
+.spot-inline .si-card .si-photo img{width:100%; height:100%; object-fit:cover}
+.spot-inline .si-card .si-body{display:block; padding:7px 8px 8px; min-width:0}
+.spot-inline .si-card b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink,#1E2B24); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.spot-inline .si-card small{display:block; margin-top:3px; font-size:10px; font-weight:800; color:var(--coral-deep,#D75F36); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.spot-inline .si-card.si-card-wide{flex-direction:row; align-items:center; gap:9px; padding:9px 10px}
+.spot-inline .si-card .si-ico{flex:none; font-size:22px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--green-soft,#E3EFE8); border-radius:10px}
+.spot-inline .si-card.si-card-wide .si-body{padding:0}
+.spot-inline .si-note{margin:8px 0 0; font-size:9.5px; line-height:1.45; color:var(--muted,#7C877F); font-weight:500}
+@media (max-width:520px){
+  .stay-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
+  .stay-nudge b{font-size:14px}
+  .stay-nudge small{font-size:11px}
+  .spot-inline{padding:11px 10px; border-radius:16px}
+  .spot-inline .si-cards{gap:6px}
+  .spot-inline .si-card b{font-size:10.5px}
+  .spot-inline .si-card small{font-size:9px}
+  .spot-inline .si-more{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -936,7 +971,7 @@ img{display:block}
 
   <!-- ================= HUB NAV (도시 전환) ================= -->
   <div class="hub-sticky">
-  <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
+  <nav class="hub-nav" aria-label="루미우기 도시 전환">
     <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
     <a href="https://miravue-trip.github.io/japanpick/"><span class="cc">JP</span>일본</a>
     <a href="https://miravue-trip.github.io/vietnampick/" aria-current="page"><span class="cc">VN</span>베트남</a>
@@ -952,7 +987,7 @@ img{display:block}
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
       </div>
       <div>
-        <div class="brand-name">VietnamPick<span class="dot">.</span></div>
+        <div class="brand-name">루미우기<span class="dot">.</span></div>
         <div class="brand-sub">베트남 5대 도시 로컬 스팟</div>
       </div>
     </div>
@@ -1067,7 +1102,7 @@ img{display:block}
       스팟 영업시간·휴무는 2026-12-23 기준 공개 정보와 현장 제보로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>VietnamPick · 베트남픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 VietnamPick<br><div class="foot-actions">
+      <b>루미우기 · 베트남 픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br><div class="foot-actions">
         <a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
         <a class="foot-link" href="https://dreamboat.kr/discover/vietnampick-vietnam-local-map-rainy-day" target="_blank" rel="noopener">드림보트 소개 글</a>
       </div>
@@ -1095,13 +1130,13 @@ img{display:block}
         <div class="chips" id="sitChips"></div>
       </div>
     </div>
-    <div class="nt-nudge" id="ntStayNudge" hidden>
-      <div class="nt-nudge-t"><b>🏨 나트랑 추천 숙소</b><small>아미아나 · 하바나 · 멜리아 빈펄 · 하얏트 · 더 아남 — 최저 64,038원~</small></div>
-      <button type="button" onclick="goNtHotels()">숙소 보기 →</button>
+    <div class="stay-nudge" id="stayNudge" hidden>
+      <div class="stay-nudge-t"><b id="stayNudgeTitle"></b><small id="stayNudgeSub"></small> <span class="ad-tag">광고·제휴</span></div>
+      <button type="button" id="stayNudgeBtn" onclick="goStayNudge()">숙소 보기 →</button>
     </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
-      <b>VietnamPick · 베트남픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><div class="foot-actions">
+      <b>루미우기 · 베트남 픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><div class="foot-actions">
         <a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
         <a class="foot-link" href="https://dreamboat.kr/discover/vietnampick-vietnam-local-map-rainy-day" target="_blank" rel="noopener">드림보트 소개 글</a>
       </div>
@@ -1145,7 +1180,7 @@ img{display:block}
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>VietnamPick · 베트남픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 VietnamPick<br><div class="foot-actions">
+      <b>루미우기 · 베트남 픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 루미우기<br><div class="foot-actions">
         <a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
         <a class="foot-link" href="https://dreamboat.kr/discover/vietnampick-vietnam-local-map-rainy-day" target="_blank" rel="noopener">드림보트 소개 글</a>
       </div>
@@ -1164,7 +1199,7 @@ img{display:block}
     <section class="aff-block nth-block" id="sec-nt-hotels">
       <div class="aff-head">
         <span class="aff-src src-naver">네이버 여행 커넥트</span>
-        <h2>🏨 베트남 추천 숙소</h2><p id="hotelHeadSub">나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 64,038원~</p>
+        <h2>🏨 베트남 추천 숙소</h2><p id="hotelHeadSub">나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 6만 원대~</p>
       </div>
       <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 최저가(변동 가능)예요.</p>
       <div class="chips stay-area-chips" id="hotelAreaChips" role="group" aria-label="추천 숙소 도시 필터"></div>
@@ -1352,7 +1387,7 @@ img{display:block}
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
-      <b>VietnamPick · 베트남픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 VietnamPick<br><div class="foot-actions">
+      <b>루미우기 · 베트남 픽</b><br>다낭·호이안·호치민·하노이·나트랑·푸꾸옥에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br><div class="foot-actions">
         <a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
         <a class="foot-link" href="https://dreamboat.kr/discover/vietnampick-vietnam-local-map-rainy-day" target="_blank" rel="noopener">드림보트 소개 글</a>
       </div>
@@ -3043,7 +3078,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": false,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -3078,7 +3113,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": true,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -3149,7 +3184,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": true,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -3218,7 +3253,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": false,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -3429,7 +3464,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": true,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -3501,7 +3536,7 @@ const SPOTS = [
     "zalo": "",
     "messenger": "",
     "kakao": "",
-    "photoNote": "실사 사진 · Miravue",
+    "photoNote": "실사 사진 · 루미우기",
     "editor": true,
     "verifiedAt": "2026-12-20",
     "localTip": "",
@@ -7042,10 +7077,6 @@ function scrollToId(id){
     if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
   }, 60);
 }
-function goNtHotels(){
-  switchTab('market');
-  scrollToId('sec-nt-hotels');
-}
 
 function renderHome(){
   // 오늘의 픽 — KST 날짜 시드로 매일 자정 자동 교체
@@ -7211,10 +7242,107 @@ function filterSummaryPrefix(){
   SITS.forEach(s => { if (state.situations.has(s.id)) parts.push(s.label); });
   return parts.join(' · ');
 }
+const STAY_NUDGE = {
+  all: { name:'베트남', scroll:'sec-nt-hotels', agoda:'danang', sub:'도시를 고르면 그 도시 추천 숙소가 바뀌어요 · 아고다 실시간 최저가 비교', cards:[] },
+  danang: { name:'다낭·호이안', scroll:'sec-nt-hotels', agoda:'danang', sub:'멜리아 빈펄 다낭 리버프런트 · 신라 모노그램 다낭 · 푸라마 리조트 다낭 — 최저 8만 원대~', cards:[
+    { name:'멜리아 빈펄 다낭 리버프런트', href:'https://naver.me/Fc6Jl5Sh', img:'hotels/danang-melia-riverfront.jpg', alt:'멜리아 빈펄 다낭 리버프런트 리버뷰 수영장' },
+    { name:'신라 모노그램 다낭', href:'https://naver.me/5Ne2SMUI', img:'hotels/danang-shilla-monogram.jpg', alt:'신라 모노그램 다낭 오션뷰 객실' },
+    { name:'푸라마 리조트 다낭', href:'https://naver.me/G1p3CmSr', img:'hotels/danang-purama.jpg', alt:'푸라마 리조트 다낭 로비 라운지' }
+  ] },
+  nhatrang: { name:'나트랑', scroll:'sec-nt-hotels', agoda:'nhatrang', sub:'아미아나 · 하바나 · 멜리아 빈펄 · 하얏트 · 더 아남 — 최저 6만 원대~', cards:[
+    { name:'아미아나 리조트 나트랑', href:'https://naver.me/xy7ZSJqM', img:'hotels/nhatrang-amiana.jpg', alt:'아미아나 리조트 나트랑 객실' },
+    { name:'하바나 나트랑 호텔', href:'https://naver.me/GgUnK2fi', img:'hotels/nhatrang-havana.jpg', alt:'하바나 나트랑 호텔 인피니티 풀' },
+    { name:'멜리아 빈펄 깜라인 비치 리조트', href:'https://naver.me/xcgGVWil', img:'hotels/nhatrang-melia-vinpearl.jpg', alt:'멜리아 빈펄 깜라인 비치 리조트 빌라와 수영장' }
+  ] },
+  phuquoc: { name:'푸꾸옥', scroll:'sec-nt-hotels', agoda:'phuquoc', sub:'프리미어 레지던스 · 베스트 웨스턴 · 크라운 플라자 · 노보텔 — 최저 10만 원대~', cards:[
+    { name:'프리미어 레지던스 푸꾸옥 에메랄드 베이', href:'https://naver.me/xSBhVB9O', img:'hotels/phuquoc-premier-emerald.jpg', alt:'프리미어 레지던스 푸꾸옥 에메랄드 베이 욕실과 침실' },
+    { name:'베스트 웨스턴 프리미어 소나씨 푸꾸옥', href:'https://naver.me/5K6iE6rh', img:'hotels/phuquoc-bestwestern-sonasea.jpg', alt:'베스트 웨스턴 프리미어 소나씨 푸꾸옥 거실' },
+    { name:'크라운 플라자 푸꾸옥 스타베이', href:'https://naver.me/GUT29TQH', img:'hotels/phuquoc-crowne-plaza-starbay.jpg', alt:'크라운 플라자 푸꾸옥 스타베이 호텔 전경' }
+  ] },
+  hcm: { name:'호치민', scroll:'sec-stay', agoda:'hcm', sub:'동커이 · 벤탄 · 타오디엔 · 푸미흥 — 아고다 실시간 최저가 비교', cards:[] },
+  hanoi: { name:'하노이', scroll:'sec-stay', agoda:'hanoi', sub:'올드쿼터 · 바딘 · 서호 — 아고다 실시간 최저가 비교', cards:[] }
+};
+
+/* =====================================================================
+   [12] 스팟 탭 상단 숙소 배너 + 인라인 제휴 배너 (도시 연동 · 2026-12-27)
+   ===================================================================== */
+function sbKey(){
+  return (state.area && AREA_MAP[state.area] && STAY_NUDGE[state.area]) ? state.area : 'all';
+}
+function sbCfg(){
+  const key = sbKey();
+  return STAY_NUDGE[key] || STAY_NUDGE.all;
+}
+function updateStayNudge(){
+  const n = document.getElementById('stayNudge');
+  if (!n) return;
+  const cfg = sbCfg();
+  document.getElementById('stayNudgeTitle').textContent = '🏨 ' + cfg.name + ' 추천 숙소';
+  document.getElementById('stayNudgeSub').textContent = cfg.sub;
+  n.hidden = false;
+}
+function goStayNudge(){
+  const cfg = sbCfg();
+  switchTab('market');
+  scrollToId(cfg.scroll);
+}
+function sbCards(cfg){
+  if (cfg.cards && cfg.cards.length) return cfg.cards.slice(0, 3);
+  
+  const key = sbKey();
+  if (key === 'all'){
+    return ['danang', 'hcm', 'nhatrang'].filter(function(id){ return LP_CMP[id]; }).map(function(id){
+      return { name: LP_CMP[id].name + ' 숙소 최저가 비교', href: affUrl('agoda', id), img: LP_CMP[id].photo, alt: LP_CMP[id].alt };
+    });
+  }
+  const rs = REGIONS.filter(function(r){ return r.id !== 'all' && r.area === key; }).slice(0, 3);
+  return rs.map(function(r){
+    const s0 = SPOTS.find(function(s){ return s.region === r.id; }) || {};
+    return { name: r.name + ' 숙소 최저가 비교', href: affUrl('agoda', cfg.agoda), img: s0.photo || '', alt: r.name };
+  });
+}
+function stayBannerHTML(){
+  const cfg = sbCfg();
+  const cards = sbCards(cfg).slice(0, 3);
+  const agodaHref = affUrl('agoda', cfg.agoda);
+  return '<div class="spot-inline spot-stay-inline" aria-label="' + esc(cfg.name) + ' 추천 숙소">'
+    + '<div class="si-head"><b>🏨 ' + esc(cfg.name) + ' 추천 숙소</b><span class="si-ad">광고·아고다 제휴</span>'
+    + (agodaHref ? '<a class="si-more" href="' + esc(agodaHref) + '" target="_blank" rel="sponsored noopener noreferrer">실시간 가격 보기 →</a>' : '')
+    + '</div><div class="si-cards">'
+    + cards.map(function(c){
+      return '<a class="si-card" href="' + esc(c.href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-photo">' + (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.alt || c.name) + '" loading="lazy" decoding="async">' : '') + '</span>'
+        + '<span class="si-body"><b>' + esc(c.name) + '</b><small>실시간 가격 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">※ 광고·제휴 · 숙소 링크는 아고다 파트너스·네이버 여행 커넥트 제휴 링크로, 예약 시 일정액의 수수료를 제공받습니다. 가격은 실시간 변동.</p></div>';
+}
+function prepBannerHTML(){
+  const items = ['raincoat', 'adapter'].map(function(k){ return GOODS.find(function(g){ return g.key === k; }); }).filter(Boolean);
+  if (!items.length) return '';
+  return '<div class="spot-inline spot-prep-inline" aria-label="비 오는 날 준비물">'
+    + '<div class="si-head"><b>🧳 비 오는 날 준비물</b><span class="si-ad">광고·쿠팡 파트너스</span></div>'
+    + '<div class="si-cards si-cards-2">'
+    + items.map(function(g){
+      const href = affUrl('coupang', g.key);
+      if (!href) return '';
+      return '<a class="si-card si-card-wide" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-ico" aria-hidden="true">' + (g.icon || '🧳') + '</span>'
+        + '<span class="si-body"><b>' + esc(g.title) + '</b><small>쿠팡에서 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
+}
+function withSpotBanners(cards){
+  const stay = stayBannerHTML(), prep = prepBannerHTML();
+  const out = cards.slice();
+  if (cards.length >= 12){ out.splice(6, 0, stay); out.splice(13, 0, prep); }
+  else if (cards.length >= 6){ out.splice(6, 0, stay); out.push(prep); }
+  else { out.push(stay, prep); }
+  return out.join('');
+}
+
 function renderSpotList(){
   const list = filteredSpots();
-  const nudge = document.getElementById('ntStayNudge');
-  if (nudge) nudge.hidden = !(state.area === 'nhatrang' || state.region === 'nt-beach' || state.region === 'nt-north' || state.region === 'nt-south');
+  updateStayNudge();
   const rc = document.getElementById('resultCount');
   const el = document.getElementById('spotList');
   if (!list.length){
@@ -7223,11 +7351,11 @@ function renderSpotList(){
     rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()}${total > 1 ? ' · 조건이 너무 많아요' : ''} ·</span><b>0곳</b>`;
     el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
       + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
-        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '') + stayBannerHTML() + prepBannerHTML();
     return;
   }
   rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()} ·</span><b>${list.length}곳</b>`;
-  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
+  el.innerHTML = withSpotBanners(list.map(s => spotCardHTML(s)));
 }
 
 function goSpots(opts){
@@ -7754,6 +7882,15 @@ function openAff(kind, key){
   }
   window.open(url, '_blank', 'noopener');
 }
+function wonBand(v){
+  // 1원 단위 가격은 10만 원 단위 내림 가격대로 (387,030 → '30만 원대~', 85,000 → '8만 원대~')
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return '';
+  const n = Number(t.replace(/[^0-9.]/g, ''));
+  if (!isFinite(n) || n <= 0 || !/[0-9]/.test(t)) return t; // '무료' 등은 그대로
+  const band = n < 100000 ? (Math.max(1, Math.floor(n / 10000)) + '만 원대') : ((Math.floor(n / 100000) * 10) + '만 원대');
+  return band + '~';
+}
 function affBtn(kind, key, label, cls){
   const url = affUrl(kind, key);
   if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
@@ -7775,8 +7912,8 @@ function renderMarket(){
   document.getElementById('tourList').innerHTML = TOURS.map(t => `
     <div class="good">
       <div class="ico">${t.icon}</div>
-      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
-      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(wonBand(t.price))}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '실시간 가격 보기', 'naver')}</div>
     </div>`).join('');
 
   // 숙소 (아고다 · 동네별) — 도시 필터(state.stayArea) 적용
@@ -7846,7 +7983,7 @@ function renderStayList(){
   if (hEmpty) hEmpty.hidden = (shown > 0);
   const hSub = document.getElementById('hotelHeadSub');
   if (hSub) hSub.textContent = state.stayArea === 'all'
-    ? `전체 ${shown}곳 · 나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 64,038원~`
+    ? `전체 ${shown}곳 · 나트랑 5곳 · 다낭 5곳 · 푸꾸옥 5곳 · 계속 추가 중 | 5성급 · 최저 6만 원대~`
     : (shown
         ? `${AREA_MAP[state.stayArea].name} 추천 숙소 ${shown}곳 · 최저가 보기 | 5성급`
         : `${AREA_MAP[state.stayArea].name} 추천 숙소 · 준비 중 | 5성급`);
@@ -7877,9 +8014,9 @@ async function loadPickExtras(){
         return '<div class="good pick-extra">'
           + '<div class="ico">✈️</div>'
           + '<div class="txt"><b>' + esc(p.title) + '</b>'
-          + (p.price ? '<span class="tour-price">' + esc(p.price) + '원~</span>' : '')
+          + (p.price ? '<span class="tour-price">' + esc(wonBand(p.price)) + '</span>' : '')
           + '<small>' + esc(p.desc || sub) + '</small></div>'
-          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">패키지 보기</a></div>'
+          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">실시간 가격 보기</a></div>'
           + '</div>';
       }).join(''));
     }

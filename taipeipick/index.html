@@ -68,7 +68,7 @@
   "mainEntity": {
     "@type": "ItemList",
     "name": "타이베이·지우펀 로컬 맛집·야시장",
-    "numberOfItems": 20
+    "numberOfItems": 24
   }
 }
 </script>
@@ -638,7 +638,7 @@ img{display:block}
   .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
 }
 
-/* ---------- Miravue Pick 허브 내비 (도시 전환) ---------- */
+/* ---------- 루미우기 허브 내비 (도시 전환) ---------- */
 :root{--hub-nav-h:46px}
 .hub-sticky{position:sticky; top:0; z-index:60}
 .hub-sticky .topbar{position:static}
@@ -877,6 +877,41 @@ img{display:block}
   .plan-filter{margin:14px var(--pad-d) 0}
   .pf-chips{flex-wrap:wrap; overflow:visible; white-space:normal}
 }
+
+/* ===== [2026-12-27] 스팟 탭 상단 숙소 배너 · 인라인 제휴 배너 ===== */
+.stay-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.stay-nudge .stay-nudge-t{min-width:0}
+.stay-nudge b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+.stay-nudge small{display:block; margin-top:2px; font-size:10.5px; font-weight:600; opacity:.88; line-height:1.4}
+.stay-nudge .ad-tag{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.42); font-size:9.5px; font-weight:700; vertical-align:1px; white-space:nowrap}
+.stay-nudge button{flex:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:var(--coral); color:#fff; font-family:inherit; font-size:11.5px; font-weight:800; padding:8px 11px; white-space:nowrap; letter-spacing:-.01em}
+.spot-inline{grid-column:1 / -1; background:var(--paper,#FFFDF9); border:1px solid var(--line,#EADFCB); border-radius:18px; padding:12px 13px; box-shadow:var(--shadow-sm,0 4px 14px rgba(48,36,18,.06)); margin:2px 0; min-width:0}
+.spot-inline .si-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:9px}
+.spot-inline .si-head b{font-size:13.5px; font-weight:900; letter-spacing:-.02em; color:var(--ink,#1E2B24)}
+.spot-inline .si-ad{font-size:9.5px; font-weight:700; color:var(--muted,#7C877F); border:1px solid var(--line,#EADFCB); border-radius:999px; padding:1px 6px; white-space:nowrap}
+.spot-inline .si-more{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--green,#1F4D3A); text-decoration:none; white-space:nowrap}
+.spot-inline .si-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.spot-inline .si-cards.si-cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spot-inline .si-card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line2,#F2E9DA); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; min-width:0}
+.spot-inline .si-card .si-photo{display:block; aspect-ratio:16/10; background:var(--green-soft,#E3EFE8); overflow:hidden}
+.spot-inline .si-card .si-photo img{width:100%; height:100%; object-fit:cover}
+.spot-inline .si-card .si-body{display:block; padding:7px 8px 8px; min-width:0}
+.spot-inline .si-card b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink,#1E2B24); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.spot-inline .si-card small{display:block; margin-top:3px; font-size:10px; font-weight:800; color:var(--coral-deep,#D75F36); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.spot-inline .si-card.si-card-wide{flex-direction:row; align-items:center; gap:9px; padding:9px 10px}
+.spot-inline .si-card .si-ico{flex:none; font-size:22px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--green-soft,#E3EFE8); border-radius:10px}
+.spot-inline .si-card.si-card-wide .si-body{padding:0}
+.spot-inline .si-note{margin:8px 0 0; font-size:9.5px; line-height:1.45; color:var(--muted,#7C877F); font-weight:500}
+@media (max-width:520px){
+  .stay-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
+  .stay-nudge b{font-size:14px}
+  .stay-nudge small{font-size:11px}
+  .spot-inline{padding:11px 10px; border-radius:16px}
+  .spot-inline .si-cards{gap:6px}
+  .spot-inline .si-card b{font-size:10.5px}
+  .spot-inline .si-card small{font-size:9px}
+  .spot-inline .si-more{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -884,7 +919,7 @@ img{display:block}
 
   <!-- ================= HUB NAV (도시 전환) ================= -->
   <div class="hub-sticky">
-  <nav class="hub-nav" aria-label="Miravue Pick 도시 전환">
+  <nav class="hub-nav" aria-label="루미우기 도시 전환">
     <a href="https://miravue-trip.github.io/"><span class="flag" aria-hidden="true">🏠</span>메인</a>
     <a href="https://miravue-trip.github.io/japanpick/"><span class="cc">JP</span>일본</a>
     <a href="https://miravue-trip.github.io/vietnampick/"><span class="cc">VN</span>베트남</a>
@@ -900,7 +935,7 @@ img{display:block}
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.2-5.8 7.2-11.4a7.2 7.2 0 1 0-14.4 0C4.8 15.7 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.4" fill="#E9744A" stroke="none"/></svg>
       </div>
       <div>
-        <div class="brand-name">TaiwanPick<span class="dot">.</span></div>
+        <div class="brand-name">루미우기<span class="dot">.</span></div>
         <div class="brand-sub">대만 타이베이 로컬 스팟</div>
       </div>
     </div>
@@ -1009,7 +1044,7 @@ img{display:block}
       스팟 영업시간·휴무는 2026-12-20 기준 공개 정보(Google Maps)로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>TaiwanPick · 대만픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 TaiwanPick<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 대만 픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1032,9 +1067,13 @@ img{display:block}
         <div class="chips" id="sitChips"></div>
       </div>
     </div>
+    <div class="stay-nudge" id="stayNudge" hidden>
+      <div class="stay-nudge-t"><b id="stayNudgeTitle"></b><small id="stayNudgeSub"></small> <span class="ad-tag">광고·제휴</span></div>
+      <button type="button" id="stayNudgeBtn" onclick="goStayNudge()">숙소 보기 →</button>
+    </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
-      <b>TaiwanPick · 대만픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 대만 픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1074,7 +1113,7 @@ img{display:block}
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>TaiwanPick · 대만픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 TaiwanPick<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 대만 픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 루미우기<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1129,7 +1168,7 @@ img{display:block}
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
-      <b>TaiwanPick · 대만픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 TaiwanPick<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 대만 픽</b><br>타이베이에서, 한 번에 — 현지 로컬 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1985,6 +2024,142 @@ const SPOTS = [
     "desc": "높이 20m, 너비 40m의 넓은 베일 모양 폭포. 대만에서 가장 넓은 폭포로 꼽히는 곳으로, 산책로를 따라 폭포 앞 전망대까지 걸어간다. 입장 시간은 09:00–16:30.",
     "hours": "매일 09:00–16:30",
     "photo": "assets/photo_shifen_waterfall.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 24,
+    "noBreak": true,
+    "closed": "월요일 휴무 (국정 공휴일 정상 개관)",
+    "rainy": "ok",
+    "rainyNote": "본관·고생물관 전시실 전부 실내 · 비 오는 날 OK",
+    "langs": [
+      "중국어",
+      "영어 안내"
+    ],
+    "price": "성인 30위안대 (현장 확인)",
+    "phone": "+886 2 2382 2566",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · Suicasmo · CC0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "national-taiwan-museum",
+    "name": "National Taiwan Museum",
+    "kr": "국립대만박물관 (228 평화공원)",
+    "region": "ximen",
+    "category": "Attraction",
+    "lat": 25.0427647,
+    "lng": 121.5150029,
+    "address": "No. 2, Xiangyang Rd, Zhongzheng District, Taipei City 100",
+    "desc": "타이완에서 가장 오래된 박물관(1908년). 228 평화공원 안 르네상스풍 본관에서 타이완 자연사·역사 상설전을 보고, 맞은편 고생물관(공룡·옛 은행 금고)까지 같은 표로 볼 수 있다. 시먼 MRT에서 도보 약 10분.",
+    "hours": "화–일 09:30–17:00 (매표는 16:30까지 · 월 휴무)",
+    "photo": "assets/photo_national_taiwan_museum.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 18,
+    "noBreak": true,
+    "closed": "월요일 휴무",
+    "rainy": "ok",
+    "rainyNote": "철도부 청사·전시실 전부 실내 · 비 오는 날 OK",
+    "langs": [
+      "중국어",
+      "영어 안내"
+    ],
+    "price": "유료 입장 (현장 확인)",
+    "phone": "+886 2 2558 9790",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · 大三可 · CC BY-SA 4.0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "railway-department-park",
+    "name": "National Taiwan Museum Railway Department Park",
+    "kr": "국립대만박물관 철도부 원구",
+    "region": "zhongshan",
+    "category": "Attraction",
+    "lat": 25.0492045,
+    "lng": 121.5110927,
+    "address": "No. 2, Sec. 1, Yanping N Rd, Datong District, Taipei City 103011",
+    "desc": "옛 타이완 철도 총국의 붉은 벽돌 청사(1920년)를 그대로 쓴 박물관. 철도 모형 디오라마와 기관차·객차, 기둥 없는 목조 지붕 구조를 볼 수 있어 비 오는 날 일정으로 좋다. 타이베이역·북문 MRT에서 도보 약 7분.",
+    "hours": "화–일 09:30–17:00 (매표는 16:30까지 · 월 휴무)",
+    "photo": "assets/photo_railway_park.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 19,
+    "noBreak": true,
+    "closed": "월요일 휴관 (공휴일·방학 중 정상 개관)",
+    "rainy": "ok",
+    "rainyNote": "3~6층 상설전시·극장 전부 실내 · 비 오는 날 OK",
+    "langs": [
+      "중국어",
+      "영어 일부"
+    ],
+    "price": "상설전 성인 120위안 (현장 확인)",
+    "phone": "+886 2 6610 1234",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · Tianmu peter · CC BY 3.0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "ntsec",
+    "name": "National Taiwan Science Education Center",
+    "kr": "국립타이완과학교육관",
+    "region": "shilin",
+    "category": "Attraction",
+    "lat": 25.0961267,
+    "lng": 121.5167035,
+    "address": "No. 189, Shishang Rd, Shilin District, Taipei City 111081",
+    "desc": "국립고궁박물원·아메리칸 빌리지와 가까운 실내 과학관. 3~6층 상설전시에서 역학·생명과학·우주를 체험하고, 5층 공중 자전거와 B1 몰입형 극장이 있다. 주말은 18:00까지, 평일은 17:00까지 연다.",
+    "hours": "화–금 09:00–17:00 · 토·일·공휴일 09:00–18:00 (월 휴관)",
+    "photo": "assets/photo_ntsec.jpg"
+  },
+  {
+    "badge": "NEW",
+    "likes": 16,
+    "noBreak": true,
+    "closed": "첫째 주 목요일 · 공휴일 휴관",
+    "rainy": "ok",
+    "rainyNote": "열람실·어린이 자료실 전부 실내 · 비 오는 날 OK",
+    "langs": [
+      "중국어",
+      "영어 일부"
+    ],
+    "price": "무료",
+    "phone": "+886 2 2755 2823",
+    "chat": "",
+    "zalo": "",
+    "messenger": "",
+    "kakao": "",
+    "photoNote": "Wikimedia Commons · Tzuhsun Hsu · CC BY-SA 2.0",
+    "editor": false,
+    "verifiedAt": "2026-12-27",
+    "localTip": "",
+    "checkedBy": "현지 체크 대기",
+    "id": "taipei-main-library",
+    "name": "Taipei Public Library, Main Library",
+    "kr": "타이베이 시립도서관 총관",
+    "region": "yongkang",
+    "category": "Attraction",
+    "lat": 25.0292374,
+    "lng": 121.5383324,
+    "address": "No. 125, Sec. 2, Jianguo S Rd, Da'an District, Taipei City 106210",
+    "desc": "다안 숲공원 옆의 시립 도서관 본관. 열람실과 어린이 자료실, 지하 어린이 영어도서관이 있어 비를 피해 앉아 있기 좋다. 융캉제에서 도보 약 15분, 무료.",
+    "hours": "화–토 08:30–21:00 · 일·월 09:00–17:00",
+    "photo": "assets/photo_taipei_library.jpg"
   }
 ];
 
@@ -2233,7 +2408,7 @@ const ITINERARIES = [
     "id": "taipei-4n5d",
     "emoji": "🚂",
     "title": "타이베이 4박5일 알찬 코스",
-    "sub": "도심·지우펀·스린·베이터우·융캉 — 20곳을 빠짐없이",
+    "sub": "도심·지우펀·스린·베이터우·융캉 — 대표 20곳을 빠짐없이",
     "tag": "4박 5일 · 20곳",
     "duration": "4n5d",
     "region": "all",
@@ -2870,8 +3045,90 @@ function filterSummaryPrefix(){
   SITS.forEach(s => { if (state.situations.has(s.id)) parts.push(s.label); });
   return parts.join(' · ');
 }
+const STAY_NUDGE = {
+  all: { name:'타이베이', scroll:'sec-stay', agoda:'ximen', sub:'타이베이 6개 동네 숙소 최저가 비교 · 아고다', cards:[] },
+  ximen: { name:'시먼딩·만화', scroll:'sec-stay', agoda:'ximen', sub:'시먼딩·만화 숙소 실시간 최저가 비교 · 아고다', cards:[] },
+  zhongshan: { name:'중산·대동', scroll:'sec-stay', agoda:'zhongshan', sub:'중산·대동 숙소 실시간 최저가 비교 · 아고다', cards:[] },
+  xinyi: { name:'신이·중정', scroll:'sec-stay', agoda:'xinyi', sub:'신이·중정 숙소 실시간 최저가 비교 · 아고다', cards:[] },
+  yongkang: { name:'융캉제·다안', scroll:'sec-stay', agoda:'yongkang', sub:'융캉제·다안 숙소 실시간 최저가 비교 · 아고다', cards:[] },
+  shilin: { name:'스린·베이터우', scroll:'sec-stay', agoda:'shilin', sub:'스린·베이터우 숙소 실시간 최저가 비교 · 아고다', cards:[] },
+  jiufen: { name:'지우펀·핑시', scroll:'sec-stay', agoda:'jiufen', sub:'지우펀·핑시 숙소 실시간 최저가 비교 · 아고다', cards:[] }
+};
+
+/* =====================================================================
+   [12] 스팟 탭 상단 숙소 배너 + 인라인 제휴 배너 (도시 연동 · 2026-12-27)
+   ===================================================================== */
+function sbKey(){
+  return (state.region && REGION_MAP[state.region] && STAY_NUDGE[state.region]) ? state.region : 'all';
+}
+function sbCfg(){
+  const key = sbKey();
+  return STAY_NUDGE[key] || STAY_NUDGE.all;
+}
+function updateStayNudge(){
+  const n = document.getElementById('stayNudge');
+  if (!n) return;
+  const cfg = sbCfg();
+  document.getElementById('stayNudgeTitle').textContent = '🏨 ' + cfg.name + ' 추천 숙소';
+  document.getElementById('stayNudgeSub').textContent = cfg.sub;
+  n.hidden = false;
+}
+function goStayNudge(){
+  const cfg = sbCfg();
+  switchTab('market');
+  scrollToId(cfg.scroll);
+}
+function sbCards(cfg){
+  if (cfg.cards && cfg.cards.length) return cfg.cards.slice(0, 3);
+  
+  const key = sbKey();
+  const ids = (key === 'all' ? LP_REGION_ORDER.slice(0, 3) : [key].concat(LP_REGION_ORDER.filter(function(x){ return x !== key; })).slice(0, 3));
+  return ids.filter(function(id){ return LP_TW[id] && REGION_MAP[id]; }).map(function(id){
+    return { name: REGION_MAP[id].name + ' 숙소 최저가 비교', href: affUrl('agoda', id), img: LP_TW[id].photo, alt: LP_TW[id].alt };
+  });
+}
+function stayBannerHTML(){
+  const cfg = sbCfg();
+  const cards = sbCards(cfg).slice(0, 3);
+  const agodaHref = affUrl('agoda', cfg.agoda);
+  return '<div class="spot-inline spot-stay-inline" aria-label="' + esc(cfg.name) + ' 추천 숙소">'
+    + '<div class="si-head"><b>🏨 ' + esc(cfg.name) + ' 추천 숙소</b><span class="si-ad">광고·아고다 제휴</span>'
+    + (agodaHref ? '<a class="si-more" href="' + esc(agodaHref) + '" target="_blank" rel="sponsored noopener noreferrer">실시간 가격 보기 →</a>' : '')
+    + '</div><div class="si-cards">'
+    + cards.map(function(c){
+      return '<a class="si-card" href="' + esc(c.href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-photo">' + (c.img ? '<img src="' + esc(c.img) + '" alt="' + esc(c.alt || c.name) + '" loading="lazy" decoding="async">' : '') + '</span>'
+        + '<span class="si-body"><b>' + esc(c.name) + '</b><small>실시간 가격 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">※ 광고·제휴 · 숙소 링크는 아고다 파트너스·네이버 여행 커넥트 제휴 링크로, 예약 시 일정액의 수수료를 제공받습니다. 가격은 실시간 변동.</p></div>';
+}
+function prepBannerHTML(){
+  const items = ['raincoat', 'adapter'].map(function(k){ return GOODS.find(function(g){ return g.key === k; }); }).filter(Boolean);
+  if (!items.length) return '';
+  return '<div class="spot-inline spot-prep-inline" aria-label="비 오는 날 준비물">'
+    + '<div class="si-head"><b>🧳 비 오는 날 준비물</b><span class="si-ad">광고·쿠팡 파트너스</span></div>'
+    + '<div class="si-cards si-cards-2">'
+    + items.map(function(g){
+      const href = affUrl('coupang', g.key);
+      if (!href) return '';
+      return '<a class="si-card si-card-wide" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="si-ico" aria-hidden="true">' + (g.icon || '🧳') + '</span>'
+        + '<span class="si-body"><b>' + esc(g.title) + '</b><small>쿠팡에서 보기 →</small></span></a>';
+    }).join('')
+    + '</div><p class="si-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
+}
+function withSpotBanners(cards){
+  const stay = stayBannerHTML(), prep = prepBannerHTML();
+  const out = cards.slice();
+  if (cards.length >= 12){ out.splice(6, 0, stay); out.splice(13, 0, prep); }
+  else if (cards.length >= 6){ out.splice(6, 0, stay); out.push(prep); }
+  else { out.push(stay, prep); }
+  return out.join('');
+}
+
 function renderSpotList(){
   const list = filteredSpots();
+  updateStayNudge();
   const rc = document.getElementById('resultCount');
   const el = document.getElementById('spotList');
   if (!list.length){
@@ -2880,11 +3137,11 @@ function renderSpotList(){
     rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()}${total > 1 ? ' · 조건이 너무 많아요' : ''} ·</span><b>0곳</b>`;
     el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
       + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
-        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '') + stayBannerHTML() + prepBannerHTML();
     return;
   }
   rc.innerHTML = `<span class="rc-filters">${filterSummaryPrefix()} ·</span><b>${list.length}곳</b>`;
-  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
+  el.innerHTML = withSpotBanners(list.map(s => spotCardHTML(s)));
 }
 
 function goSpots(opts){
@@ -3375,6 +3632,15 @@ function openAff(kind, key){
   }
   window.open(url, '_blank', 'noopener');
 }
+function wonBand(v){
+  // 1원 단위 가격은 10만 원 단위 내림 가격대로 (387,030 → '30만 원대~', 85,000 → '8만 원대~')
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return '';
+  const n = Number(t.replace(/[^0-9.]/g, ''));
+  if (!isFinite(n) || n <= 0 || !/[0-9]/.test(t)) return t; // '무료' 등은 그대로
+  const band = n < 100000 ? (Math.max(1, Math.floor(n / 10000)) + '만 원대') : ((Math.floor(n / 100000) * 10) + '만 원대');
+  return band + '~';
+}
 function affBtn(kind, key, label, cls){
   const url = affUrl(kind, key);
   if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
@@ -3397,8 +3663,8 @@ function renderMarket(){
   if (tourList) tourList.innerHTML = TOURS.map(t => `
     <div class="good">
       <div class="ico">${t.icon}</div>
-      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
-      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(wonBand(t.price))}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '실시간 가격 보기', 'naver')}</div>
     </div>`).join('');
 
   // 숙소 (아고다 · 동네별) — 동네 필터(state.stayArea)
@@ -3443,9 +3709,9 @@ async function loadPickExtras(){
         return '<div class="good pick-extra">'
           + '<div class="ico">✈️</div>'
           + '<div class="txt"><b>' + esc(p.title) + '</b>'
-          + (p.price ? '<span class="tour-price">' + esc(p.price) + '원~</span>' : '')
+          + (p.price ? '<span class="tour-price">' + esc(wonBand(p.price)) + '</span>' : '')
           + '<small>' + esc(p.desc || sub) + '</small></div>'
-          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">패키지 보기</a></div>'
+          + '<div class="btns"><a class="aff-btn naver" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored">실시간 가격 보기</a></div>'
           + '</div>';
       }).join(''));
     }
