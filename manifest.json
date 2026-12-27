@@ -1,0 +1,27 @@
+{
+  "name": "루미우기 | 우기 여행·비 오는 날 가볼 만한 곳",
+  "short_name": "루미우기",
+  "description": "우기 여행·비 오는 날 가볼 만한 곳 — 일본·베트남·태국·대만·중국 실내 스팟 지도와 1분 일정표",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF4EA",
+  "theme_color": "#1F4D3A",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
