@@ -1,4 +1,4 @@
-# Miravue Pick — robots.txt
+# 루미우기 — robots.txt
 # https://miravue-trip.github.io/
 
 User-agent: *
