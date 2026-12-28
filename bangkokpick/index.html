@@ -769,6 +769,12 @@ img{display:block}
   .aff-head p{font-size:12px}
   .goods-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
   .region-aff-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .hotel-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; overflow:visible}
+  .hotel-card{flex:none}
+  .hotel-name{font-size:13.5px}
+  .hotel-meta{font-size:11px}
+  .hotel-price{font-size:16px}
+  .hotel-cta{font-size:11.5px}
 
   /* ---------- 상세 시트 ---------- */
   .sheet{max-width:560px}
@@ -787,6 +793,7 @@ img{display:block}
 @media (min-width: 1024px){
   .spot-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .plan-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hotel-list{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 
 @media (max-width:480px){
@@ -895,6 +902,25 @@ img{display:block}
 }
 
 /* ===== [2026-12-27] 스팟 탭 상단 숙소 배너 · 인라인 제휴 배너 ===== */
+/* ---------- 네이버 여행 커넥트 추천 숙소 (호텔 카드) ---------- */
+.hotel-panel + .hotel-panel{margin-top:12px}
+.hotel-empty{margin:2px 0 4px; padding:16px 12px; border-radius:14px; background:#FBF7EF; border:1px dashed var(--line); text-align:center; font-size:12px; font-weight:700; color:var(--ink2); letter-spacing:-.01em; line-height:1.5}
+.hotel-list{display:flex; gap:10px; margin:0 -2px; padding:2px 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.hotel-list::-webkit-scrollbar{display:none}
+.hotel-card{flex:0 0 164px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FFFDF9; border:1px solid var(--line2); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:var(--shadow-sm); transition:transform .16s ease, box-shadow .16s ease}
+.hotel-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.hotel-card:active{transform:scale(.98)}
+.hotel-photo{position:relative; aspect-ratio:1/1; background:var(--cream); overflow:hidden}
+.hotel-photo img{width:100%; height:100%; object-fit:cover; transition:transform .25s ease}
+.hotel-card:hover .hotel-photo img{transform:scale(1.04)}
+.hotel-rank{position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; justify-content:center; min-width:23px; height:23px; padding:0 6px; border-radius:8px; background:rgba(31,77,58,.92); color:#fff; font-family:'Outfit',sans-serif; font-size:11.5px; font-weight:800; line-height:1; box-shadow:0 2px 6px rgba(20,30,20,.25)}
+.hotel-card:first-child .hotel-rank{background:var(--coral)}
+.hotel-body{display:flex; flex-direction:column; flex:1; padding:9px 10px 10px}
+.hotel-name{display:block; margin:0 0 3px; font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); word-break:keep-all}
+.hotel-meta{display:block; margin:0 0 2px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
+.hotel-meta .star{color:var(--gold)}
+.hotel-price{display:block; margin:0 0 7px; font-family:'Outfit','Noto Sans KR',sans-serif; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--coral-deep); line-height:1.2}
+.hotel-cta{display:inline-flex; align-items:center; justify-content:center; gap:3px; margin-top:auto; padding:6px 8px; border-radius:10px; background:var(--green); color:#fff; font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
 .stay-nudge{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 16px 2px; padding:11px 13px; border-radius:16px; background:linear-gradient(120deg,#234C3D 0%,#2E6B52 100%); color:#fff; box-shadow:0 6px 16px rgba(31,77,58,.2)}
 .stay-nudge .stay-nudge-t{min-width:0}
 .stay-nudge .stay-nudge-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
@@ -944,6 +970,7 @@ img{display:block}
     <a href="https://miravue-trip.github.io/bangkokpick/" aria-current="page"><span class="cc">TH</span>태국</a>
     <a href="https://miravue-trip.github.io/taipeipick/"><span class="cc">TW</span>대만</a>
     <a href="https://miravue-trip.github.io/chinapick/"><span class="cc">CN</span>중국</a>
+    <a href="https://miravue-trip.github.io/hongkongpick/"><span class="cc">HK</span>홍콩</a>
   </nav>
   <script>(function(){var n=document.querySelector('.hub-nav');if(!n)return;var a=n.querySelector('[aria-current="page"]');if(a)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2);})();</script>
   <!-- ================= TOP BAR ================= -->
@@ -1156,6 +1183,81 @@ img{display:block}
       <p>도시별 숙소 가격을 비교해 보고, 이어서 여행 준비물과 인기 패키지까지 한 번에.</p>
     </div>
     <p class="disclosure-above market-top-note">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
+
+    <section class="aff-block" id="sec-hotels">
+      <div class="aff-head">
+        <span class="aff-src src-naver">네이버 여행 커넥트 · 4% 제휴</span>
+        <h2>🏨 방콕 추천 숙소</h2><p>방콕 5곳 — 네이버 여행 커넥트(4% 제휴) 공식 링크 · 가격은 2026-12-28 캡처 기준</p>
+      </div>
+      <p class="disclosure-above">이 섹션에는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받는 링크가 포함돼 있어요. 표시 가격은 캡처 시점 기준 가격(변동 가능)이에요.</p>
+      <div class="hotel-panel" data-city="bangkok">
+      <div class="hotel-list">
+        <a class="hotel-card" href="https://naver.me/GIIaA0mK" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="assets/hotels/bangkok-chatrium-residence-sathorn.jpg" alt="차트리움 레지던스 사톤 방콕" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">1</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">차트리움 레지던스 사톤 방콕</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>9.0 / 10</span>
+            <span class="hotel-price">11만 원대~</span>
+            <span class="hotel-cta">실시간 가격 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/xSBTs5y8" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="assets/hotels/bangkok-grande-centre-point-lumpini.jpg" alt="그란데 센터 포인트 룸피니" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">2</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">그란데 센터 포인트 룸피니</b>
+            <span class="hotel-meta">5성급 · <span class="star">★</span>9.5 / 10</span>
+            <span class="hotel-price">19만 원대~</span>
+            <span class="hotel-cta">실시간 가격 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/FoXxv7Du" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="assets/hotels/bangkok-grand-centre-point-terminal-21.jpg" alt="그랜드 센터 포인트 터미널 21" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">3</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">그랜드 센터 포인트 터미널 21</b>
+            <span class="hotel-meta">5성급 · <span class="star">★</span>9.3 / 10</span>
+            <span class="hotel-price">18만 원대~</span>
+            <span class="hotel-cta">실시간 가격 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/5Yoy6mTB" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="assets/hotels/bangkok-centre-point-plus-silom.jpg" alt="센터 포인트 플러스 호텔 실롬" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">4</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">센터 포인트 플러스 호텔 실롬</b>
+            <span class="hotel-meta">4성급 · <span class="star">★</span>8.8 / 10</span>
+            <span class="hotel-price">11만 원대~</span>
+            <span class="hotel-cta">실시간 가격 보기 →</span>
+          </div>
+        </a>
+        <a class="hotel-card" href="https://naver.me/FmGoMhov" target="_blank" rel="sponsored noopener noreferrer">
+          <div class="hotel-photo">
+            <img src="assets/hotels/bangkok-aetas-lumpini.jpg" alt="Aetas 룸피니" width="800" height="800" loading="lazy" decoding="async">
+            <span class="hotel-rank">5</span>
+          </div>
+          <div class="hotel-body">
+            <b class="hotel-name">Aetas 룸피니</b>
+            <span class="hotel-meta">5성급 · <span class="star">★</span>8.8 / 10</span>
+            <span class="hotel-price">10만 원대~</span>
+            <span class="hotel-cta">실시간 가격 보기 →</span>
+          </div>
+        </a>
+      </div>
+      </div>
+      <p class="hotel-empty" id="hotelCityEmpty" hidden>준비 중이에요 — 아래 도시별 가격에서 확인해 보세요</p>
+      <p class="disclosure-line" id="hotelCityFootnote" style="margin-top:6px">※ 표시 가격·평점은 네이버 여행 커넥트 캡처 시점(2026-12-28) 기준이며, 날짜·객실에 따라 달라질 수 있어요.</p>
+      <p class="disclosure-line travel">이 섹션은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
+    </section>
 
     <section class="aff-block" id="sec-stay">
       <div class="aff-head">
@@ -4412,8 +4514,8 @@ function filterSummaryPrefix(){
   return parts.join(' · ');
 }
 const STAY_NUDGE = {
-  all: { name:'태국', scroll:'sec-stay', agoda:'bangkok', sub:'도시를 고르면 그 도시 추천 숙소가 바뀌어요 · 아고다 실시간 가격 비교', cards:[] },
-  'bangkok': { name:'방콕', scroll:'sec-stay', agoda:'bangkok', sub:'시암 · 아속·수쿰윗 · 짜오프라야 · 카오산 · 아리 — 아고다 실시간 가격 비교', cards:[] },
+  all: { name:'태국', scroll:'sec-hotels', agoda:'bangkok', sub:'방콕 추천 숙소 5곳(네이버 여행 커넥트 4% 제휴) · 다른 도시는 아고다 가격 비교', cards:[{ name:'차트리움 레지던스 사톤 방콕', href:'https://naver.me/GIIaA0mK', img:'assets/hotels/bangkok-chatrium-residence-sathorn.jpg', alt:'차트리움 레지던스 사톤 방콕' }, { name:'그란데 센터 포인트 룸피니', href:'https://naver.me/xSBTs5y8', img:'assets/hotels/bangkok-grande-centre-point-lumpini.jpg', alt:'그란데 센터 포인트 룸피니' }, { name:'그랜드 센터 포인트 터미널 21', href:'https://naver.me/FoXxv7Du', img:'assets/hotels/bangkok-grand-centre-point-terminal-21.jpg', alt:'그랜드 센터 포인트 터미널 21' }] },
+  'bangkok': { name:'방콕', scroll:'sec-hotels', agoda:'bangkok', sub:'네이버 여행 커넥트(4% 제휴) 방콕 추천 숙소 5곳 · 다른 도시는 아고다 가격 비교', cards:[{ name:'차트리움 레지던스 사톤 방콕', href:'https://naver.me/GIIaA0mK', img:'assets/hotels/bangkok-chatrium-residence-sathorn.jpg', alt:'차트리움 레지던스 사톤 방콕' }, { name:'그란데 센터 포인트 룸피니', href:'https://naver.me/xSBTs5y8', img:'assets/hotels/bangkok-grande-centre-point-lumpini.jpg', alt:'그란데 센터 포인트 룸피니' }, { name:'그랜드 센터 포인트 터미널 21', href:'https://naver.me/FoXxv7Du', img:'assets/hotels/bangkok-grand-centre-point-terminal-21.jpg', alt:'그랜드 센터 포인트 터미널 21' }] },
   'pattaya': { name:'파타야', scroll:'sec-stay', agoda:'pattaya', sub:'나클루아 · 파타야 비치 · 조티엔 — 아고다 실시간 가격 비교', cards:[] },
   'chiangmai': { name:'치앙마이', scroll:'sec-stay', agoda:'chiangmai', sub:'도이수텝 · 올드시티 · 님만해민 · 와로롯 — 아고다 실시간 가격 비교', cards:[] },
   'phuket': { name:'푸켓', scroll:'sec-stay', agoda:'phuket', sub:'빠통 · 올드타운 · 차롱 · 프롬텝 — 아고다 실시간 가격 비교', cards:[] }
