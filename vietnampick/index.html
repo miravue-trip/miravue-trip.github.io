@@ -956,6 +956,25 @@ img{display:block}
 .spot-inline .si-card .si-ico{flex:none; font-size:22px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--green-soft,#E3EFE8); border-radius:10px}
 .spot-inline .si-card.si-card-wide .si-body{padding:0}
 .spot-inline .si-note{margin:8px 0 0; font-size:9.5px; line-height:1.45; color:var(--muted,#7C877F); font-weight:500}
+/* ---------- 출국 전 준비물 배너 v2 (2026-12-29) ---------- */
+.spot-inline.spot-prep-inline{border-color:#E2C39F; background:linear-gradient(180deg,#FFF7EC 0%,#FFFDF9 58%)}
+.spot-inline .si-head .prep-title{flex:1 1 220px; font-size:15px; line-height:1.35; letter-spacing:-.03em; color:#1E2B24; word-break:keep-all; overflow-wrap:anywhere}
+.spot-inline .prep-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.spot-inline .prep-card{display:flex; flex-direction:column; gap:6px; min-width:0; background:#fff; border:1px solid #EADFCB; border-top:3px solid #C24A22; border-radius:14px; padding:11px 12px 12px; text-decoration:none; color:inherit; box-shadow:0 3px 10px rgba(48,36,18,.07); transition:transform .16s ease, box-shadow .16s ease}
+.spot-inline .prep-card:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(48,36,18,.13)}
+.spot-inline .prep-card:focus-visible{outline:3px solid #1F4D3A; outline-offset:2px}
+.spot-inline .prep-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.spot-inline .prep-badge{display:inline-block; background:#1F4D3A; color:#fff; font-size:11px; font-weight:800; letter-spacing:-.01em; padding:3px 9px; border-radius:999px; white-space:nowrap}
+.spot-inline .prep-cta{display:inline-block; background:#C24A22; color:#fff; font-size:12.5px; font-weight:900; letter-spacing:-.01em; padding:6px 11px; border-radius:9px; white-space:nowrap}
+.spot-inline .prep-name{display:block; font-size:14.5px; font-weight:900; line-height:1.32; letter-spacing:-.03em; color:#1E2B24; word-break:keep-all; overflow-wrap:anywhere}
+.spot-inline .prep-reason{display:block; font-size:12px; font-weight:600; line-height:1.5; color:#3F5148; word-break:keep-all; overflow-wrap:anywhere}
+@media (max-width:560px){
+  .spot-inline .si-head .prep-title{flex-basis:100%; font-size:14px}
+  .spot-inline .prep-cards{grid-template-columns:1fr}
+  .spot-inline .prep-card{padding:10px 11px 11px}
+  .spot-inline .prep-name{font-size:13.5px}
+  .spot-inline .prep-reason{font-size:11.5px}
+}
 @media (max-width:520px){
   .stay-nudge{margin:12px var(--pad-d) 2px; padding:13px 16px}
   .stay-nudge b{font-size:14px}
@@ -1367,7 +1386,7 @@ img{display:block}
     <section class="aff-block" id="sec-goods">
       <div class="aff-head">
         <span class="aff-src src-both">쿠팡 파트너스 · 네이버 쇼핑 커넥트</span>
-        <h2>🧳 베트남 우기·여행 필수템 모음</h2><p>우비 · 방수팩 · 샤워기 필터 · 유심 · 멀티어댑터 · 모기 기피제 · 목베개 · 압축파우치 · 보조배터리</p>
+        <h2>🧳 베트남 여행 필수 준비물 9종</h2><p>우비 · 방수팩 · 샤워기 필터 · eSIM · 멀티어댑터 · 모기 기피제 · 목베개 · 압축파우치 · 보조배터리</p>
       </div>
       <p class="disclosure-above">※ 제휴 링크 · 구매/예약 시 수수료를 제공받습니다</p>
       <div class="goods-list" id="goodsList"></div>
@@ -1470,7 +1489,7 @@ const AFFILIATE_LINKS = {
     drybag:      "https://link.coupang.com/a/jDyYPD8UCW",  // 방수팩 — 신지모루 IPX8 4중잠금 슬림 포켓 스마트폰 방수팩 (로켓배송)
     showerFilter:"https://link.coupang.com/a/jDyZ4YrUmi",  // 샤워기 필터 — 워터힐러 프리미엄 석회수 여행용 샤워기 필터 (로켓배송)
     esim:        "https://link.coupang.com/a/jDy052ukjk",  // 베트남 eSIM — 베트남 eSIM 모비폰 데이터 무제한 (다낭·나트랑 등)
-    adapter:     "https://link.coupang.com/a/jDy12iTpUi",  // 220V 멀티어댑터 — 홈플래닛 해외 여행용 멀티 어댑터 + 파우치 (로켓배송)
+    adapter:     "https://link.coupang.com/a/jDy12iTpUi",  // 해외 여행용 멀티 어댑터 — 홈플래닛 해외 여행용 멀티 어댑터 + 파우치 (로켓배송)
     medicine:    "https://link.coupang.com/a/jDy3vAxt8K",  // 모기 기피제 — 정말싫다 모기 기피제 60ml 2개 (로켓배송)
     neckPillow:  "https://link.coupang.com/a/jIttkhZ8Me",  // 기내 목베개 — 메모리폼 목쿠션 비행기 여행용 휴대용 에어 목베개 (로켓배송)
     compPouch:   "https://link.coupang.com/a/jItznkmWXc",  // 압축파우치 — 라멜리 여행용 압축파우치 캐리어압축팩 7종세트
@@ -6910,7 +6929,7 @@ const GOODS = [
   {key:'drybag',       icon:'🎒', title:'방수팩 (폰·여권)',        desc:'미케비치 물놀이·비 오는 날 필수'},
   {key:'showerFilter', icon:'🚿', title:'샤워기 필터',              desc:'숙소 수돗물 걱정 덜기, 2~3일 교체'},
   {key:'esim',         icon:'📱', title:'베트남 eSIM (데이터)',     desc:'공항에서 바로 켜는 무제한 데이터'},
-  {key:'adapter',      icon:'🔌', title:'220V 멀티어댑터',          desc:'한국 220V 플러그 그대로 쓰는 멀티탭'},
+  {key:'adapter',      icon:'🔌', title:'해외 여행용 멀티어댑터',   desc:'나라별 콘센트에 맞춰 끼우는 멀티 어댑터 + 파우치'},
   {key:'medicine',     icon:'🦟', title:'모기 기피제',              desc:'야외·저녁 일정용 휴대 모기 기피제 · 기내 반입 OK'},
   {key:'neckPillow',   icon:'🛌', img:'assets/goods_neck_pillow.jpg', coupangOnly:true, title:'기내 목베개 (U자형·파우치 포함)', desc:'메모리폼 목쿠션 · 보관 파우치 동봉 — 장거리 비행 필수'},
   {key:'compPouch',    icon:'🧳', img:'assets/goods_compression_pouch.jpg', coupangOnly:true, title:'여행용 압축파우치 (7종 세트)', desc:'지퍼 한 번에 부피 70% DOWN · 80D 원단·2중 지퍼'},
@@ -7502,21 +7521,32 @@ function stayBannerHTML(){
     }).join('')
     + '</div><p class="si-note">※ 광고·제휴 · 숙소 링크는 아고다 파트너스·네이버 여행 커넥트 제휴 링크로, 예약 시 일정액의 수수료를 제공받습니다. 가격은 실시간 변동.</p></div>';
 }
+/* 출국 전 준비물 배너 (스팟 목록 중간) — 나라별 후킹 제목 + 실제 제품명·이유 1줄 (2026-12-29) */
+const PREP_BANNER = {
+  title: "현지 가기 전 1분, 안 챙기면 제일 후회하는 2가지",
+  items: [
+    { key: "showerFilter", badge: "수질 대비", name: "워터힐러 프리미엄 석회수 샤워기 필터", reason: "호텔 물 걱정될 때, 현지 마트엔 잘 안 팔아요" },
+    { key: "esim", badge: "공항 패스", name: "베트남 eSIM (모비폰 데이터 무제한)", reason: "공항 유심 줄 안 서고 내리자마자 바로 개통" }
+  ]
+};
+
 function prepBannerHTML(){
-  const items = ['raincoat', 'adapter'].map(function(k){ return GOODS.find(function(g){ return g.key === k; }); }).filter(Boolean);
+  const items = PREP_BANNER.items.map(function(it){
+    return { key: it.key, badge: it.badge, name: it.name, reason: it.reason, href: affUrl('coupang', it.key) };
+  }).filter(function(it){ return it.href; });
   if (!items.length) return '';
-  return '<div class="spot-inline spot-prep-inline" aria-label="비 오는 날 준비물">'
-    + '<div class="si-head"><b>🧳 비 오는 날 준비물</b><span class="si-ad">광고·쿠팡 파트너스</span></div>'
-    + '<div class="si-cards si-cards-2">'
-    + items.map(function(g){
-      const href = affUrl('coupang', g.key);
-      if (!href) return '';
-      return '<a class="si-card si-card-wide" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer">'
-        + '<span class="si-ico" aria-hidden="true">' + (g.icon || '🧳') + '</span>'
-        + '<span class="si-body"><b>' + esc(g.title) + '</b><small>쿠팡에서 보기 →</small></span></a>';
+  return '<div class="spot-inline spot-prep-inline" aria-label="출국 전 준비물">'
+    + '<div class="si-head"><b class="prep-title">' + esc(PREP_BANNER.title) + '</b><span class="si-ad">광고·쿠팡 파트너스</span></div>'
+    + '<div class="prep-cards">'
+    + items.map(function(it){
+      return '<a class="prep-card" href="' + esc(it.href) + '" target="_blank" rel="sponsored noopener noreferrer">'
+        + '<span class="prep-top"><span class="prep-badge">' + esc(it.badge) + '</span><span class="prep-cta">쿠팡에서 보기 →</span></span>'
+        + '<b class="prep-name">' + esc(it.name) + '</b>'
+        + '<span class="prep-reason">' + esc(it.reason) + '</span></a>';
     }).join('')
     + '</div><p class="si-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>';
 }
+
 function withSpotBanners(cards){
   const stay = stayBannerHTML(), prep = prepBannerHTML();
   const out = cards.slice();
