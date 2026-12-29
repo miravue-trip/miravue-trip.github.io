@@ -573,6 +573,8 @@ img{display:block}
 .aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
 .aff-slot .disclosure-line{margin-top:9px}
 .public-note{font-size:10.6px; color:var(--muted); margin-top:10px; text-align:center}
+.photo-source{font-size:10.6px; color:var(--muted); margin-top:8px; text-align:center; word-break:break-word}
+.photo-source a{color:var(--green2); text-decoration:underline; text-underline-offset:2px}
 
 /* ask sheet */
 .ask-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:12px}
@@ -839,7 +841,7 @@ img{display:block}
 }
 
 /* ============================================================
-   [LP] 숙소 가격 비교 개편 — 5개 나라 공통
+   [LP] 숙소 가격 비교 개편 — 6개국 공통
    상단 바로가기 · 이 지역 숙소 가격 비교 카드 · 하단 '숙소 가격 비교' 탭
    ============================================================ */
 :root{ --lp-coral:#E66A42; --lp-coral-deep:#C9512C; --lp-coral-soft:#FCECE5; }
@@ -2732,6 +2734,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · そらみみ(Soramimi) · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Marine_World_Uminonakamichi_1.JPG",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2765,6 +2768,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Ermell · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Sapporo_beer_museum-20091012-RM-211854.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2798,6 +2802,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · 663highland · CC BY 2.5",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Okinawa_Prefectural_Museum_%26_Art_Museum01bss3200.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2832,6 +2837,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · WeiHsiang Wang · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Ichiran_ramenin_in_Dotonbori,_Osaka.JPG",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "옛 本館(宗右衛門町)은 폐점 — 지금은 道頓堀1-4-16 별관으로 가야 한다. 난바역 14번 출구 도보 3분.",
@@ -2867,6 +2873,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · そらみみ · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Daimyo_Main_Store_of_Hakata_Ippudo_20180622.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "西鉄福岡(텐진)역·지하철 텐진역에서 도보 7~8분. 근처 큰 支店과 헷갈리지 말고 大名1-13-14 본점으로.",
@@ -2903,6 +2910,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Dick Thomas Johnson · CC BY 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Kushikatsu_Daruma_(49252548502).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "예약 불가·현금 전용·1인 1음료 필수. 지하철 動物園前역 5번 출구 또는 恵美須町역 3번 출구 도보 5~6분.",
@@ -2938,6 +2946,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Aimaimyi · CC BY-SA 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-02.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "日比谷線 築地역·都営大江戸線 築地市場역. 食べ歩き 금지 — 산 가게 앞/지정 장소에서. 토요일이 가장 확실히 열고, 현금 준비.",
@@ -2973,6 +2982,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Guilhem Vellut · CC BY 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Rokurinsha_@_Tokyo_Ramen_Street_(11403174344).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "JR 도쿄역 八重洲中央/八重洲地下中央 개찰구 밖 바로. 09:45–10:00에는 잠깐 닫는다.",
@@ -3008,6 +3018,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Sergiy Galyonkin · CC BY-SA 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Nishiki_Market,_Kyoto_-_Flickr_-_Sergiy_Galyonkin.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "지하철 烏丸線 四条역·阪急 烏丸역 도보 3분, 京都河原町역 도보 4분. 동쪽 끝은 錦天満宮.",
@@ -3043,6 +3054,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Richard, enjoy my life! · CC BY-SA 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:AFURI_%E6%96%B0%E5%AE%BF_(39573231501).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "신주쿠역 남쪽 출구 직결 루미네1 B2F. 2026년 11월에 개점 10주년.",
@@ -3078,6 +3090,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · GoToVan · CC BY 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Blue_Bottle_Coffee,_Shinjuku,_Tokyo,_Japan_Feb_21_2025_-_54345489371.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "JR 신주쿠역 新南改札 직결 NEWoMan 1F. 타이요 사자에게 '신주쿠 카페'를 가리킨다.",
@@ -3663,6 +3676,12 @@ function saveLikes(){
 function isLiked(id){ return likedSet.has(id); }
 function spotById(id){ return SPOTS.find(s => s.id === id); }
 function esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ccFileName(u){
+  try{
+    const seg = decodeURIComponent(String(u || '').split('/wiki/')[1] || '');
+    return seg.replace(/^File:/, '').replace(/_/g, ' ') || '원본 파일';
+  }catch(e){ return '원본 파일'; }
+}
 
 function toast(msg, ms){
   const t = document.getElementById('toast');
@@ -4520,6 +4539,7 @@ function openSpot(id){
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="public-note">${s.badge === 'NEW' ? 'NEW' : '공개 정보'} · 정보 확인 ${s.checkedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
+      ${s.photoSrc ? `<p class="photo-source">📷 사진 출처 · <a href="${esc(s.photoSrc)}" target="_blank" rel="noopener">Wikimedia Commons — ${esc(ccFileName(s.photoSrc))}</a>` : ''}
     </div>`;
   const overlay = document.getElementById('spotSheet');
   overlay.hidden = false;

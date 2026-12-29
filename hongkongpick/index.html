@@ -543,6 +543,8 @@ img{display:block}
 .aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
 .aff-slot .disclosure-line{margin-top:9px}
 .public-note{font-size:10.6px; color:var(--muted); margin-top:10px; text-align:center}
+.photo-source{font-size:10.6px; color:var(--muted); margin-top:8px; text-align:center; word-break:break-word}
+.photo-source a{color:var(--green2); text-decoration:underline; text-underline-offset:2px}
 
 /* ask sheet */
 .ask-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:12px}
@@ -803,7 +805,7 @@ img{display:block}
 }
 
 /* ============================================================
-   [LP] 숙소 가격 비교 개편 — 5개 나라 공통
+   [LP] 숙소 가격 비교 개편 — 6개국 공통
    상단 바로가기 · 이 지역 숙소 가격 비교 카드 · 하단 '숙소 가격 비교' 탭
    ============================================================ */
 :root{ --lp-coral:#E66A42; --lp-coral-deep:#C9512C; --lp-coral-soft:#FCECE5; }
@@ -1021,7 +1023,7 @@ img{display:block}
     <div class="hero-visual">
       <img src="assets/photo_hong_kong_harbour.jpg" alt="빅토리아 하버 야경 스카이라인 (홍콩 대표 이미지)" style="object-position:50% 50%">
       <div class="veil"></div>
-      <span class="float-chip">📷 빅토리아 하버</span>
+      <span class="float-chip">📷 빅토리아 하버 · Diliff (CC BY 3.0)</span>
       <div class="cap">
         <div><b>비 오는 날 추천부터</b><small>빅토리아 하버 야경 · 홍콩</small></div>
       </div>
@@ -1075,10 +1077,10 @@ img{display:block}
     </section>
 
     <section class="section">
-      <div class="sec-head"><div><h2>홍콩 로컬 풍경</h2><p>홍콩 대표 풍경 · Wikimedia Commons (무료 라이선스)</p></div></div>
+      <div class="sec-head"><div><h2>홍콩 로컬 풍경</h2><p>홍콩 대표 풍경 · 사진: Wikimedia Commons · 저작자·라이선스 캡션 표기</p></div></div>
       <div class="mood-strip">
-        <figure><img src="assets/photo_hong_kong_skyline.jpg" alt="빅토리아 피크에서 내려다본 홍콩 스카이라인" loading="lazy"><figcaption>빅토리아 피크에서 본 홍콩</figcaption></figure>
-        <figure class="tall"><img src="assets/photo_victoria_harbour_night.jpg" alt="빅토리아 하버 야경 스카이라인" loading="lazy"><figcaption>빅토리아 하버 야경</figcaption></figure>
+        <figure><img src="assets/photo_hong_kong_skyline.jpg" alt="빅토리아 피크에서 내려다본 홍콩 스카이라인" loading="lazy"><figcaption>빅토리아 피크에서 본 홍콩 · Mustang Joe (CC0)</figcaption></figure>
+        <figure class="tall"><img src="assets/photo_victoria_harbour_night.jpg" alt="빅토리아 하버 야경 스카이라인" loading="lazy"><figcaption>빅토리아 하버 야경 · Base64, CarolSpears (CC BY-SA 3.0)</figcaption></figure>
       </div>
     </section>
 
@@ -1090,7 +1092,7 @@ img{display:block}
       스팟 영업시간·휴관·입장료는 2026-12-28 기준 공개 정보(공식 홈페이지·Wikimedia Commons)로 정리했습니다. 방문 전 공식 안내로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br>일부 홍콩 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br>사진 29장(스팟 26 · 대표 1 · 풍경 2): Wikimedia Commons — 저작자·라이선스·원본 파일은 각 스팟 상세·캡션에 표기 (CC BY-SA 4.0 11 · CC BY 3.0 6 · CC0 4 · CC BY-SA 3.0 3 · Public domain 2 · CC BY 2.0 1 · CC BY-SA 2.5 1 · CC BY 4.0 1)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1123,7 +1125,7 @@ img{display:block}
     </div>
     <div class="spot-list" id="spotList"></div>
     <footer class="site-foot">
-      <b>루미우기 · 홍콩픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br>일부 홍콩 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 홍콩픽</b><br>잘못된 정보를 발견했다면 알려 주세요<br>사진 29장(스팟 26 · 대표 1 · 풍경 2): Wikimedia Commons — 저작자·라이선스·원본 파일은 각 스팟 상세·캡션에 표기 (CC BY-SA 4.0 11 · CC BY 3.0 6 · CC0 4 · CC BY-SA 3.0 3 · Public domain 2 · CC BY 2.0 1 · CC BY-SA 2.5 1 · CC BY 4.0 1)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1163,7 +1165,7 @@ img{display:block}
       일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·전화로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
-      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 1분 일정표<br>© 2026 루미우기<br>일부 홍콩 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 1분 일정표<br>© 2026 루미우기<br>사진 29장(스팟 26 · 대표 1 · 풍경 2): Wikimedia Commons — 저작자·라이선스·원본 파일은 각 스팟 상세·캡션에 표기 (CC BY-SA 4.0 11 · CC BY 3.0 6 · CC0 4 · CC BY-SA 3.0 3 · Public domain 2 · CC BY 2.0 1 · CC BY-SA 2.5 1 · CC BY 4.0 1)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1293,7 +1295,7 @@ img{display:block}
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
-      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br>일부 홍콩 대표 사진: Wikimedia Commons (CC BY-SA 등)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
+      <b>루미우기 · 홍콩픽</b><br>홍콩에서, 한 번에 — 실내·우기 스팟 + 비 오는 날 체크<br>© 2026 루미우기<br>사진 29장(스팟 26 · 대표 1 · 풍경 2): Wikimedia Commons — 저작자·라이선스·원본 파일은 각 스팟 상세·캡션에 표기 (CC BY-SA 4.0 11 · CC BY 3.0 6 · CC0 4 · CC BY-SA 3.0 3 · Public domain 2 · CC BY 2.0 1 · CC BY-SA 2.5 1 · CC BY 4.0 1)<br><a class="report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYR_i_01XY0ZsOG7g2_pU1_EQBrMhVDN3lVLREhbJ7_cqHvw/viewform" target="_blank" rel="noopener">🛠️ 오류·정보 수정 제보</a>
     </footer>
   </section>
 
@@ -1466,6 +1468,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Lord Jaraxxus · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:WKCD_M%2B,_2021.11.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1503,6 +1506,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · xiquinhosilva · CC BY 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Palace_Museum_2022.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1540,6 +1544,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Ghostingb · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_Art_20250716.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1577,6 +1582,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Prosperity Horizons · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1614,6 +1620,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · WiNG · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1651,6 +1658,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · LAWITAK Wingoam JPA · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_TST_K11_MUSEA_Mall_July_2026_N13P_800.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1688,6 +1696,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · WiNG · CC BY-SA 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Harbour_City_Overview_2011.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1725,6 +1734,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Baycrest · CC BY-SA 2.5",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Langham_Place.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1762,6 +1772,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Chong Fat · Public domain",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_WongTaiSinTemple.JPG",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1799,6 +1810,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · ATGEN IRIS Huuao · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%88%8A%E4%B8%AD%E5%8D%80%E8%AD%A6%E7%BD%B2_Ex-Central_Police_Station_%E5%A4%A7%E9%A4%A8_Tai_Kwun_1747pm_August_2026_N13P_01.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1836,6 +1848,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Wpcpey · CC BY 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1873,6 +1886,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · LN9267 · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Central_Market_entry_26-06-2023.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1910,6 +1924,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · LSOHEXINGQA MAPAZ · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_Central_IFC_Mall_name_sign_n_void_November_2026_N13P_01.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1947,6 +1962,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Samson Ng . D201@EAL · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:CWA_6th_Generation_Peak_Tram.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -1984,6 +2000,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · WiNG · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_Pacific_Place_201207.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -2021,6 +2038,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Exploringlife · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -2058,6 +2076,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Wpcpey · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Citygate_Outlet_201603.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -2095,6 +2114,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Sparktour · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Ngong_Ping_360_Cable_Car_and_HKG_2021-09.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "",
@@ -2130,6 +2150,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · N509FZ · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Lan_Fong_Yuen_at_Gage_St_(20181012144731).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "센트럴역 D2 출구 → 중간 에스컬레이터 방향. 점심 전후엔 줄이 길다.",
@@ -2165,6 +2186,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Mk2010 · CC BY-SA 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Tai_Cheong_Bakery_(Hong_Kong).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "센트럴역 D2 출구 도보 8분, 란퐁유엔·베이크하우스와 함께 도는 에그타르트 코스.",
@@ -2200,6 +2222,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Mockda Juankers · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_SoHo_%E8%98%87%E8%B1%AA_Staunton_Street_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Bakehouse_Bakery_food_display_March_2021_SS2_01.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "센트럴역 D2 출구 도보 8~10분. 오픈 직후와 늦은 오후엔 에그타르트 품절이 잦다.",
@@ -2235,6 +2258,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · N509FZ · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Tim_Ho_Wan_restaurant_at_Sham_Shui_Po_(20190126130901).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "深水埗역 B2 출구 도보 2분. 예약 불가 — 도착하면 입구에서 번호표를 먼저 받는다.",
@@ -2270,6 +2294,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Peachyeung316 · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Australia_Dairy_Company_Hong_Kong.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "佐敦역 C2 출구 도보 2분. 현금만·예약 불가, 자리 나면 빨리 앉아야 한다.",
@@ -2305,6 +2330,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Chong Fat · Public domain",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:HK_KauKeeRestaurant.JPG",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "상환(上環)역 A2 또는 센트럴역에서 오르막 도보 5분. 12:30 오픈 직후가 가장 짧게 기다린다.",
@@ -2340,6 +2366,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Sakaori · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Roast_goose_in_yat_lok_restaurant.JPG",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "센트럴역 D2 출구에서 언덕길 도보 5분. 특정 부위는 일찍 품절 — 점심 전이 안전.",
@@ -2375,6 +2402,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Ohconfucius · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Maks1.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "센트럴역 D2 출구 도보 5분. 12시 전·14시 후에 가면 줄이 짧다.",
@@ -2764,6 +2792,12 @@ function saveLikes(){
 function isLiked(id){ return likedSet.has(id); }
 function spotById(id){ return SPOTS.find(s => s.id === id); }
 function esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ccFileName(u){
+  try{
+    const seg = decodeURIComponent(String(u || '').split('/wiki/')[1] || '');
+    return seg.replace(/^File:/, '').replace(/_/g, ' ') || '원본 파일';
+  }catch(e){ return '원본 파일'; }
+}
 
 function toast(msg, ms){
   const t = document.getElementById('toast');
@@ -3552,6 +3586,7 @@ function openSpot(id){
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="public-note">${s.badge === 'NEW' ? 'NEW' : '공개 정보'} · 정보 확인 ${s.checkedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
+      ${s.photoSrc ? `<p class="photo-source">📷 사진 출처 · <a href="${esc(s.photoSrc)}" target="_blank" rel="noopener">Wikimedia Commons — ${esc(ccFileName(s.photoSrc))}</a>` : ''}
     </div>`;
   const overlay = document.getElementById('spotSheet');
   overlay.hidden = false;

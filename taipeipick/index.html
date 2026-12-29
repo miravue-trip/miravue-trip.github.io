@@ -545,6 +545,8 @@ img{display:block}
 .aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
 .aff-slot .disclosure-line{margin-top:9px}
 .public-note{font-size:10.6px; color:var(--muted); margin-top:10px; text-align:center}
+.photo-source{font-size:10.6px; color:var(--muted); margin-top:8px; text-align:center; word-break:break-word}
+.photo-source a{color:var(--green2); text-decoration:underline; text-underline-offset:2px}
 
 /* ask sheet */
 .ask-head{display:flex; gap:11px; align-items:flex-start; margin-bottom:12px}
@@ -805,7 +807,7 @@ img{display:block}
 }
 
 /* ============================================================
-   [LP] 숙소 가격 비교 개편 — 5개 나라 공통
+   [LP] 숙소 가격 비교 개편 — 6개국 공통
    상단 바로가기 · 이 지역 숙소 가격 비교 카드 · 하단 '숙소 가격 비교' 탭
    ============================================================ */
 :root{ --lp-coral:#E66A42; --lp-coral-deep:#C9512C; --lp-coral-soft:#FCECE5; }
@@ -2185,6 +2187,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Suicasmo · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:National_Taiwan_Museum_20240225.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2218,6 +2221,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · 大三可 · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:%E8%87%BA%E5%8D%9A%E9%A4%A8%E9%90%B5%E9%81%93%E9%83%A8%E5%9C%92%E5%8D%80.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2251,6 +2255,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Tianmu peter · CC BY 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E5%8F%B0%E7%81%A3%E7%A7%91%E5%AD%B8%E6%95%99%E8%82%B2%E9%A4%A8_National_Taiwan_Science_Education_Center_-_panoramio.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2284,6 +2289,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Tzuhsun Hsu · CC BY-SA 2.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Taipei_Main_Public_Library_20190220a.jpg",
     "editor": false,
     "checkedAt": "2026-12-27",
     "localTip": "",
@@ -2317,6 +2323,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Solomon203 · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Ay-Chung_Flour-Rice_Noodle_20171018.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "MRT 시먼역 6번 출구 도보 3분. 현금만.",
@@ -2352,6 +2359,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Hauskyg YWICAORP · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:TW_TP_%E5%8F%B0%E5%8C%97_Taipei_%E8%8F%AF%E5%B1%B1%E5%B8%82%E5%A0%B4_HauShan_Market_Food_Court_%E9%98%9C%E6%9D%AD%E8%B1%86%E6%B5%86%E5%BA%97_Fu_Hang_Soy_Milk_Congee_Breakfast_shop_March_2024_R12S_120.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "MRT 善導寺역 5번 출구 → 화산시장 2층. 9시 전 도착 권장, 월요일 휴무.",
@@ -2387,6 +2395,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Battlesnake1 · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "市府站·타이베이101/시청역 쪽, 신광삼월 信義新天地 A9 B1.",
@@ -2422,6 +2431,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Solomon203 · CC BY-SA 4.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Formosa_Chang_Taipei_Minquan_Store_20191102.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "MRT 民權西路역 근처. 매장이 많아 가까운 점포를 검색해 가도 된다.",
@@ -2457,6 +2467,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · 玄史生 · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Shin_Yeh_Taiwanese_Cusine_in_Chinese_New_Year_20160211.JPG",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "신광삼월 信義新天地 A9 8F. 인기 메뉴는 예약 시 미리 주문하면 좋다.",
@@ -2492,6 +2503,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · 玄史生 · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Chia_Te_Bakery_%E4%BD%B3%E5%BE%B7%E7%B3%95%E9%A4%85.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "MRT 南京三民역 2번 출구 도보 2분. 현금·카드 가능, 명절 전엔 조기 품절.",
@@ -2527,6 +2539,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · 玄史生 · CC0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:50_Lan_Minsheng_Store_and_Foodpanda_worker_(51053502392).jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "대만인들은 50嵐을 '오시란'으로 읽는다. 현금·LINE Pay.",
@@ -2562,6 +2575,7 @@ const SPOTS = [
     "messenger": "",
     "kakao": "",
     "photoNote": "Wikimedia Commons · Guillaume Paumier · CC BY-SA 3.0",
+    "photoSrc": "https://commons.wikimedia.org/wiki/File:Huaxi_Street_night_market_0250_-_Summer_2007.jpg",
     "editor": false,
     "checkedAt": "2026-12-28",
     "localTip": "MRT 龍山寺역 1번 출구 5분. 2025년 5월 입구 노점 화재 여파로 일부 자리는 아직 복구 중.",
@@ -3041,6 +3055,12 @@ function saveLikes(){
 function isLiked(id){ return likedSet.has(id); }
 function spotById(id){ return SPOTS.find(s => s.id === id); }
 function esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ccFileName(u){
+  try{
+    const seg = decodeURIComponent(String(u || '').split('/wiki/')[1] || '');
+    return seg.replace(/^File:/, '').replace(/_/g, ' ') || '원본 파일';
+  }catch(e){ return '원본 파일'; }
+}
 
 function toast(msg, ms){
   const t = document.getElementById('toast');
@@ -3818,6 +3838,7 @@ function openSpot(id){
         <p class="disclosure-line">숙소 링크는 아고다 파트너스 제휴 링크로, 예약 발생 시 수수료를 제공받습니다.</p>
       </div>
       <p class="public-note">${s.badge === 'NEW' ? 'NEW' : '공개 정보'} · 정보 확인 ${s.checkedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·전화로 영업 여부를 다시 확인해 주세요.</p>
+      ${s.photoSrc ? `<p class="photo-source">📷 사진 출처 · <a href="${esc(s.photoSrc)}" target="_blank" rel="noopener">Wikimedia Commons — ${esc(ccFileName(s.photoSrc))}</a>` : ''}
     </div>`;
   const overlay = document.getElementById('spotSheet');
   overlay.hidden = false;
