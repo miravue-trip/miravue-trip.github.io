@@ -2,7 +2,7 @@
    · 전략: 네트워크 우선(network-first) — 항상 최신을 먼저 받고, 오프라인일 때만 캐시 사용
    · 같은 출처(GitHub Pages 정적 파일)만 다룸. 지도·폰트·GA·제휴 링크 등 외부 요청은 그대로 통과.
    · 캐시 이름을 바꾸면 activate에서 예전 캐시가 자동 삭제됨. */
-const CACHE = 'lumiwoogi-v10';
+const CACHE = 'lumiwoogi-v11';
 
 const CORE_ASSETS = [
   '/',

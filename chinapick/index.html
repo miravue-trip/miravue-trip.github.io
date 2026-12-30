@@ -1458,7 +1458,7 @@ const AFFILIATE_LINKS = {
     raincoat: "https://link.coupang.com/a/jDyWPN6p64",
     drybag: "https://link.coupang.com/a/jDyYPD8UCW",
     showerFilter: "https://link.coupang.com/a/jDyZ4YrUmi",
-    esim: "https://link.coupang.com/a/jItoBy1sbc",
+    esim: "https://link.coupang.com/a/jToO3yn79w",  // 중국이심 eSIM 5G속도 무제한 (쿠팡트래블)
     adapter: "https://link.coupang.com/a/jDy12iTpUi",
     medicine: "https://link.coupang.com/a/jDy3vAxt8K",
     neckPillow: "https://link.coupang.com/a/jIttkhZ8Me",
@@ -4486,10 +4486,10 @@ function stayBannerHTML(){
 }
 /* 출국 전 준비물 배너 (스팟 목록 중간) — 나라별 후킹 제목 + 실제 제품명·이유 1줄 (2026-12-29) */
 const PREP_BANNER = {
-  title: "중국선 폰이 지갑이자 지도, 어댑터·보조배터리 없으면 출발부터 막혀요",
+  title: "중국선 폰이 지갑이자 지도, eSIM·어댑터 없으면 출발부터 막혀요",
   items: [
-    { key: "adapter", badge: "콘센트 대비", name: "홈플래닛 해외 여행용 멀티 어댑터", reason: "중국은 A·I형 콘센트라 어댑터 없으면 충전이 막혀요" },
-    { key: "powerBank", badge: "방전 방지", name: "보바 그립 미니 보조배터리 10,000mAh", reason: "알리페이·고덕지도 켜다 방전되면 결제도 못 해요" }
+    { key: "esim", badge: "VPN 없이", name: "중국이심 eSIM 5G속도 무제한", reason: "로밍망 이심이라 VPN 없이 카톡·SNS, 구매하면 알림톡으로 QR코드 발송" },
+    { key: "adapter", badge: "콘센트 대비", name: "홈플래닛 해외 여행용 멀티 어댑터", reason: "중국은 A·I형 콘센트라 어댑터 없으면 충전이 막혀요" }
   ]
 };
 
